@@ -1,8 +1,9 @@
 
+export const dynamic = 'force-dynamic';
+
 import { createClient } from '@/lib/supabase/server';
 import { redirect } from 'next/navigation';
 import { TradesView } from '@/components/trades-view';
-export const dynamic = 'force-dynamic';
 
 export default async function TradesPage() {
   const supabase = await createClient();
@@ -21,19 +22,12 @@ export default async function TradesPage() {
 
   if (!profile?.username) redirect('/choisir-pseudo');
 
-  // Mettre à jour les demandes qui ont dépassé leur délai.
+  // Expiration des anciennes demandes.
   const { error: expirationError } = await supabase.rpc(
     'expire_old_trades'
   );
 
-  if (expirationError) {
-    console.error(
-      'Erreur lors de l’expiration des échanges :',
-      expirationError
-    );
-  }
-
-  // Charger les données nécessaires à la page.
+  // Chargement des données.
   const [
     playersResult,
     cardsResult,
@@ -84,20 +78,25 @@ export default async function TradesPage() {
       .order('updated_at', { ascending: false }),
   ]);
 
+  // Journalisation des erreurs.
+  if (expirationError) {
+    console.error('Erreur expiration échanges :', expirationError);
+  }
+
   if (playersResult.error) {
-    console.error('Erreur chargement des joueurs :', playersResult.error);
+    console.error('Erreur joueurs :', playersResult.error);
   }
 
   if (cardsResult.error) {
-    console.error('Erreur chargement des cartes :', cardsResult.error);
+    console.error('Erreur cartes :', cardsResult.error);
   }
 
   if (ownedResult.error) {
-    console.error('Erreur chargement de la collection :', ownedResult.error);
+    console.error('Erreur collection :', ownedResult.error);
   }
 
   if (tradesResult.error) {
-    console.error('Erreur chargement des échanges :', tradesResult.error);
+    console.error('Erreur échanges :', tradesResult.error);
   }
 
   const playerRows = playersResult.data ?? [];
@@ -134,13 +133,15 @@ export default async function TradesPage() {
     ])
   );
 
-  // Toutes les cartes actives disponibles pour les offres.
+  // Cartes actives disponibles pour les offres.
   const cards = allCards
     .filter((card) => card.is_active)
     .map((card) => cardMap.get(card.id))
-    .filter((card): card is NonNullable<typeof card> => !!card);
+    .filter(
+      (card): card is NonNullable<typeof card> => !!card
+    );
 
-  // Cartes actuellement possédées par le joueur connecté.
+  // Collection du joueur connecté.
   const ownedCards = ownedRows
     .map((owned) => {
       const card = cardMap.get(owned.card_id);
@@ -156,7 +157,7 @@ export default async function TradesPage() {
       (card): card is NonNullable<typeof card> => card !== null
     );
 
-  // Charger les cartes proposées dans les échanges.
+  // Chargement des cartes proposées dans les échanges.
   const tradeIds = tradeRows.map((trade) => trade.id);
 
   let tradeItems: {
@@ -167,6 +168,8 @@ export default async function TradesPage() {
     quantity: number;
   }[] = [];
 
+  let tradeItemsError: string | null = null;
+
   if (tradeIds.length > 0) {
     const { data, error } = await supabase
       .from('trade_items')
@@ -174,13 +177,14 @@ export default async function TradesPage() {
       .in('trade_id', tradeIds);
 
     if (error) {
-      console.error('Erreur chargement des cartes échangées :', error);
+      tradeItemsError = error.message;
+      console.error('Erreur cartes échangées :', error);
     }
 
     tradeItems = data ?? [];
   }
 
-  // Associer chaque carte à sa demande.
+  // Regroupement des cartes par échange.
   const itemsByTrade = new Map<string, typeof tradeItems>();
 
   for (const item of tradeItems) {
@@ -189,7 +193,7 @@ export default async function TradesPage() {
     itemsByTrade.set(item.trade_id, existing);
   }
 
-  // Construire les échanges avec les noms des deux joueurs.
+  // Construction des échanges.
   const trades = tradeRows.map((trade) => {
     const proposer = playerMap.get(trade.proposer_id);
     const recipient = playerMap.get(trade.recipient_id);
@@ -220,30 +224,44 @@ export default async function TradesPage() {
     };
   });
 
+  // Informations temporaires pour identifier le problème.
+  const diagnostic = {
+    joueurConnecte: user.id,
+    pseudo: profile.username,
+    nombreEchangesRecuperes: tradeRows.length,
+    nombreEchangesConstruits: trades.length,
+    nombreCartesEchangees: tradeItems.length,
+    erreurExpiration: expirationError?.message ?? null,
+    erreurChargementEchanges: tradesResult.error?.message ?? null,
+    erreurChargementCartesEchangees: tradeItemsError,
+    echanges: tradeRows.map((trade) => ({
+      id: trade.id,
+      expediteur: trade.proposer_id,
+      destinataire: trade.recipient_id,
+      statut: trade.status,
+      offrePar: trade.offer_by,
+    })),
+  };
+
   return (
-    return (
     <main className="page-container">
-      <pre style={{
-        background: '#222',
-        color: '#fff',
-        padding: '15px',
-        marginBottom: '20px',
-        borderRadius: '8px',
-        whiteSpace: 'pre-wrap',
-        fontSize: '12px'
-      }}>
-        {JSON.stringify({
-          joueurConnecte: user.id,
-          nombreEchangesRecuperes: tradeRows.length,
-          erreurChargement: tradesResult.error?.message ?? null,
-          echanges: tradeRows.map((trade) => ({
-            id: trade.id,
-            expediteur: trade.proposer_id,
-            destinataire: trade.recipient_id,
-            statut: trade.status
-          }))
-        }, null, 2)}
+      <pre
+        style={{
+          background: '#222',
+          color: '#fff',
+          padding: '15px',
+          marginBottom: '20px',
+          borderRadius: '8px',
+          whiteSpace: 'pre-wrap',
+          overflowWrap: 'anywhere',
+          fontSize: '12px',
+          maxWidth: '100%',
+          overflowX: 'auto',
+        }}
+      >
+        {JSON.stringify(diagnostic, null, 2)}
       </pre>
+
       <TradesView
         currentUserId={user.id}
         players={players}
