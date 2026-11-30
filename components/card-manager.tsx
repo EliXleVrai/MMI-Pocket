@@ -537,7 +537,13 @@ export function CardManager() {
         <p>Aucune carte créée pour le moment.</p>
       )}
 
-      <div className="admin-card-list">
+      <details className="admin-items-dropdown">
+        <summary>
+          <span>Afficher les cartes</span>
+          <span>{cards.length} carte(s) ▾</span>
+        </summary>
+      
+        <div className="admin-card-list admin-items-scroll-grid">
         {cards.map((card) => {
           const extension = extensions.find(
             (item) => item.id === card.extension_id
@@ -616,6 +622,10 @@ export function CardManager() {
           );
         })}
       </div>
+    </div>
+  </details>
     </section>
+  );
+}
   );
 }
