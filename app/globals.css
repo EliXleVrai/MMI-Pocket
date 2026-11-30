@@ -8307,3 +8307,9 @@ h1 span {
     width: auto;
   }
 }
+
+/* Espacement des boutons Révéler carte et Récapitulatif */
+.admin-reveal-button,
+.admin-summary-button {
+  margin: 0 6px;
+}
