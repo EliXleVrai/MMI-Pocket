@@ -221,7 +221,29 @@ export default async function TradesPage() {
   });
 
   return (
+    return (
     <main className="page-container">
+      <pre style={{
+        background: '#222',
+        color: '#fff',
+        padding: '15px',
+        marginBottom: '20px',
+        borderRadius: '8px',
+        whiteSpace: 'pre-wrap',
+        fontSize: '12px'
+      }}>
+        {JSON.stringify({
+          joueurConnecte: user.id,
+          nombreEchangesRecuperes: tradeRows.length,
+          erreurChargement: tradesResult.error?.message ?? null,
+          echanges: tradeRows.map((trade) => ({
+            id: trade.id,
+            expediteur: trade.proposer_id,
+            destinataire: trade.recipient_id,
+            statut: trade.status
+          }))
+        }, null, 2)}
+      </pre>
       <TradesView
         currentUserId={user.id}
         players={players}
