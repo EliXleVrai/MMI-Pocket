@@ -7,6 +7,7 @@ import { ExtensionManager } from '@/components/extension-manager';
 import { BoosterManager } from '@/components/booster-manager';
 import { PlayerManager } from '@/components/player-manager';
 import { AdminDashboard } from '@/components/admin-dashboard';
+import { UpdateNotesManager } from '@/components/update-notes-manager';
 
 export default async function AdminPage() {
   const supabase = await createClient();
@@ -32,7 +33,7 @@ export default async function AdminPage() {
       <h1>Administration</h1>
 
       <p className="page-description">
-        Gère les joueurs, les extensions, les boosters et les cartes de MMI Pocket.
+        Gère les joueurs, les extensions, les boosters, les cartes et les mises à jour de MMI Pocket.
       </p>
 
       <section className="profile-card">
@@ -61,6 +62,10 @@ export default async function AdminPage() {
       <div className="admin-dashboard-divider" />
 
       <CardManager />
+
+      <div className="admin-dashboard-divider" />
+
+      <UpdateNotesManager />
     </main>
   );
 }
