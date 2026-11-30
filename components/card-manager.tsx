@@ -621,9 +621,10 @@ export function CardManager() {
             </article>
           );
         })}
+          </div>
+        </div>
       </div>
-    </div>
-  </details>
+    </details>
     </section>
   );
 }
