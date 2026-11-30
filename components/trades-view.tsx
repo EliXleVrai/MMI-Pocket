@@ -769,7 +769,7 @@ export function TradesView({
 
         <div className="trade-balance">
           <div>
-            <span className="trade-balance-label">ÉQUILIBRE DE L'ÉCHANGE</span>
+            <span className="trade-balance-label">ÉQUILIBRE DE L&apos;ÉCHANGE</span>
             {difference === 0 ? (
               <strong className="trade-balanced">
                 <span>✓</span> Échange parfaitement équilibré
@@ -792,7 +792,7 @@ export function TradesView({
 
         {status === 'pending' && (
           <div className="trade-expiration">
-            Demande valable jusqu'au {formatDate(trade.expires_at)}
+            Demande valable jusqu&apos;au {formatDate(trade.expires_at)}
           </div>
         )}
 
@@ -833,7 +833,7 @@ export function TradesView({
 
         {status === 'pending' && !currentUserMustRespond && (
           <p className="trade-waiting">
-            <span>◷</span> En attente de la réponse de l'autre joueur.
+            <span>◷</span> En attente de la réponse de l&apos;autre joueur.
           </p>
         )}
 
