@@ -224,25 +224,6 @@ export default async function TradesPage() {
     };
   });
 
-  // Informations temporaires pour identifier le problème.
-  const diagnostic = {
-    joueurConnecte: user.id,
-    pseudo: profile.username,
-    nombreEchangesRecuperes: tradeRows.length,
-    nombreEchangesConstruits: trades.length,
-    nombreCartesEchangees: tradeItems.length,
-    erreurExpiration: expirationError?.message ?? null,
-    erreurChargementEchanges: tradesResult.error?.message ?? null,
-    erreurChargementCartesEchangees: tradeItemsError,
-    echanges: tradeRows.map((trade) => ({
-      id: trade.id,
-      expediteur: trade.proposer_id,
-      destinataire: trade.recipient_id,
-      statut: trade.status,
-      offrePar: trade.offer_by,
-    })),
-  };
-
   return (
     <main className="page-container">
       <pre
@@ -259,7 +240,6 @@ export default async function TradesPage() {
           overflowX: 'auto',
         }}
       >
-        {JSON.stringify(diagnostic, null, 2)}
       </pre>
 
       <TradesView
