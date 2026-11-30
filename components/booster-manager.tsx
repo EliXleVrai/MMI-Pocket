@@ -419,55 +419,64 @@ export function BoosterManager() {
       </form>
 
       <div className="admin-extension-list">
-        <h3>Boosters existants</h3>
+        <details className="admin-items-dropdown">
+          <summary>
+            <span>Afficher les boosters</span>
+            <span>{boosters.length} booster(s)</span>
+          </summary>
 
-        {boosters.length === 0 && (
-          <p>Aucun booster pour le moment.</p>
-        )}
+          {boosters.length === 0 ? (
+            <p className="admin-items-empty">
+              Aucun booster pour le moment.
+            </p>
+          ) : (
+            <div className="admin-items-scroll-grid">
+              {boosters.map((booster) => (
+                <article className="admin-extension-item" key={booster.id}>
+                  <div className="admin-extension-placeholder">🎁</div>
 
-        {boosters.map((booster) => (
-          <article className="admin-extension-item" key={booster.id}>
-            <div className="admin-extension-placeholder">🎁</div>
+                  <div className="admin-extension-info">
+                    <strong>{booster.name}</strong>
+                    <span>{extensionName(booster.extension_id)}</span>
+                    <span>
+                      ⚡ {booster.energy_cost} · {booster.cards_per_pack} cartes
+                    </span>
+                    <span>{booster.is_active ? 'Actif' : 'Désactivé'}</span>
+                  </div>
 
-            <div className="admin-extension-info">
-              <strong>{booster.name}</strong>
-              <span>{extensionName(booster.extension_id)}</span>
-              <span>
-                ⚡ {booster.energy_cost} · {booster.cards_per_pack} cartes
-              </span>
-              <span>{booster.is_active ? 'Actif' : 'Désactivé'}</span>
+                  <div className="admin-extension-actions">
+                    <button
+                      type="button"
+                      className="secondary-button"
+                      onClick={() => void startEditing(booster)}
+                      disabled={loading}
+                    >
+                      Modifier
+                    </button>
+
+                    <button
+                      type="button"
+                      className="secondary-button"
+                      onClick={() => void toggleBooster(booster)}
+                      disabled={loading}
+                    >
+                      {booster.is_active ? 'Désactiver' : 'Activer'}
+                    </button>
+
+                    <button
+                      type="button"
+                      className="admin-delete-button"
+                      onClick={() => void deleteBooster(booster)}
+                      disabled={loading}
+                    >
+                      Supprimer
+                    </button>
+                  </div>
+                </article>
+              ))}
             </div>
-
-            <div className="admin-extension-actions">
-              <button
-                type="button"
-                className="secondary-button"
-                onClick={() => void startEditing(booster)}
-                disabled={loading}
-              >
-                Modifier
-              </button>
-
-              <button
-                type="button"
-                className="secondary-button"
-                onClick={() => void toggleBooster(booster)}
-                disabled={loading}
-              >
-                {booster.is_active ? 'Désactiver' : 'Activer'}
-              </button>
-
-              <button
-                type="button"
-                className="admin-delete-button"
-                onClick={() => void deleteBooster(booster)}
-                disabled={loading}
-              >
-                Supprimer
-              </button>
-            </div>
-          </article>
-        ))}
+          )}
+        </details>
       </div>
     </section>
   );
