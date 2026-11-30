@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useEffect, useState } from 'react';
@@ -17,6 +18,7 @@ import {
   UserRound,
   LogOut,
   Shield,
+  Newspaper,
 } from 'lucide-react';
 
 import { createClient } from '@/lib/supabase/client';
@@ -35,6 +37,11 @@ const links = [
   { href: '/trades', label: 'Échanges', icon: ArrowLeftRight },
   { href: '/extensions', label: 'Extensions', icon: LayoutGrid },
   { href: '/classement', label: 'Classement', icon: Trophy },
+  {
+    href: '/notes-mises-a-jour',
+    label: 'Notes de mises à jour',
+    icon: Newspaper,
+  },
 ];
 
 export function Sidebar() {
