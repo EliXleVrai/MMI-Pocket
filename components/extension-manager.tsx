@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useEffect, useState, type FormEvent } from 'react';
@@ -99,8 +100,10 @@ export function ExtensionManager() {
           throw new Error('Format accepté : PNG, JPG ou WEBP.');
         }
 
-        const extension = imageFile.name.split('.').pop()?.toLowerCase() || 'png';
-        const filePath = `extensions/${crypto.randomUUID()}.${extension}`;
+        const fileExtension =
+          imageFile.name.split('.').pop()?.toLowerCase() || 'png';
+
+        const filePath = `extensions/${crypto.randomUUID()}.${fileExtension}`;
 
         const { error: uploadError } = await supabase.storage
           .from('card-images')
@@ -229,7 +232,9 @@ export function ExtensionManager() {
         );
       }
 
-      if (editingId === extension.id) resetForm();
+      if (editingId === extension.id) {
+        resetForm();
+      }
 
       setMessage('Extension supprimée.');
       await loadExtensions();
@@ -247,6 +252,7 @@ export function ExtensionManager() {
           <h2>Extensions</h2>
           <p>Crée et gère les différentes collections de cartes.</p>
         </div>
+
         <span>{extensions.length} extension(s)</span>
       </div>
 
@@ -297,7 +303,10 @@ export function ExtensionManager() {
             accept="image/png,image/jpeg,image/webp"
             onChange={(event) => {
               setImageFile(event.target.files?.[0] ?? null);
-              if (event.target.files?.[0]) setImageUrl('');
+
+              if (event.target.files?.[0]) {
+                setImageUrl('');
+              }
             }}
           />
         </label>
@@ -338,62 +347,68 @@ export function ExtensionManager() {
         {message && <p className="form-success">{message}</p>}
       </form>
 
-      <div className="admin-extension-list">
-        <h3>Extensions existantes</h3>
+      <details className="admin-items-dropdown">
+        <summary>
+          <span>Extensions existantes ({extensions.length})</span>
+        </summary>
 
-        {extensions.length === 0 && (
-          <p>Aucune extension pour le moment.</p>
-        )}
+        <div className="admin-items-scroll-grid">
+          {extensions.length === 0 && (
+            <p className="admin-items-empty">
+              Aucune extension pour le moment.
+            </p>
+          )}
 
-        {extensions.map((extension) => (
-          <article className="admin-extension-item" key={extension.id}>
-            {extension.cover_url ? (
-              <img
-                src={extension.cover_url}
-                alt={extension.name}
-                className="admin-extension-thumbnail"
-              />
-            ) : (
-              <div className="admin-extension-placeholder">MMI</div>
-            )}
+          {extensions.map((extension) => (
+            <article className="admin-extension-item" key={extension.id}>
+              {extension.cover_url ? (
+                <img
+                  src={extension.cover_url}
+                  alt={extension.name}
+                  className="admin-extension-thumbnail"
+                />
+              ) : (
+                <div className="admin-extension-placeholder">MMI</div>
+              )}
 
-            <div className="admin-extension-info">
-              <strong>{extension.name}</strong>
-              <span>{extension.slug}</span>
-              <span>{extension.is_active ? 'Active' : 'Désactivée'}</span>
-            </div>
+              <div className="admin-extension-info">
+                <strong>{extension.name}</strong>
+                <span>{extension.slug}</span>
+                <span>{extension.is_active ? 'Active' : 'Désactivée'}</span>
+              </div>
 
-            <div className="admin-extension-actions">
-              <button
-                type="button"
-                className="secondary-button"
-                onClick={() => startEditing(extension)}
-                disabled={loading}
-              >
-                Modifier
-              </button>
+              <div className="admin-extension-actions">
+                <button
+                  type="button"
+                  className="secondary-button"
+                  onClick={() => startEditing(extension)}
+                  disabled={loading}
+                >
+                  Modifier
+                </button>
 
-              <button
-                type="button"
-                className="secondary-button"
-                onClick={() => void toggleExtension(extension)}
-                disabled={loading}
-              >
-                {extension.is_active ? 'Désactiver' : 'Activer'}
-              </button>
+                <button
+                  type="button"
+                  className="secondary-button"
+                  onClick={() => void toggleExtension(extension)}
+                  disabled={loading}
+                >
+                  {extension.is_active ? 'Désactiver' : 'Activer'}
+                </button>
 
-              <button
-                type="button"
-                className="admin-delete-button"
-                onClick={() => void deleteExtension(extension)}
-                disabled={loading}
-              >
-                Supprimer
-              </button>
-            </div>
-          </article>
-        ))}
-      </div>
+                <button
+                  type="button"
+                  className="admin-delete-button"
+                  onClick={() => void deleteExtension(extension)}
+                  disabled={loading}
+                >
+                  Supprimer
+                </button>
+              </div>
+            </article>
+          ))}
+        </div>
+      </details>
     </section>
   );
 }
