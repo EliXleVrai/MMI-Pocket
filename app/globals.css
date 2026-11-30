@@ -9478,3 +9478,21 @@ h1 span {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+
+.trade-request-editor {
+  margin-top: 24px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.trade-request-editor .trade-editor-heading {
+  margin-bottom: 14px;
+}
+
+.trade-request-editor .trade-card-picker {
+  margin-top: 12px;
+}
+
+.trade-request-editor .trade-draft-selected {
+  margin-top: 16px;
+}
