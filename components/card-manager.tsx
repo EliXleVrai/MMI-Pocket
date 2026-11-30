@@ -537,96 +537,94 @@ export function CardManager() {
         <p>Aucune carte créée pour le moment.</p>
       )}
 
-      <details className="admin-items-dropdown">
-        <summary>
-          <span>Afficher les cartes</span>
-          <span>{cards.length} carte(s) ▾</span>
-        </summary>
-      
-        <div className="admin-card-list admin-items-scroll-grid">
-        {cards.map((card) => {
-          const extension = extensions.find(
-            (item) => item.id === card.extension_id
-          );
+      {!loading && cards.length > 0 && (
+        <details className="admin-items-dropdown">
+          <summary>
+            <span>Afficher les cartes</span>
+            <span>{cards.length} carte(s)</span>
+          </summary>
 
-          return (
-            <article className="admin-card-item" key={card.id}>
-              {card.image_url ? (
-                /* eslint-disable-next-line @next/next/no-img-element */
-                <img
-                  src={card.image_url}
-                  alt={card.name}
-                  className="admin-card-thumbnail"
-                />
-              ) : (
-                <div className="admin-card-placeholder">MMI</div>
-              )}
+          <div className="admin-card-list admin-items-scroll-grid">
+            {cards.map((card) => {
+              const extension = extensions.find(
+                (item) => item.id === card.extension_id
+              );
 
-              <div className="admin-card-info">
-                <strong>{card.name}</strong>
+              return (
+                <article className="admin-card-item" key={card.id}>
+                  {card.image_url ? (
+                    /* eslint-disable-next-line @next/next/no-img-element */
+                    <img
+                      src={card.image_url}
+                      alt={card.name}
+                      className="admin-card-thumbnail"
+                    />
+                  ) : (
+                    <div className="admin-card-placeholder">MMI</div>
+                  )}
 
-                <span>
-                  {extension?.name ?? 'Extension inconnue'}
-                </span>
+                  <div className="admin-card-info">
+                    <strong>{card.name}</strong>
 
-                <RarityBadge rarity={card.rarity} />
+                    <span>
+                      {extension?.name ?? 'Extension inconnue'}
+                    </span>
 
-                <span className="admin-card-genre">
-                  {card.genre ?? 'Personnage'}
-                </span>
+                    <RarityBadge rarity={card.rarity} />
 
-                <span className="admin-card-buyback">
-                  <strong>Rachat serveur :</strong>{' '}
-                  {card.buyback_price ?? 0} pièces
-                </span>
+                    <span className="admin-card-genre">
+                      {card.genre ?? 'Personnage'}
+                    </span>
 
-                <span>
-                  {card.card_number !== null
-                    ? `N° ${card.card_number}`
-                    : 'Sans numéro'}
-                </span>
+                    <span className="admin-card-buyback">
+                      <strong>Rachat serveur :</strong>{' '}
+                      {card.buyback_price ?? 0} pièces
+                    </span>
 
-                {card.description && <p>{card.description}</p>}
+                    <span>
+                      {card.card_number !== null
+                        ? `N° ${card.card_number}`
+                        : 'Sans numéro'}
+                    </span>
 
-                <span>
-                  {card.is_active ? 'Active' : 'Désactivée'}
-                </span>
-              </div>
+                    {card.description && <p>{card.description}</p>}
 
-              <div className="admin-extension-actions">
-                <button
-                  type="button"
-                  className="secondary-button"
-                  onClick={() => startEditing(card)}
-                >
-                  Modifier
-                </button>
+                    <span>
+                      {card.is_active ? 'Active' : 'Désactivée'}
+                    </span>
+                  </div>
 
-                <button
-                  type="button"
-                  className="secondary-button"
-                  onClick={() => toggleCard(card)}
-                >
-                  {card.is_active ? 'Désactiver' : 'Réactiver'}
-                </button>
+                  <div className="admin-extension-actions">
+                    <button
+                      type="button"
+                      className="secondary-button"
+                      onClick={() => startEditing(card)}
+                    >
+                      Modifier
+                    </button>
 
-                <button
-                  type="button"
-                  className="admin-delete-button"
-                  onClick={() => deleteCard(card)}
-                >
-                  Supprimer
-                </button>
-              </div>
-            </article>
-          );
-        })}
+                    <button
+                      type="button"
+                      className="secondary-button"
+                      onClick={() => toggleCard(card)}
+                    >
+                      {card.is_active ? 'Désactiver' : 'Réactiver'}
+                    </button>
+
+                    <button
+                      type="button"
+                      className="admin-delete-button"
+                      onClick={() => deleteCard(card)}
+                    >
+                      Supprimer
+                    </button>
+                  </div>
+                </article>
+              );
+            })}
           </div>
-        </div>
-      </div>
-    </details>
+        </details>
+      )}
     </section>
-  );
-}
   );
 }
