@@ -8313,3 +8313,49 @@ h1 span {
 .admin-summary-button {
   margin: 0 6px;
 }
+
+
+/* =========================================
+   SIDEBAR : DÉFILEMENT AUTOMATIQUE DES ONGLETS
+   ========================================= */
+
+.sidebar {
+  overflow: hidden;
+}
+
+.sidebar .brand {
+  flex-shrink: 0;
+}
+
+.sidebar > .nav-caption {
+  flex-shrink: 0;
+}
+
+.sidebar nav {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  align-content: start;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #d5dfc8 transparent;
+  padding-right: 4px;
+}
+
+.sidebar nav::-webkit-scrollbar {
+  width: 5px;
+}
+
+.sidebar nav::-webkit-scrollbar-thumb {
+  background: #d5dfc8;
+  border-radius: 20px;
+}
+
+.sidebar nav::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sidebar-bottom {
+  flex-shrink: 0;
+}
