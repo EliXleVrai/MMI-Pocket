@@ -1010,7 +1010,7 @@ export function TradesView({
           <div className="trade-balance">
             <div>
               <span className="trade-balance-label">
-                ÉQUILIBRE DE L'ÉCHANGE
+                ÉQUILIBRE DE L&apos;ÉCHANGE
               </span>
 
               {valueDisplayed === requestedValue + requestedCoins ? (
