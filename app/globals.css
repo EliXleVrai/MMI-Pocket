@@ -9479,20 +9479,63 @@ h1 span {
   }
 }
 
+
+/* Cartes et pièces demandées à l'autre joueur */
 .trade-request-editor {
-  margin-top: 24px;
-  padding-top: 22px;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  margin-top: 26px;
+  padding: 22px;
+  border: 1px solid #e1ead7;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #f5f9ef, #ffffff);
 }
 
 .trade-request-editor .trade-editor-heading {
-  margin-bottom: 14px;
+  margin-bottom: 15px;
+}
+
+.trade-request-editor .trade-editor-heading h3 {
+  color: #52743a;
+}
+
+.trade-request-editor .trade-editor-heading > span {
+  background: #e6f1d8;
+  color: #557b38;
 }
 
 .trade-request-editor .trade-card-picker {
   margin-top: 12px;
 }
 
+.trade-request-editor .trade-picker-card.selected {
+  border-color: #9fc878;
+  background: #edf6e5;
+  box-shadow: 0 0 0 2px rgba(159, 200, 120, .15);
+}
+
 .trade-request-editor .trade-draft-selected {
   margin-top: 16px;
+  border-color: #dce8d2;
+  background: #fff;
 }
+
+.trade-request-editor .trade-coins-field {
+  margin-top: 18px;
+}
+
+.trade-request-editor .trade-draft-value {
+  margin-top: 14px;
+  border-color: #dce8d2;
+  background: #edf5e6;
+}
+
+.trade-request-editor .trade-draft-value strong {
+  color: #527b39;
+}
+
+@media (max-width: 600px) {
+  .trade-request-editor {
+    padding: 15px;
+    margin-top: 20px;
+  }
+}
+
