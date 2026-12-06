@@ -230,11 +230,12 @@ a:focus-visible {
 .sidebar {
   position: fixed;
   inset: 0 auto 0 0;
-  z-index: 5;
+  z-index: 1001;
   display: flex;
   flex-direction: column;
   width: var(--sidebar-width);
   padding: 30px 19px 18px;
+  overflow: hidden;
   background: var(--paper);
   border-right: 1px solid var(--line);
 }
@@ -296,7 +297,16 @@ a:focus-visible {
 
 .sidebar nav {
   display: grid;
+  flex: 1 1 auto;
   gap: 5px;
+  min-height: 0;
+  padding-right: 4px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  align-content: start;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #d5dfc8 transparent;
 }
 
 .nav-link {
@@ -336,6 +346,7 @@ a:focus-visible {
 }
 
 .sidebar-bottom {
+  flex-shrink: 0;
   margin-top: auto;
 }
 
@@ -2019,7 +2030,6 @@ h1 span {
   color: var(--success);
 }
 
-
 /* ==========================================================================
    10. OUVERTURE DE BOOSTERS
    ========================================================================== */
@@ -2292,6 +2302,7 @@ h1 span {
   aspect-ratio: 3 / 4.3;
   perspective: 1200px;
   cursor: pointer;
+  isolation: isolate;
 }
 
 .booster-flip-card:focus-visible {
@@ -2481,7 +2492,8 @@ h1 span {
 }
 
 .booster-flip-card.rarity-legendary.is-revealed {
-  animation: booster-legendary-glow 1.7s ease-in-out infinite;
+  animation: legendary-reveal 1.1s ease-out,
+             booster-legendary-glow 1.7s ease-in-out 1.1s infinite;
 }
 
 @keyframes booster-epic-glow {
@@ -2998,6 +3010,7 @@ h1 span {
 
 .collection-card {
   position: relative;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
   min-width: 0;
@@ -3008,7 +3021,11 @@ h1 span {
   background: #fff;
   box-shadow: 0 4px 13px rgba(38, 51, 27, .03);
   text-align: left;
-  transition: transform .2s, box-shadow .2s, border-color .2s;
+  transform: translateY(0);
+  transition:
+    transform .3s ease,
+    border-color .3s ease,
+    box-shadow .3s ease;
 }
 
 .collection-card:hover {
@@ -3056,27 +3073,32 @@ h1 span {
   padding: 11px 5px 5px;
 }
 
+/* Nom des cartes */
 .collection-card-info strong {
   width: 100%;
   overflow: hidden;
-  color: var(--green-dark);
+  color: #17291c;
   font: 800 12px var(--font-display);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
+/* Nom de l'extension */
 .collection-card-info > span:last-of-type {
   max-width: 100%;
   overflow: hidden;
-  color: #92998e;
+  color: #263d2b;
   font-size: 9px;
+  font-weight: 700;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
+/* Numéro de la carte */
 .collection-card-info small {
-  color: var(--muted-light);
+  color: #354638;
   font-size: 9px;
+  font-weight: 600;
 }
 
 .collection-owned-label {
@@ -3138,11 +3160,31 @@ h1 span {
   pointer-events: none;
 }
 
-/* Bordures par rareté (les effets holo sont en section 13) */
+/* Bordures, halos permanents et couleurs par rareté (les effets holo sont en section 13) */
 
-.collection-card.rarity-rare      { border-color: #c7dcf3; }
-.collection-card.rarity-epic      { border-color: #dfc8ef; }
-.collection-card.rarity-legendary { border-color: #ead9a8; }
+.collection-card.rarity-rare {
+  border-color: #5b9de0;
+  background: linear-gradient(145deg, #dceeff, #a9d1ff);
+  box-shadow:
+    0 0 5px rgba(70, 155, 255, 0.22),
+    0 0 10px rgba(70, 155, 255, 0.10);
+}
+
+.collection-card.rarity-epic {
+  border-color: #a56ad5;
+  background: linear-gradient(145deg, #f0ddff, #d4adf5);
+  box-shadow:
+    0 0 6px rgba(170, 90, 255, 0.25),
+    0 0 12px rgba(170, 90, 255, 0.12);
+}
+
+.collection-card.rarity-legendary {
+  border-color: #d3a52e;
+  background: linear-gradient(145deg, #fff2bd, #f4d36e);
+  box-shadow:
+    0 0 7px rgba(255, 195, 55, 0.28),
+    0 0 14px rgba(255, 195, 55, 0.13);
+}
 
 /* État vide */
 
@@ -3177,17 +3219,24 @@ h1 span {
 /* ---------- Modale de détail ---------- */
 
 .collection-modal-overlay {
-  position: fixed;
-  inset: 0;
+  position: fixed !important;
+  top: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  left: var(--sidebar-width) !important;
   z-index: 1000;
   display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
+  align-items: center !important;
+  justify-content: center !important;
+  width: auto !important;
+  height: 100vh;
+  height: 100dvh;
+  padding: 24px;
   overflow-y: auto;
-  background: rgba(24, 32, 24, .66);
-  backdrop-filter: blur(7px);
-  animation: collection-modal-fade .2s ease;
+  background: rgba(17, 25, 18, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  animation: premium-overlay-in .25s ease both;
 }
 
 .collection-modal {
@@ -3226,7 +3275,7 @@ h1 span {
 }
 
 .collection-modal-image {
-  position: sticky;
+  position: relative;
   top: 0;
   display: grid;
   place-items: center;
@@ -3439,40 +3488,13 @@ h1 span {
 
 /* INSPECTION : POSITION FIXE PAR RAPPORT À L'ÉCRAN */
 
-.collection-modal-overlay {
-  position: fixed !important;
-  top: 0 !important;
-  right: 0 !important;
-  bottom: 0 !important;
-  left: var(--sidebar-width) !important;
-
-  width: auto !important;
-  height: 100vh;
-  height: 100dvh;
-
-  display: flex;
-  align-items: center !important;
-  justify-content: center !important;
-
-  overflow-y: auto;
-  z-index: 1000;
-}
-
-/* La sidebar reste entièrement visible */
-.sidebar {
-  z-index: 1001;
-}
-
 /* Sur mobile, la sidebar devient une barre horizontale */
 @media (max-width: 760px) {
   .collection-modal-overlay {
-    left: 0 !important;
     top: 0 !important;
     right: 0 !important;
     bottom: 0 !important;
-  }
-
-  .collection-modal-overlay {
+    left: 0 !important;
     align-items: center !important;
   }
 }
@@ -3480,14 +3502,6 @@ h1 span {
 /* =========================================
    INSPECTION DE CARTE - DESIGN PREMIUM
 ========================================= */
-
-.collection-modal-overlay {
-  padding: 24px;
-  background: rgba(17, 25, 18, 0.78);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  animation: premium-overlay-in .25s ease both;
-}
 
 .collection-modal-premium {
   --modal-accent: #a8d85d;
@@ -3835,46 +3849,104 @@ h1 span {
   }
 }
 
-/* Mobile */
+/* Mobile : fenêtre devant la sidebar, plus compacte, carte plus petite et centrée */
 
 @media (max-width: 650px) {
   .collection-modal-overlay {
-    align-items: flex-start;
-    padding: 12px;
+    z-index: 2000 !important;
+    left: 0 !important;
+    top: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    width: 100% !important;
+    height: 100dvh !important;
+    padding: 12px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    overflow-y: auto !important;
   }
 
   .collection-modal-premium {
-    grid-template-columns: 1fr;
-    gap: 20px;
-    width: 100%;
-    max-height: calc(100dvh - 24px);
-    padding: 17px;
-    border-radius: 20px;
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+    width: 100% !important;
+    max-width: 430px !important;
+    max-height: calc(100dvh - 24px) !important;
+    margin: auto !important;
+    padding: 13px !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    border-radius: 17px !important;
   }
 
   .collection-modal-art {
-    padding: 15px;
+    gap: 9px !important;
+    padding: 10px !important;
+    border-radius: 13px !important;
+  }
+
+  .collection-modal-art-label {
+    align-self: flex-start;
+    font-size: 8px !important;
+    padding: 6px 9px !important;
   }
 
   .collection-modal-premium .collection-modal-image {
-    width: min(75%, 270px);
+    width: min(52%, 165px) !important;
+    height: auto !important;
+    min-height: 0 !important;
+    aspect-ratio: 5 / 7 !important;
   }
 
   .collection-modal-premium .collection-modal-image img {
-    max-height: 350px;
+    width: 100% !important;
+    height: 100% !important;
+    max-height: 230px !important;
+    object-fit: contain !important;
+  }
+
+  .collection-modal-art-footer {
+    font-size: 9px !important;
   }
 
   .collection-modal-premium .collection-modal-info {
-    gap: 14px;
-    padding-top: 0;
+    gap: 10px !important;
+    padding: 0 2px 3px !important;
   }
 
   .collection-modal-topline {
-    padding-right: 35px;
+    padding-right: 35px !important;
   }
 
   .collection-modal-premium .collection-modal-info h2 {
-    font-size: 24px;
+    font-size: 21px !important;
+  }
+
+  .collection-modal-description {
+    font-size: 11px !important;
+    line-height: 1.6 !important;
+  }
+
+  .collection-modal-details {
+    padding: 4px 12px !important;
+  }
+
+  .collection-modal-details span {
+    padding: 8px 0 !important;
+  }
+
+  .collection-modal-premium .collection-sale-panel {
+    gap: 10px !important;
+    padding: 13px !important;
+  }
+
+  .collection-modal-premium .collection-modal-close {
+    top: 9px !important;
+    right: 9px !important;
+    width: 32px !important;
+    height: 32px !important;
+    z-index: 5 !important;
   }
 }
 
@@ -3883,10 +3955,6 @@ h1 span {
   .collection-modal-premium {
     animation: none;
   }
-}
-
-.collection-modal-image {
-  position: relative;
 }
 
 .collection-modal-image-missing {
@@ -4367,17 +4435,6 @@ h1 span {
    Tous les effets sont activés uniquement au survol.
    ========================================================================== */
 
-.collection-card {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  transform: translateY(0);
-  transition:
-    transform .3s ease,
-    border-color .3s ease,
-    box-shadow .3s ease;
-}
-
 /* Reflet holographique */
 
 .collection-card:not(.collection-card-missing)::before {
@@ -4585,31 +4642,6 @@ h1 span {
   }
 }
 
-/* =========================================
-   HALO PERMANENT DES CARTES RARES ET +
-========================================= */
-
-/* Rare : petit halo bleu permanent */
-.collection-card.rarity-rare {
-  box-shadow:
-    0 0 5px rgba(70, 155, 255, 0.22),
-    0 0 10px rgba(70, 155, 255, 0.10);
-}
-
-/* Épique : petit halo violet permanent */
-.collection-card.rarity-epic {
-  box-shadow:
-    0 0 6px rgba(170, 90, 255, 0.25),
-    0 0 12px rgba(170, 90, 255, 0.12);
-}
-
-/* Légendaire : petit halo doré permanent */
-.collection-card.rarity-legendary {
-  box-shadow:
-    0 0 7px rgba(255, 195, 55, 0.28),
-    0 0 14px rgba(255, 195, 55, 0.13);
-}
-
 /* ==========================================================================
    14. RESPONSIVE
    ========================================================================== */
@@ -4680,6 +4712,7 @@ h1 span {
     height: auto;
     min-height: 64px;
     padding: 12px 16px;
+    overflow: visible !important;
     border-right: 0;
     border-bottom: 1px solid var(--line);
     box-shadow: 0 4px 14px rgba(41, 55, 26, .03);
@@ -4706,14 +4739,18 @@ h1 span {
   }
 
   .sidebar nav {
-     display: flex;
-     gap: 6px;
-     padding-bottom: 5px;
-     overflow-x: auto;
-     overflow-y: hidden;
-     touch-action: pan-x;
-     scrollbar-width: none;
-   }
+    display: flex;
+    flex: 0 0 auto !important;
+    gap: 6px;
+    min-height: auto !important;
+    padding-bottom: 5px;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    overscroll-behavior: auto !important;
+    touch-action: auto !important;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
 
   .sidebar nav::-webkit-scrollbar {
     display: none;
@@ -5259,7 +5296,6 @@ h1 span {
     transition: none;
   }
 }
-
 
 /* =========================================================
    MMI POCKET — NOUVELLE PAGE D'ACCUEIL
@@ -6001,7 +6037,6 @@ h1 span {
 }
 
 .home-activity-content small {
-  color: #9a a39a;
   color: #929b91;
   font-size: 11px;
   overflow: hidden;
@@ -8385,28 +8420,12 @@ h1 span {
    SIDEBAR : DÉFILEMENT AUTOMATIQUE DES ONGLETS
    ========================================= */
 
-.sidebar {
-  overflow: hidden;
-}
-
 .sidebar .brand {
   flex-shrink: 0;
 }
 
 .sidebar > .nav-caption {
   flex-shrink: 0;
-}
-
-.sidebar nav {
-  flex: 1 1 auto;
-  min-height: 0;
-  overflow-y: auto;
-  overflow-x: hidden;
-  align-content: start;
-  overscroll-behavior: contain;
-  scrollbar-width: thin;
-  scrollbar-color: #d5dfc8 transparent;
-  padding-right: 4px;
 }
 
 .sidebar nav::-webkit-scrollbar {
@@ -8421,11 +8440,6 @@ h1 span {
 .sidebar nav::-webkit-scrollbar-track {
   background: transparent;
 }
-
-.sidebar-bottom {
-  flex-shrink: 0;
-}
-
 
 /* =========================================
    NOTES DE MISES À JOUR
@@ -9610,16 +9624,8 @@ h1 span {
    LÉGENDAIRE / MYTHIQUE / DIVIN
    ========================================================= */
 
-.booster-flip-card {
-  isolation: isolate;
-}
-
-/* LÉGENDAIRE — Explosion dorée */
-
-.booster-flip-card.rarity-legendary.is-revealed {
-  animation: legendary-reveal 1.1s ease-out,
-             booster-legendary-glow 1.7s ease-in-out 1.1s infinite;
-}
+/* LÉGENDAIRE — Explosion dorée
+   (l'animation de .booster-flip-card.rarity-legendary.is-revealed est en section 10) */
 
 .booster-flip-card.rarity-legendary.is-revealed::before {
   content: "✦";
@@ -9770,134 +9776,8 @@ h1 span {
   }
 }
 
-/* CORRECTION SCROLL SIDEBAR SUR MOBILE */
-@media (max-width: 760px) {
-  .sidebar {
-    overflow: visible !important;
-  }
-
-  .sidebar nav {
-    flex: 0 0 auto !important;
-    min-height: auto !important;
-    overflow-x: auto !important;
-    overflow-y: hidden !important;
-    overscroll-behavior: auto !important;
-    touch-action: auto !important;
-    -webkit-overflow-scrolling: touch;
-  }
-}
-
-
 /* =========================================
-   COLLECTION — INSPECTION MOBILE AMÉLIORÉE
-========================================= */
-
-@media (max-width: 650px) {
-  /* La fenêtre passe devant la sidebar */
-  .collection-modal-overlay {
-    z-index: 2000 !important;
-    left: 0 !important;
-    top: 0 !important;
-    right: 0 !important;
-    bottom: 0 !important;
-    width: 100% !important;
-    height: 100dvh !important;
-    padding: 12px !important;
-    align-items: center !important;
-    justify-content: center !important;
-    overflow-y: auto !important;
-  }
-
-  /* Fenêtre plus compacte */
-  .collection-modal-premium {
-    display: grid !important;
-    grid-template-columns: 1fr !important;
-    gap: 12px !important;
-    width: 100% !important;
-    max-width: 430px !important;
-    max-height: calc(100dvh - 24px) !important;
-    margin: auto !important;
-    padding: 13px !important;
-    overflow-x: hidden !important;
-    overflow-y: auto !important;
-    border-radius: 17px !important;
-  }
-
-  /* Carte plus petite et centrée */
-  .collection-modal-art {
-    gap: 9px !important;
-    padding: 10px !important;
-    border-radius: 13px !important;
-  }
-
-  .collection-modal-art-label {
-    align-self: flex-start;
-    font-size: 8px !important;
-    padding: 6px 9px !important;
-  }
-
-  .collection-modal-premium .collection-modal-image {
-    width: min(52%, 165px) !important;
-    height: auto !important;
-    min-height: 0 !important;
-    aspect-ratio: 5 / 7 !important;
-  }
-
-  .collection-modal-premium .collection-modal-image img {
-    width: 100% !important;
-    height: 100% !important;
-    max-height: 230px !important;
-    object-fit: contain !important;
-  }
-
-  .collection-modal-art-footer {
-    font-size: 9px !important;
-  }
-
-  /* Informations plus compactes */
-  .collection-modal-premium .collection-modal-info {
-    gap: 10px !important;
-    padding: 0 2px 3px !important;
-  }
-
-  .collection-modal-premium .collection-modal-info h2 {
-    font-size: 21px !important;
-  }
-
-  .collection-modal-description {
-    font-size: 11px !important;
-    line-height: 1.6 !important;
-  }
-
-  .collection-modal-topline {
-    padding-right: 35px !important;
-  }
-
-  .collection-modal-details {
-    padding: 4px 12px !important;
-  }
-
-  .collection-modal-details span {
-    padding: 8px 0 !important;
-  }
-
-  .collection-modal-premium .collection-sale-panel {
-    gap: 10px !important;
-    padding: 13px !important;
-  }
-
-  /* Bouton fermer */
-  .collection-modal-premium .collection-modal-close {
-    top: 9px !important;
-    right: 9px !important;
-    width: 32px !important;
-    height: 32px !important;
-    z-index: 5 !important;
-  }
-}
-
-/* =========================================
-   MMI POCKET — LOADING PREMIUM
+   MMI POCKET — LOADING PREMIUM (aux couleurs du jeu)
 ========================================= */
 
 .mmi-loading {
@@ -9928,10 +9808,11 @@ h1 span {
   align-items: center;
   justify-content: center;
   border-radius: 18px;
-  color: #b6a5ff;
-  background: rgba(139, 112, 255, 0.09);
-  border: 1px solid rgba(139, 112, 255, 0.2);
-  box-shadow: 0 0 35px rgba(139, 112, 255, 0.12);
+  color: var(--green-dark) !important;
+  background: var(--green-soft) !important;
+  border: 1px solid;
+  border-color: var(--green-mid) !important;
+  box-shadow: 0 0 35px rgba(169, 217, 76, 0.22) !important;
   animation: loadingFloat 2.5s ease-in-out infinite;
 }
 
@@ -9942,11 +9823,11 @@ h1 span {
   font-size: 25px;
   font-weight: 850;
   letter-spacing: -0.8px;
-  color: var(--text-primary, #fff);
+  color: var(--ink) !important;
 }
 
 .mmi-loading-content h2 span {
-  color: #a895ff;
+  color: var(--green-text) !important;
 }
 
 .mmi-loading-content p {
@@ -9966,7 +9847,7 @@ h1 span {
   margin-top: 25px;
   overflow: hidden;
   border-radius: 10px;
-  background: rgba(150, 150, 180, 0.14);
+  background: var(--green-soft) !important;
 }
 
 .mmi-loading-bar {
@@ -9976,8 +9857,13 @@ h1 span {
   width: 40%;
   height: 100%;
   border-radius: inherit;
-  background: linear-gradient(90deg, #8270ed, #c0aaff);
-  box-shadow: 0 0 10px rgba(160, 135, 255, 0.5);
+  background: linear-gradient(
+    90deg,
+    var(--green-mid),
+    var(--green),
+    var(--green-mid)
+  ) !important;
+  box-shadow: 0 0 12px rgba(169, 217, 76, 0.55) !important;
   animation: loadingProgress 1.4s ease-in-out infinite;
 }
 
@@ -9996,7 +9882,12 @@ h1 span {
 }
 
 .mmi-loading-stars svg {
-  color: #a895ff;
+  color: var(--green-text) !important;
+}
+
+.mmi-loading-stars,
+.mmi-loading-content p {
+  color: var(--green-dark) !important;
 }
 
 /* Animations */
@@ -10038,48 +9929,6 @@ h1 span {
   }
 }
 
-/* =========================================
-   MMI POCKET — LOADING AUX COULEURS DU JEU
-========================================= */
-
-.mmi-loading-logo {
-  color: var(--green-dark) !important;
-  background: var(--green-soft) !important;
-  border-color: var(--green-mid) !important;
-  box-shadow: 0 0 35px rgba(169, 217, 76, 0.22) !important;
-}
-
-.mmi-loading-content h2 {
-  color: var(--ink) !important;
-}
-
-.mmi-loading-content h2 span {
-  color: var(--green-text) !important;
-}
-
-.mmi-loading-track {
-  background: var(--green-soft) !important;
-}
-
-.mmi-loading-bar {
-  background: linear-gradient(
-    90deg,
-    var(--green-mid),
-    var(--green),
-    var(--green-mid)
-  ) !important;
-  box-shadow: 0 0 12px rgba(169, 217, 76, 0.55) !important;
-}
-
-.mmi-loading-stars,
-.mmi-loading-content p {
-  color: var(--green-dark) !important;
-}
-
-.mmi-loading-stars svg {
-  color: var(--green-text) !important;
-}
-
 
 /* =========================================
    RARETÉS SAISONNIÈRES
@@ -10095,7 +9944,8 @@ h1 span {
 }
 
 .collection-card.rarity-festive {
-  border-color: #b7d9bd;
+  border-color: #d74750;
+  background: linear-gradient(145deg, #d8f5d9, #f4c4c7);
   box-shadow:
     0 0 6px rgba(30, 130, 65, .18),
     0 0 12px rgba(210, 45, 55, .12);
@@ -10137,7 +9987,8 @@ h1 span {
 }
 
 .collection-card.rarity-spooky {
-  border-color: #d3a2ef;
+  border-color: #a45be0;
+  background: linear-gradient(145deg, #e5c7ff, #ffcf9c);
   box-shadow:
     0 0 6px rgba(150, 75, 210, .2),
     0 0 12px rgba(255, 130, 35, .13);
@@ -10426,6 +10277,7 @@ h1 span {
 
 /* =========================================
    COLLECTION — COULEURS DES RARETÉS
+   (rare, épique, légendaire : section 11 ; festif, effrayant : raretés saisonnières)
 ========================================= */
 
 .collection-card.rarity-common {
@@ -10436,21 +10288,6 @@ h1 span {
 .collection-card.rarity-uncommon {
   background: linear-gradient(145deg, #e0f5d9, #bce6ad);
   border-color: #7dbb69;
-}
-
-.collection-card.rarity-rare {
-  background: linear-gradient(145deg, #dceeff, #a9d1ff);
-  border-color: #5b9de0;
-}
-
-.collection-card.rarity-epic {
-  background: linear-gradient(145deg, #f0ddff, #d4adf5);
-  border-color: #a56ad5;
-}
-
-.collection-card.rarity-legendary {
-  background: linear-gradient(145deg, #fff2bd, #f4d36e);
-  border-color: #d3a52e;
 }
 
 .collection-card.rarity-mythic {
@@ -10468,16 +10305,6 @@ h1 span {
     #fff0b8
   );
   border-color: #bd91df;
-}
-
-.collection-card.rarity-festive {
-  background: linear-gradient(145deg, #d8f5d9, #f4c4c7);
-  border-color: #d74750;
-}
-
-.collection-card.rarity-spooky {
-  background: linear-gradient(145deg, #e5c7ff, #ffcf9c);
-  border-color: #a45be0;
 }
 
 /* Effet de survol commun */
@@ -10519,21 +10346,4 @@ h1 span {
     #aebda5 85%,
     transparent
   );
-}
-
-/* Nom des cartes */
-.collection-card-info strong {
-  color: #17291c;
-}
-
-/* Nom de l'extension */
-.collection-card-info > span:last-of-type {
-  color: #263d2b;
-  font-weight: 700;
-}
-
-/* Numéro de la carte */
-.collection-card-info small {
-  color: #354638;
-  font-weight: 600;
 }
