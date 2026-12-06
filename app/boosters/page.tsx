@@ -34,7 +34,14 @@ type WonCard = {
   image_position_x: number;
   image_position_y: number;
   image_zoom: number;
-  rarity: 'common' | 'uncommon' | 'rare' | 'epic' | 'legendary' | 'mythic' | 'divine';
+  rarity:
+    | 'common'
+    | 'uncommon'
+    | 'rare'
+    | 'epic'
+    | 'legendary'
+    | 'mythic'
+    | 'divine';
   card_number: number | null;
 };
 
@@ -43,16 +50,6 @@ type OpeningResult = {
   energy_spent: number;
   lucky?: boolean;
   cards: WonCard[];
-};
-
-const rarityLabels: Record<string, string> = {
-  common: 'Commune',
-  uncommon: 'Peu commune',
-  rare: 'Rare',
-  epic: 'Épique',
-  legendary: 'Légendaire',
-  mythic: 'Mythique',
-  divine: 'Divin',
 };
 
 const rarityOrder: Record<WonCard['rarity'], number> = {
@@ -245,7 +242,10 @@ export default function BoostersPage() {
         .in('id', cardIds);
 
       if (framingError) {
-        console.error('Erreur récupération cadrage des cartes :', framingError);
+        console.error(
+          'Erreur récupération cadrage des cartes :',
+          framingError
+        );
       }
 
       const framingMap = new Map(
@@ -264,10 +264,11 @@ export default function BoostersPage() {
       });
     }
 
+    // Les cartes les plus rares apparaissent en dernier.
     opening.cards.sort(
       (a, b) => rarityOrder[a.rarity] - rarityOrder[b.rarity]
     );
-    
+
     setResult(opening);
 
     if (energy >= maxEnergy) {
@@ -294,6 +295,45 @@ export default function BoostersPage() {
       setShowSummary(true);
     }
   }
+
+  function revealOrNextCard() {
+    if (!result || showSummary) return;
+
+    if (!isCardRevealed) {
+      setIsCardRevealed(true);
+    } else {
+      nextCard();
+    }
+  }
+
+  // Gestion de la barre Espace pendant l'ouverture.
+  useEffect(() => {
+    if (!result || showSummary) return;
+
+    function handleSpacebar(event: KeyboardEvent) {
+      if (event.code !== 'Space' || event.repeat) return;
+
+      event.preventDefault();
+
+      if (!isCardRevealed) {
+        setIsCardRevealed(true);
+        return;
+      }
+
+      if (currentCardIndex < result!.cards.length - 1) {
+        setCurrentCardIndex((current) => current + 1);
+        setIsCardRevealed(false);
+      } else {
+        setShowSummary(true);
+      }
+    }
+
+    window.addEventListener('keydown', handleSpacebar);
+
+    return () => {
+      window.removeEventListener('keydown', handleSpacebar);
+    };
+  }, [result, showSummary, isCardRevealed, currentCardIndex]);
 
   function closeOpening() {
     setResult(null);
@@ -381,7 +421,12 @@ export default function BoostersPage() {
                       {productImage ? (
                         <img
                           src={productImage}
-                          alt={booster.image_url ? booster.name : extension?.name ?? booster.name}
+                          alt={
+                            booster.image_url
+                              ? booster.name
+                              : extension?.name ?? booster.name
+                          }
+                          draggable={false}
                           style={{
                             objectPosition: `${positionX ?? 50}% ${positionY ?? 50}%`,
                             transform: `scale(${zoom ?? 1})`,
@@ -431,7 +476,14 @@ export default function BoostersPage() {
       {/* OUVERTURE DES CARTES */}
 
       {result && !showSummary && currentCard && (
-        <section className="booster-opening">
+        <section
+          className="booster-opening"
+          style={{
+            userSelect: 'none',
+            WebkitUserSelect: 'none',
+          }}
+          onDragStart={(event) => event.preventDefault()}
+        >
 
           {result.lucky && (
             <div className="lucky-booster-banner">
@@ -477,13 +529,7 @@ export default function BoostersPage() {
               } rarity-${currentCard.rarity} ${
                 result.lucky ? 'lucky-booster-card' : ''
               }`}
-              onClick={() => {
-                if (!isCardRevealed) {
-                  setIsCardRevealed(true);
-                } else {
-                  nextCard();
-                }
-              }}
+              onClick={revealOrNextCard}
               role="button"
               tabIndex={0}
               aria-label={
@@ -491,17 +537,6 @@ export default function BoostersPage() {
                   ? 'Passer à la carte suivante'
                   : 'Révéler la carte'
               }
-              onKeyDown={(event) => {
-                if (event.key === 'Enter' || event.key === ' ') {
-                  event.preventDefault();
-
-                  if (!isCardRevealed) {
-                    setIsCardRevealed(true);
-                  } else {
-                    nextCard();
-                  }
-                }
-              }}
             >
               <div className="booster-card-inner">
 
@@ -520,6 +555,7 @@ export default function BoostersPage() {
                       <img
                         src={currentCard.image_url}
                         alt={currentCard.name}
+                        draggable={false}
                         style={{
                           objectPosition: `${currentCard.image_position_x ?? 50}% ${currentCard.image_position_y ?? 50}%`,
                           transform: `scale(${currentCard.image_zoom ?? 1})`,
@@ -554,7 +590,7 @@ export default function BoostersPage() {
                 className="booster-reveal-button"
                 onClick={() => setIsCardRevealed(true)}
               >
-                ✨ Révéler la carte
+                Révéler la carte
               </button>
             ) : (
               <button
@@ -575,6 +611,10 @@ export default function BoostersPage() {
               Passer au récapitulatif
             </button>
           </div>
+
+          <p className="booster-keyboard-hint">
+            Appuie sur ESPACE pour révéler ou passer à la carte suivante
+          </p>
 
         </section>
       )}
@@ -618,6 +658,7 @@ export default function BoostersPage() {
                       <img
                         src={card.image_url}
                         alt={card.name}
+                        draggable={false}
                         style={{
                           objectPosition: `${card.image_position_x ?? 50}% ${card.image_position_y ?? 50}%`,
                           transform: `scale(${card.image_zoom ?? 1})`,
