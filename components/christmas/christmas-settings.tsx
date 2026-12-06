@@ -93,7 +93,7 @@ export function ChristmasSettings() {
           </span>
           <h2>🎄 Thème de Noël</h2>
           <p>
-            Active ou désactive l'ambiance de Noël sur tout MMI Pocket.
+            Active ou désactive l&apos;ambiance de Noël sur tout MMI Pocket.
           </p>
         </div>
 
