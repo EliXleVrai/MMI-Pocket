@@ -10192,6 +10192,7 @@ h1 span {
   }
 }
 
+
 /* Menu déroulant des extensions */
 .card-extension-dropdown {
   display: flex;
@@ -10216,10 +10217,10 @@ h1 span {
   justify-content: space-between;
   gap: 12px;
   padding: 12px 15px;
-  background: #151d19;
-  border: 1px solid #34483b;
+  background: var(--card-bg, inherit);
+  border: 1px solid var(--border-color, currentColor);
   border-radius: 10px;
-  color: #e8f5eb;
+  color: inherit;
   cursor: pointer;
   list-style: none;
   transition: border-color 0.2s, background 0.2s;
@@ -10232,13 +10233,12 @@ h1 span {
 .card-extension-dropdown summary::after {
   content: "⌄";
   font-size: 18px;
-  color: #70d695;
+  color: var(--primary-color, #42bd70);
   transition: transform 0.2s;
 }
 
 .card-extension-dropdown details[open] summary {
-  border-color: #42bd70;
-  background: #1b2920;
+  border-color: var(--primary-color, #42bd70);
 }
 
 .card-extension-dropdown details[open] summary::after {
@@ -10251,8 +10251,8 @@ h1 span {
   gap: 5px;
   margin-top: 6px;
   padding: 10px;
-  background: #111915;
-  border: 1px solid #34483b;
+  background: var(--card-bg, inherit);
+  border: 1px solid var(--border-color, currentColor);
   border-radius: 10px;
   max-height: 220px;
   overflow-y: auto;
@@ -10270,19 +10270,19 @@ h1 span {
 }
 
 .card-extension-dropdown .card-extension-checkbox:hover {
-  background: #24382a;
+  background: var(--hover-bg, rgba(128, 128, 128, 0.12));
 }
 
 .card-extension-dropdown .card-extension-checkbox input {
   width: 17px;
   height: 17px;
-  accent-color: #42bd70;
+  accent-color: var(--primary-color, #42bd70);
   cursor: pointer;
   flex-shrink: 0;
 }
 
 .card-extension-dropdown .card-extension-checkbox span {
-  color: #e5eee7;
+  color: inherit;
   font-size: 14px;
 }
 
