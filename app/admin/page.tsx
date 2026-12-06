@@ -8,6 +8,7 @@ import { BoosterManager } from '@/components/booster-manager';
 import { PlayerManager } from '@/components/player-manager';
 import { AdminDashboard } from '@/components/admin-dashboard';
 import { UpdateNotesManager } from '@/components/update-notes-manager';
+import { ChristmasSettings } from '@/components/christmas/christmas-settings';
 
 export default async function AdminPage() {
   const supabase = await createClient();
@@ -40,6 +41,8 @@ export default async function AdminPage() {
         <h2>Bienvenue, @{profile.username}</h2>
         <p>Tu es connecté en tant qu&apos;administrateur.</p>
       </section>
+
+      <ChristmasSettings />
 
       <AdminDashboard />
 
