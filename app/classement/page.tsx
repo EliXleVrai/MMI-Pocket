@@ -79,17 +79,22 @@ export default async function RankingPage() {
 
   if (!user) redirect('/login');
 
-  const { data: profile } = await supabase
-    .from('profiles')
-    .select('username')
-    .eq('id', user.id)
-    .single();
+    // Chargement du profil et du classement en parallèle.
+  const [profileResult, leaderboardResult] = await Promise.all([
+    supabase
+      .from('profiles')
+      .select('username')
+      .eq('id', user.id)
+      .single(),
 
-  if (!profile?.username) redirect('/choisir-pseudo');
+    supabase.rpc('get_player_leaderboard'),
+  ]);
 
-  const { data, error } = await supabase.rpc(
-    'get_player_leaderboard'
-  );
+  if (!profileResult.data?.username) {
+    redirect('/choisir-pseudo');
+  }
+
+  const { data, error } = leaderboardResult;
 
   if (error) {
     console.error('Erreur classement :', error);
@@ -100,9 +105,16 @@ export default async function RankingPage() {
     'avatar_url'
   >[];
 
-  const { data: profiles } = await supabase
-    .from('profiles')
-    .select('id, avatar_url');
+  // Récupération uniquement des photos des joueurs classés.
+  const playerIds = leaderboard.map((player) => player.user_id);
+
+  const { data: profiles } =
+    playerIds.length > 0
+      ? await supabase
+          .from('profiles')
+          .select('id, avatar_url')
+          .in('id', playerIds)
+      : { data: [] };
 
   const avatarMap = new Map(
     (profiles ?? []).map((item) => [
