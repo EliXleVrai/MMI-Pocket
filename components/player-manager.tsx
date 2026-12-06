@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
@@ -30,6 +31,13 @@ type PlayerProviders = {
   discord?: string | null;
 };
 
+type ResourceAction = 'refill_energy' | 'add_coins';
+
+type PendingAction = {
+  player: Player;
+  action: ResourceAction;
+};
+
 export function PlayerManager() {
   const supabase = createClient();
 
@@ -39,6 +47,7 @@ export function PlayerManager() {
   const [search, setSearch] = useState('');
   const [loading, setLoading] = useState(true);
   const [actionPlayer, setActionPlayer] = useState<string | null>(null);
+  const [pendingAction, setPendingAction] = useState<PendingAction | null>(null);
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
   const [providerError, setProviderError] = useState('');
@@ -48,13 +57,15 @@ export function PlayerManager() {
     setError('');
     setProviderError('');
 
-    const [playersResult, providersResult] = await Promise.all([
+    const [playersResult, providersResult, walletResult] = await Promise.all([
       supabase
         .from('profiles')
         .select('id, username, display_name, avatar_url, role, created_at')
         .order('created_at', { ascending: false }),
 
       supabase.rpc('admin_list_player_auth_providers'),
+
+      supabase.rpc('admin_list_player_wallets'),
     ]);
 
     if (playersResult.error) {
@@ -63,16 +74,8 @@ export function PlayerManager() {
       return;
     }
 
-    const playerList = (playersResult.data ?? []) as Player[];
-
-    // Les portefeuilles sont privés : chaque joueur ne peut lire que le sien.
-    // On récupère donc les ressources via une fonction réservée aux admins.
-    const walletResult = await supabase.rpc('admin_list_player_wallets');
-
     if (walletResult.error) {
-      setError(
-        `Impossible de récupérer les portefeuilles : ${walletResult.error.message}`
-      );
+      setError(`Erreur lors du chargement des ressources : ${walletResult.error.message}`);
       setLoading(false);
       return;
     }
@@ -88,9 +91,7 @@ export function PlayerManager() {
     if (providersResult.error) {
       setProviderError(providersResult.error.message);
     } else {
-      const authProviders = (providersResult.data ?? []) as AuthProvider[];
-
-      authProviders.forEach((item) => {
+      (providersResult.data ?? []).forEach((item: AuthProvider) => {
         if (!providerMap[item.user_id]) {
           providerMap[item.user_id] = {};
         }
@@ -105,7 +106,7 @@ export function PlayerManager() {
       });
     }
 
-    setPlayers(playerList);
+    setPlayers((playersResult.data ?? []) as Player[]);
     setWallets(walletMap);
     setProviders(providerMap);
     setLoading(false);
@@ -121,10 +122,9 @@ export function PlayerManager() {
     if (!query) return players;
 
     return players.filter((player) =>
-      [
-        player.username ?? '',
-        player.display_name ?? '',
-      ].some((value) => value.toLowerCase().includes(query))
+      [player.username ?? '', player.display_name ?? ''].some(
+        (value) => value.toLowerCase().includes(query)
+      )
     );
   }, [players, search]);
 
@@ -136,20 +136,18 @@ export function PlayerManager() {
     });
   }
 
-  async function updateResources(player: Player, action: 'refill_energy' | 'add_coins') {
+  async function confirmResourceAction() {
+    if (!pendingAction) return;
+
+    const { player, action } = pendingAction;
     const playerName = player.display_name || player.username || 'ce joueur';
-
-    const confirmation = action === 'refill_energy'
-      ? `Recharger l'énergie de ${playerName} au maximum ?`
-      : `Ajouter 100 pièces à ${playerName} ?`;
-
-    if (!window.confirm(confirmation)) return;
 
     setActionPlayer(player.id);
     setError('');
     setMessage('');
+    setPendingAction(null);
 
-    const { error: actionError } = await supabase.rpc(
+    const { data, error: actionError } = await supabase.rpc(
       'admin_update_player_resources',
       {
         p_user_id: player.id,
@@ -163,13 +161,30 @@ export function PlayerManager() {
       return;
     }
 
+    if (!data || data.success !== true) {
+      setError('La modification n’a pas été confirmée par Supabase.');
+      setActionPlayer(null);
+      return;
+    }
+
+    const updatedWallet: Wallet = {
+      user_id: data.user_id,
+      energy: Number(data.energy),
+      max_energy: Number(data.max_energy),
+      coins: Number(data.coins),
+    };
+
+    setWallets((previous) => ({
+      ...previous,
+      [updatedWallet.user_id]: updatedWallet,
+    }));
+
     setMessage(
       action === 'refill_energy'
-        ? `Énergie rechargée pour ${playerName}.`
+        ? `Énergie rechargée au maximum pour ${playerName}.`
         : `100 pièces ajoutées à ${playerName}.`
     );
 
-    await loadPlayers();
     setActionPlayer(null);
   }
 
@@ -189,21 +204,17 @@ export function PlayerManager() {
         }`}
       >
         <span className="admin-provider-dot" />
-
         <div>
-          <strong>
-            {provider === 'google' ? 'Google' : 'Discord'}
-          </strong>
-
-          <span>
-            {connected
-              ? email || 'Compte connecté'
-              : 'Non connecté'}
-          </span>
+          <strong>{provider === 'google' ? 'Google' : 'Discord'}</strong>
+          <span>{connected ? email || 'Compte connecté' : 'Non connecté'}</span>
         </div>
       </div>
     );
   }
+
+  const pendingPlayerName = pendingAction
+    ? pendingAction.player.display_name || pendingAction.player.username || 'ce joueur'
+    : '';
 
   return (
     <section className="admin-manager">
@@ -212,7 +223,6 @@ export function PlayerManager() {
           <h2>Joueurs</h2>
           <p>Consulte les comptes et gère leurs ressources.</p>
         </div>
-
         <span>{players.length} joueur(s)</span>
       </div>
 
@@ -229,8 +239,7 @@ export function PlayerManager() {
 
       {providerError && (
         <p className="form-error">
-          Impossible de récupérer les comptes Google et Discord :
-          {' '}{providerError}
+          Impossible de récupérer les comptes Google et Discord : {providerError}
         </p>
       )}
 
@@ -279,24 +288,16 @@ export function PlayerManager() {
                     </strong>
 
                     <span>@{player.username || 'non défini'}</span>
-
                     <span>Inscrit le {formatDate(player.created_at)}</span>
 
                     <div className="admin-player-providers">
-                      <ProviderStatus
-                        provider="google"
-                        email={playerProviders.google}
-                      />
-
-                      <ProviderStatus
-                        provider="discord"
-                        email={playerProviders.discord}
-                      />
+                      <ProviderStatus provider="google" email={playerProviders.google} />
+                      <ProviderStatus provider="discord" email={playerProviders.discord} />
                     </div>
 
                     <div className="admin-player-resources">
                       <span>
-                        ⚡ Énergie : {' '}
+                        ⚡ Énergie :{' '}
                         <strong>
                           {wallet
                             ? `${wallet.energy} / ${wallet.max_energy}`
@@ -305,7 +306,7 @@ export function PlayerManager() {
                       </span>
 
                       <span>
-                        🪙 Pièces : {' '}
+                        🪙 Pièces :{' '}
                         <strong>
                           {wallet
                             ? Number(wallet.coins).toLocaleString('fr-FR')
@@ -319,7 +320,9 @@ export function PlayerManager() {
                         type="button"
                         className="secondary-button"
                         disabled={isBusy || !wallet}
-                        onClick={() => updateResources(player, 'refill_energy')}
+                        onClick={() =>
+                          setPendingAction({ player, action: 'refill_energy' })
+                        }
                       >
                         {isBusy ? 'Patiente...' : '⚡ Recharger énergie'}
                       </button>
@@ -328,7 +331,9 @@ export function PlayerManager() {
                         type="button"
                         className="secondary-button"
                         disabled={isBusy || !wallet}
-                        onClick={() => updateResources(player, 'add_coins')}
+                        onClick={() =>
+                          setPendingAction({ player, action: 'add_coins' })
+                        }
                       >
                         {isBusy ? 'Patiente...' : '🪙 +100 pièces'}
                       </button>
@@ -349,6 +354,59 @@ export function PlayerManager() {
             })}
           </div>
         </details>
+      )}
+
+      {pendingAction && (
+        <div
+          className="admin-game-modal-overlay"
+          onClick={() => setPendingAction(null)}
+        >
+          <div
+            className="admin-game-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="admin-game-modal-title"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <div className="admin-game-modal-icon">
+              {pendingAction.action === 'refill_energy' ? '⚡' : '🪙'}
+            </div>
+
+            <span className="admin-game-modal-eyebrow">
+              ADMINISTRATION MMI POCKET
+            </span>
+
+            <h3 id="admin-game-modal-title">
+              {pendingAction.action === 'refill_energy'
+                ? 'Recharger l’énergie'
+                : 'Ajouter des pièces'}
+            </h3>
+
+            <p>
+              {pendingAction.action === 'refill_energy'
+                ? `Veux-tu recharger l’énergie de ${pendingPlayerName} au maximum ?`
+                : `Veux-tu ajouter 100 pièces au compte de ${pendingPlayerName} ?`}
+            </p>
+
+            <div className="admin-game-modal-actions">
+              <button
+                type="button"
+                className="secondary-button"
+                onClick={() => setPendingAction(null)}
+              >
+                Annuler
+              </button>
+
+              <button
+                type="button"
+                className="primary-button"
+                onClick={confirmResourceAction}
+              >
+                Confirmer
+              </button>
+            </div>
+          </div>
+        </div>
       )}
     </section>
   );
