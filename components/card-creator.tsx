@@ -25,7 +25,7 @@ export function CardCreator() {
   const [extensions, setExtensions] = useState<Extension[]>([]);
   const [name, setName] = useState('');
   const [description, setDescription] = useState('');
-  const [extensionId, setExtensionId] = useState('');
+  const [selectedExtensionIds, setSelectedExtensionIds] = useState<string[]>([]);
   const [rarity, setRarity] = useState<Rarity>('common');
   const [imageUrl, setImageUrl] = useState('');
   const [imageFile, setImageFile] = useState<File | null>(null);
@@ -53,7 +53,6 @@ export function CardCreator() {
         setError('Impossible de charger les extensions.');
       } else {
         setExtensions(data ?? []);
-        if (data?.length) setExtensionId(data[0].id);
       }
 
       setLoadingExtensions(false);
@@ -73,6 +72,14 @@ export function CardCreator() {
 
     return () => URL.revokeObjectURL(objectUrl);
   }, [imageFile, imageUrl]);
+
+  function toggleExtension(extensionId: string) {
+    setSelectedExtensionIds((current) =>
+      current.includes(extensionId)
+        ? current.filter((id) => id !== extensionId)
+        : [...current, extensionId]
+    );
+  }
 
   function handleImageChange(file: File | null) {
     setError('');
@@ -107,8 +114,8 @@ export function CardCreator() {
     setError('');
     setMessage('');
 
-    if (!extensionId) {
-      setError('Choisis une extension.');
+    if (selectedExtensionIds.length === 0) {
+      setError('Choisis au moins une extension.');
       return;
     }
 
@@ -174,10 +181,13 @@ export function CardCreator() {
       finalImageUrl = publicUrlData.publicUrl;
     }
 
+    // La première extension sélectionnée reste l'extension principale.
+    const primaryExtensionId = selectedExtensionIds[0];
+
     const { data: lastCard, error: numberError } = await supabase
       .from('cards')
       .select('card_number')
-      .eq('extension_id', extensionId)
+      .eq('extension_id', primaryExtensionId)
       .not('card_number', 'is', null)
       .order('card_number', { ascending: false })
       .limit(1)
@@ -191,10 +201,10 @@ export function CardCreator() {
 
     const nextNumber = (lastCard?.card_number ?? 0) + 1;
 
-    const { error: insertError } = await supabase
+    const { data: newCard, error: insertError } = await supabase
       .from('cards')
       .insert({
-        extension_id: extensionId,
+        extension_id: primaryExtensionId,
         name: name.trim(),
         description: description.trim() || null,
         image_url: finalImageUrl,
@@ -205,10 +215,35 @@ export function CardCreator() {
         image_position_x: imagePositionX,
         image_position_y: imagePositionY,
         image_zoom: imageZoom,
-      });
+      })
+      .select('id')
+      .single();
 
-    if (insertError) {
-      setError(`Impossible de créer la carte : ${insertError.message}`);
+    if (insertError || !newCard) {
+      setError(
+        `Impossible de créer la carte : ${insertError?.message ?? 'Erreur inconnue'}`
+      );
+      setSaving(false);
+      return;
+    }
+
+    // Enregistre toutes les extensions associées à la carte.
+    const associations = selectedExtensionIds.map((extensionId) => ({
+      card_id: newCard.id,
+      extension_id: extensionId,
+    }));
+
+    const { error: associationError } = await supabase
+      .from('card_extensions')
+      .insert(associations);
+
+    if (associationError) {
+      // On supprime la carte créée si ses associations n'ont pas pu être enregistrées.
+      await supabase.from('cards').delete().eq('id', newCard.id);
+
+      setError(
+        `Impossible d'associer les extensions : ${associationError.message}`
+      );
       setSaving(false);
       return;
     }
@@ -216,6 +251,7 @@ export function CardCreator() {
     setMessage(`Carte créée avec succès ! Numéro : ${nextNumber}`);
     setName('');
     setDescription('');
+    setSelectedExtensionIds([]);
     setRarity('common');
     setGenre('Personnage');
     setImageUrl('');
@@ -236,7 +272,7 @@ export function CardCreator() {
   return (
     <section className="profile-card">
       <h2>Créer une carte</h2>
-      <p>Ajoute une nouvelle carte à une extension de MMI Pocket.</p>
+      <p>Ajoute une nouvelle carte à une ou plusieurs extensions de MMI Pocket.</p>
 
       <form onSubmit={createCard} className="card-creator-form">
         <label htmlFor="card-name">Nom de la carte</label>
@@ -269,24 +305,34 @@ export function CardCreator() {
           <option value="Objet">Objet</option>
         </select>
 
-        <label htmlFor="card-extension">Extension</label>
-        <select
-          id="card-extension"
-          value={extensionId}
-          onChange={(event) => setExtensionId(event.target.value)}
-          disabled={loadingExtensions || extensions.length === 0}
-          required
-        >
-          {loadingExtensions && <option>Chargement...</option>}
+        <label>Extensions de la carte</label>
+
+        <div className="card-extension-checkboxes">
+          {loadingExtensions && <p>Chargement des extensions...</p>}
+
           {!loadingExtensions && extensions.length === 0 && (
-            <option value="">Aucune extension disponible</option>
+            <p>Aucune extension disponible.</p>
           )}
+
           {extensions.map((extension) => (
-            <option key={extension.id} value={extension.id}>
-              {extension.name}
-            </option>
+            <label
+              key={extension.id}
+              className="card-extension-checkbox"
+            >
+              <input
+                type="checkbox"
+                checked={selectedExtensionIds.includes(extension.id)}
+                onChange={() => toggleExtension(extension.id)}
+              />
+              <span>{extension.name}</span>
+            </label>
           ))}
-        </select>
+        </div>
+
+        <small>
+          Tu peux sélectionner plusieurs extensions pour partager cette carte
+          entre elles. La première sélectionnée sera l’extension principale.
+        </small>
 
         <label htmlFor="card-rarity">Rareté</label>
         <select
@@ -410,7 +456,12 @@ export function CardCreator() {
         <button
           type="submit"
           className="button-primary"
-          disabled={saving || loadingExtensions || extensions.length === 0}
+          disabled={
+            saving ||
+            loadingExtensions ||
+            extensions.length === 0 ||
+            selectedExtensionIds.length === 0
+          }
         >
           {saving ? 'Création en cours...' : 'Créer la carte'}
         </button>
