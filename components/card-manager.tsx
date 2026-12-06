@@ -521,7 +521,7 @@ export function CardManager() {
           {previewUrl && (
             <>
               <div className="card-image-adjustments">
-                <h4>Réglage de l'image</h4>
+                <h4>Réglage de l&apos;image</h4>
 
                 <label>
                   Position horizontale : {imagePositionX} %
@@ -580,7 +580,7 @@ export function CardManager() {
               </div>
 
               <div className="card-image-preview">
-                <p>Aperçu de l'image</p>
+                <p>Aperçu de l&apos;image</p>
 
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
