@@ -937,3 +937,11 @@
     font-size: 10px;
   }
 }
+
+.christmas-ranking {
+  width: 100%;
+  max-width: var(--page-max);
+  margin-left: auto;
+  margin-right: auto;
+  box-sizing: border-box;
+}
