@@ -13,7 +13,9 @@ type Rarity =
   | 'uncommon'
   | 'rare'
   | 'epic'
-  | 'legendary';
+  | 'legendary'
+  | 'mythic'
+  | 'divine';
 
 type Genre = 'Terrain' | 'Personnage' | 'Objet';
 
@@ -295,6 +297,8 @@ export function CardCreator() {
           <option value="rare">Rare</option>
           <option value="epic">Épique</option>
           <option value="legendary">Légendaire</option>
+          <option value="mythic">Mythique</option>
+          <option value="divine">Divin</option>
         </select>
 
         <label htmlFor="card-image-file">Importer une image</label>
