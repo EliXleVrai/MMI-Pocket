@@ -853,3 +853,281 @@
     animation: none !important;
   }
 }
+
+
+/* =========================================
+   CORRECTIFS NOËL — CONTRASTE ET ADMIN
+   ========================================= */
+
+/* Textes des cartes mises en avant */
+
+.christmas-mode .home-featured-info {
+  background: #193d2e;
+  color: #edf5e9;
+}
+
+.christmas-mode .home-featured-info > span {
+  color: #b9dfa8;
+}
+
+.christmas-mode .home-featured-info strong {
+  color: #f0f6ec;
+}
+
+.christmas-mode .home-featured-info small {
+  color: #b5cbb6;
+}
+
+.christmas-mode .home-featured-image {
+  background: #204936;
+}
+
+/* Messages de chargement */
+
+.christmas-mode .mmi-loading {
+  color: #edf5e9;
+}
+
+.christmas-mode .mmi-loading-content h2,
+.christmas-mode .mmi-loading-content h2 span {
+  color: #edf5e9 !important;
+}
+
+.christmas-mode .mmi-loading-content p,
+.christmas-mode .mmi-loading-stars {
+  color: #c8d9c8 !important;
+  opacity: 1 !important;
+}
+
+.christmas-mode .mmi-loading-logo {
+  color: #d7edca !important;
+  background: #28543a !important;
+  border-color: #527b59 !important;
+}
+
+.christmas-mode .mmi-loading-track {
+  background: #315744 !important;
+}
+
+.christmas-mode .mmi-loading-bar {
+  background: linear-gradient(
+    90deg,
+    #82b875,
+    #d9e9a5,
+    #82b875
+  ) !important;
+}
+
+/* =========================================
+   ADMIN — STYLE DE BASE
+   Fonctionne même sans le thème de Noël
+   ========================================= */
+
+.christmas-admin-card {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 24px;
+  margin: 28px 0;
+  border: 1px solid #dce9d9;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #ffffff 0%, #f5faf3 100%);
+  color: #244b34;
+  box-shadow: 0 8px 25px rgba(23, 75, 53, .06);
+}
+
+.christmas-admin-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.christmas-admin-heading > div {
+  min-width: 0;
+  flex: 1;
+}
+
+.christmas-admin-eyebrow {
+  display: block;
+  margin-bottom: 8px;
+  color: #398050;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+}
+
+.christmas-admin-heading h2 {
+  margin: 0 0 7px;
+  color: #174b35;
+  font-size: 21px;
+}
+
+.christmas-admin-heading p {
+  margin: 0;
+  color: #737e72;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.christmas-admin-status {
+  flex-shrink: 0;
+  padding: 7px 13px;
+  border-radius: 30px;
+  background: #f0eeee;
+  color: #666;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.christmas-admin-status.is-enabled {
+  background: #e1f3df;
+  color: #287c49;
+}
+
+.christmas-admin-info {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 24px 0;
+}
+
+.christmas-admin-info > div {
+  min-width: 0;
+  padding: 15px;
+  border: 1px solid #e6eee3;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .8);
+}
+
+.christmas-admin-info span {
+  display: block;
+  margin-bottom: 7px;
+  color: #828b80;
+  font-size: 12px;
+}
+
+.christmas-admin-info strong {
+  display: block;
+  color: #244b34;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.christmas-admin-button {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 12px;
+  background: #174b35;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background .2s, transform .2s;
+}
+
+.christmas-admin-button:hover:not(:disabled) {
+  background: #236044;
+  transform: translateY(-1px);
+}
+
+.christmas-admin-button:disabled {
+  opacity: .6;
+  cursor: wait;
+  transform: none;
+}
+
+.christmas-admin-error {
+  margin: 12px 0 0;
+  color: #b52e3a;
+  font-size: 13px;
+}
+
+.christmas-admin-footnote {
+  margin: 13px 0 0;
+  color: #858b82;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* =========================================
+   ADMIN — ADAPTATION NOËL
+   ========================================= */
+
+.christmas-mode .christmas-admin-card {
+  border-color: #426c50;
+  background: linear-gradient(135deg, #193d2e, #204936);
+  color: #edf5e9;
+}
+
+.christmas-mode .christmas-admin-heading h2 {
+  color: #edf5e9;
+}
+
+.christmas-mode .christmas-admin-heading p {
+  color: #c8d9c8;
+}
+
+.christmas-mode .christmas-admin-eyebrow {
+  color: #b9dfa8;
+}
+
+.christmas-mode .christmas-admin-info > div {
+  border-color: #426c50;
+  background: #153728;
+}
+
+.christmas-mode .christmas-admin-info span {
+  color: #a5bba8;
+}
+
+.christmas-mode .christmas-admin-info strong {
+  color: #edf5e9;
+}
+
+.christmas-mode .christmas-admin-status {
+  background: #34443a;
+  color: #d4e0d2;
+}
+
+.christmas-mode .christmas-admin-status.is-enabled {
+  background: #28583b;
+  color: #c8edbb;
+}
+
+.christmas-mode .christmas-admin-button {
+  background: #b52e3a;
+  color: #ffffff;
+}
+
+.christmas-mode .christmas-admin-button:hover:not(:disabled) {
+  background: #98232e;
+}
+
+.christmas-mode .christmas-admin-footnote {
+  color: #a5bba8;
+}
+
+.christmas-mode .christmas-admin-error {
+  color: #ffaaaa;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+  .christmas-admin-card {
+    padding: 17px;
+  }
+
+  .christmas-admin-info {
+    grid-template-columns: 1fr;
+  }
+
+  .christmas-admin-heading {
+    gap: 12px;
+  }
+}
