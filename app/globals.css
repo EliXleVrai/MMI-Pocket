@@ -10079,3 +10079,115 @@ h1 span {
 .mmi-loading-stars svg {
   color: var(--green-text) !important;
 }
+
+
+/* =========================================
+   RARETÉS SAISONNIÈRES
+========================================= */
+
+/* FESTIF — Vert sapin et rouge */
+
+.rarity-badge.rarity-festif {
+  color: #176b3a;
+  background: linear-gradient(135deg, #d9f5df, #ffd8d8);
+  border: 1px solid #e34b55;
+  box-shadow: 0 2px 9px rgba(190, 35, 55, .2);
+}
+
+.collection-card.rarity-festif {
+  border-color: #b7d9bd;
+  box-shadow:
+    0 0 6px rgba(30, 130, 65, .18),
+    0 0 12px rgba(210, 45, 55, .12);
+}
+
+.collection-card.rarity-festif:not(.collection-card-missing):hover {
+  z-index: 5;
+  border-color: #e34b55;
+  box-shadow:
+    0 0 12px rgba(30, 150, 70, .65),
+    0 0 27px rgba(220, 45, 55, .48),
+    0 0 45px rgba(30, 150, 70, .25),
+    inset 0 0 16px rgba(220, 45, 55, .18);
+  transform: translateY(-8px) scale(1.035);
+}
+
+.collection-card.rarity-festif:not(.collection-card-missing):hover::after {
+  content: "❄";
+  position: absolute;
+  top: 5px;
+  right: 10px;
+  z-index: 4;
+  color: #fff;
+  font-size: 27px;
+  text-shadow:
+    0 0 6px #fff,
+    0 0 14px #e63c4d,
+    0 0 25px #20a45b;
+  pointer-events: none;
+}
+
+/* EFFRAYANT — Orange et violet */
+
+.rarity-badge.rarity-effrayant {
+  color: #7136a0;
+  background: linear-gradient(135deg, #ffe0bd, #e8d4ff);
+  border: 1px solid #a45be0;
+  box-shadow: 0 2px 9px rgba(135, 65, 190, .22);
+}
+
+.collection-card.rarity-effrayant {
+  border-color: #d3a2ef;
+  box-shadow:
+    0 0 6px rgba(150, 75, 210, .2),
+    0 0 12px rgba(255, 130, 35, .13);
+}
+
+.collection-card.rarity-effrayant:not(.collection-card-missing):hover {
+  z-index: 5;
+  border-color: #ff922e;
+  box-shadow:
+    0 0 13px rgba(255, 130, 35, .65),
+    0 0 28px rgba(150, 65, 220, .55),
+    0 0 48px rgba(255, 130, 35, .25),
+    inset 0 0 17px rgba(150, 65, 220, .22);
+  transform: translateY(-8px) scale(1.035);
+}
+
+.collection-card.rarity-effrayant:not(.collection-card-missing):hover::after {
+  content: "☠";
+  position: absolute;
+  top: 5px;
+  right: 10px;
+  z-index: 4;
+  color: #fff;
+  font-size: 25px;
+  text-shadow:
+    0 0 6px #fff,
+    0 0 14px #ff8b25,
+    0 0 25px #a34ce0;
+  pointer-events: none;
+}
+
+/* Badges saisonniers dans les détails de carte */
+
+.collection-modal-premium.rarity-festif {
+  border-color: #d34b54;
+  box-shadow: 0 0 25px rgba(30, 140, 65, .25),
+              0 0 35px rgba(210, 45, 55, .18);
+}
+
+.collection-modal-premium.rarity-effrayant {
+  border-color: #a45be0;
+  box-shadow: 0 0 25px rgba(255, 130, 35, .22),
+              0 0 35px rgba(150, 65, 220, .25);
+}
+
+/* Respect des préférences de réduction des animations */
+
+@media (prefers-reduced-motion: reduce) {
+  .collection-card.rarity-festif,
+  .collection-card.rarity-effrayant {
+    transition: none !important;
+  }
+}
