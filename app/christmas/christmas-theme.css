@@ -1481,3 +1481,84 @@
     border-radius: 0 0 50% 50% / 0 0 11px 11px;
   }
 }
+
+
+/* =========================================
+   DOS DES CARTES - ÉDITION DE NOËL
+========================================= */
+
+.christmas-booster-card-back {
+  position: relative;
+  overflow: hidden;
+  border: 5px solid #d9b96c !important;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(255, 255, 255, 0.13), transparent 48%),
+    linear-gradient(145deg, #a92532 0%, #751b29 48%, #153e2c 100%) !important;
+}
+
+.christmas-booster-card-back::before,
+.christmas-booster-card-back::after {
+  content: "❄  ✦  ❄  ✦  ❄";
+  position: absolute;
+  left: 0;
+  width: 100%;
+  color: rgba(255, 235, 190, 0.7);
+  text-align: center;
+  font-size: 15px;
+  letter-spacing: 8px;
+  pointer-events: none;
+}
+
+.christmas-booster-card-back::before {
+  top: 12px;
+}
+
+.christmas-booster-card-back::after {
+  bottom: 12px;
+}
+
+.christmas-booster-card-back .booster-card-back-pattern {
+  position: relative;
+  z-index: 1;
+  border: 2px solid rgba(229, 198, 125, 0.85);
+  border-radius: 12px;
+  background:
+    repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 12px,
+      rgba(255, 255, 255, 0.025) 12px,
+      rgba(255, 255, 255, 0.025) 24px
+    );
+  color: #fff8e8;
+}
+
+.christmas-booster-card-back .booster-card-back-pattern span {
+  color: #f5d98d;
+  text-shadow: 0 0 18px rgba(255, 220, 130, 0.4);
+}
+
+.christmas-booster-card-back .booster-card-back-pattern strong {
+  color: #fff8e8;
+}
+
+.christmas-booster-card-back .booster-card-back-pattern div {
+  color: #f5d98d;
+  font-size: 48px;
+  text-shadow: 0 0 18px rgba(255, 220, 130, 0.5);
+}
+
+.christmas-booster-card-back .booster-card-back-pattern small {
+  color: #f5dfb1;
+  font-size: 8px;
+  letter-spacing: 2px;
+}
+
+.christmas-booster-opening .booster-card-back-pattern::before {
+  content: "ÉDITION DE NOËL";
+  color: #f5d98d;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  margin-bottom: 4px;
+}
