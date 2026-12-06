@@ -34,7 +34,8 @@ type WonCard = {
   image_position_x: number;
   image_position_y: number;
   image_zoom: number;
-  rarity: 'common' | 'uncommon' | 'rare' | 'epic' | 'legendary';
+  rarity: 'common' | 'uncommon' | 'rare' | 'epic' | 'legendary' | 'mythic' | 'divine';
+
   card_number: number | null;
 };
 
@@ -51,6 +52,8 @@ const rarityLabels: Record<string, string> = {
   rare: 'Rare',
   epic: 'Épique',
   legendary: 'Légendaire',
+  mythic: 'Mythique',
+  divine: 'Divin',
 };
 
 export default function BoostersPage() {
