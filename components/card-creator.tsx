@@ -16,6 +16,8 @@ type Rarity =
   | 'legendary'
   | 'mythic'
   | 'divine';
+  | 'festive'
+  | 'spooky';
 
 type Genre = 'Terrain' | 'Personnage' | 'Objet';
 
