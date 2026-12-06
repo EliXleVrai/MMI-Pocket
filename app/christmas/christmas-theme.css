@@ -1,59 +1,133 @@
 
 /* =========================================
    MMI POCKET — CHRISTMAS THEME
+   Palette : vert forêt, sapin, rouge et or
    ========================================= */
 
 .christmas-mode {
-  --bg: #f3f6f1;
-  --paper: #ffffff;
-  --paper-soft: #f8faf6;
-  --line: #e0e9df;
-  --line-strong: #cad9c9;
+  /* Surfaces générales */
+  --bg: #102c22;
+  --paper: #193d2e;
+  --paper-soft: #204936;
+  --line: #315744;
+  --line-strong: #426c50;
 
+  /* Verts MMI */
   --green: #b7dca8;
-  --green-hover: #a4cf93;
-  --green-soft: #eaf3e7;
-  --green-tint: #dcebd8;
-  --green-mid: #82b875;
-  --green-text: #347747;
+  --green-hover: #c8e8b8;
+  --green-soft: #294f39;
+  --green-tint: #315c40;
+  --green-mid: #91c47d;
+  --green-text: #b9dfa8;
   --green-dark: #174b35;
   --green-dark-hover: #236044;
 
-  --danger: #b52e3a;
-  --danger-soft: #fff0f0;
-  --danger-line: #f1d0d0;
+  /* Texte */
+  --ink: #edf5e9;
+  --ink-soft: #c8d9c8;
+  --muted: #a5bba8;
+  --muted-light: #8da691;
 
-  --success: #287c49;
-  --warning: #a66c18;
+  /* États */
+  --danger: #ed8585;
+  --danger-soft: #542e32;
+  --danger-line: #81444a;
+  --success: #a8d9a1;
+  --success-soft: #294c37;
+  --warning: #e8c879;
 
-  --rarity-legendary: #b28a30;
-  --rarity-legendary-bg: #fff3d3;
+  /* Raretés */
+  --rarity-legendary: #e4c36e;
+  --rarity-legendary-bg: #51452b;
 
-  --shadow-sm: 0 4px 14px rgba(27, 74, 47, .07);
-  --shadow-md: 0 12px 35px rgba(27, 74, 47, .09);
+  /* Ombres */
+  --shadow-sm: 0 4px 14px rgba(0, 0, 0, .16);
+  --shadow-md: 0 12px 35px rgba(0, 0, 0, .22);
 }
 
-/* Fond général */
+/* =========================================
+   FOND GÉNÉRAL
+   ========================================= */
 
 .christmas-mode body {
   background:
     radial-gradient(
       circle at 90% 5%,
-      rgba(190, 45, 59, .055),
+      rgba(181, 46, 58, .12),
       transparent 30%
     ),
     radial-gradient(
       circle at 5% 90%,
-      rgba(50, 125, 75, .06),
+      rgba(130, 184, 117, .10),
       transparent 35%
     ),
     var(--bg);
+  color: var(--ink);
 }
 
-/* Sidebar */
+.christmas-mode .main-content {
+  color: var(--ink);
+}
+
+.christmas-mode .page-container,
+.christmas-mode .page-wrap {
+  color: var(--ink);
+}
+
+.christmas-mode h1,
+.christmas-mode h2,
+.christmas-mode h3,
+.christmas-mode h4 {
+  color: var(--ink);
+}
+
+.christmas-mode p {
+  color: var(--ink-soft);
+}
+
+.christmas-mode .page-description,
+.christmas-mode .section-heading p {
+  color: var(--muted);
+}
+
+/* =========================================
+   GUIRLANDE LUMINEUSE
+   ========================================= */
+
+.christmas-mode .main-content {
+  position: relative;
+}
+
+.christmas-mode .main-content::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: var(--sidebar-width);
+  right: 0;
+  height: 15px;
+  z-index: 20;
+  pointer-events: none;
+  background:
+    radial-gradient(circle, #f3d77c 0 3px, transparent 4px)
+      0 5px / 65px 13px repeat-x,
+    radial-gradient(circle, #d65b61 0 3px, transparent 4px)
+      32px 5px / 65px 13px repeat-x,
+    linear-gradient(
+      175deg,
+      transparent 0 42%,
+      rgba(31, 82, 51, .9) 44% 49%,
+      transparent 52%
+    );
+  filter: drop-shadow(0 0 5px rgba(240, 207, 119, .35));
+  opacity: .9;
+}
+
+/* =========================================
+   SIDEBAR
+   ========================================= */
 
 .christmas-mode .sidebar {
-  border-right-color: rgba(36, 92, 59, .2);
+  border-right-color: rgba(36, 92, 59, .35);
   background: linear-gradient(
     180deg,
     #174b35 0%,
@@ -106,7 +180,81 @@
   color: #f1c6c6;
 }
 
-/* Boutons */
+.christmas-mode .logout-button:hover {
+  background: rgba(181, 46, 58, .25);
+  color: #ffdada;
+}
+
+.christmas-mode .avatar,
+.christmas-mode .top-avatar {
+  background: #315b40;
+  color: #d7edca;
+}
+
+/* =========================================
+   TOPBAR ET NAVIGATION
+   ========================================= */
+
+.christmas-mode .topbar {
+  border-bottom-color: var(--line);
+}
+
+.christmas-mode .breadcrumb,
+.christmas-mode .nav-caption {
+  color: var(--muted);
+}
+
+.christmas-mode .icon-button {
+  border-color: var(--line);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.christmas-mode .footer {
+  border-top-color: var(--line);
+  color: var(--muted);
+}
+
+.christmas-mode .footer span {
+  color: var(--muted-light);
+}
+
+/* =========================================
+   BOUTONS
+   ========================================= */
+
+.christmas-mode .button-primary {
+  background: #b7dca8;
+  color: #173c2b;
+  box-shadow: 0 5px 16px rgba(130, 184, 117, .18);
+}
+
+.christmas-mode .button-primary:hover {
+  background: #c8e8b8;
+}
+
+.christmas-mode .button-secondary,
+.christmas-mode .secondary-button {
+  border-color: var(--line-strong);
+  background: #204936;
+  color: #e5f1e2;
+}
+
+.christmas-mode .button-secondary:hover,
+.christmas-mode .secondary-button:hover {
+  border-color: #82b875;
+  background: #2b5940;
+  color: #ffffff;
+}
+
+.christmas-mode .button-dark {
+  background: #b52e3a;
+  color: #ffffff;
+}
+
+.christmas-mode .button-dark:hover {
+  background: #98232e;
+}
 
 .christmas-mode .primary-button,
 .christmas-mode button.primary-button {
@@ -118,168 +266,590 @@
   background: #98232e;
 }
 
-/* Cartes et panneaux */
-
-.christmas-mode .profile-card,
-.christmas-mode .admin-stat-card,
-.christmas-mode .admin-activity-card {
-  border-color: #e1e9dd;
+.christmas-mode .text-link {
+  color: #b9dfa8;
 }
 
-/* Titres */
+/* =========================================
+   PANNEAUX ET CARTES DES PAGES
+   ========================================= */
 
-.christmas-mode h1,
-.christmas-mode h2 {
-  text-decoration-color: #b52e3a;
+.christmas-mode :is(
+  .stat-card,
+  .activity-card,
+  .profile-card,
+  .admin-stat-card,
+  .admin-activity-card,
+  .booster-energy-display,
+  .booster-product,
+  .booster-empty,
+  .booster-opening,
+  .booster-single-info,
+  .booster-result,
+  .collection-stat,
+  .collection-extension-card,
+  .collection-card,
+  .collection-modal,
+  .collection-sale-panel,
+  .market-listing-card,
+  .market-owned-card,
+  .market-my-listing,
+  .home-resource-card,
+  .home-progress-card,
+  .home-shortcut,
+  .home-featured-card,
+  .home-activity-item,
+  .home-activity-empty,
+  .ranking-table-section,
+  .extensions-overview,
+  .extension-card,
+  .game-confirm-card,
+  .trade-new-panel,
+  .trade-side,
+  .trade-offered-card,
+  .trade-picker-card,
+  .trades-empty,
+  .christmas-admin-card
+) {
+  border-color: var(--line);
+  background-color: var(--paper);
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
 }
 
-/* Sélection */
+/* Textes des panneaux */
+
+.christmas-mode :is(
+  .stat-card,
+  .activity-card,
+  .profile-card,
+  .admin-stat-card,
+  .admin-activity-card,
+  .booster-product,
+  .booster-empty,
+  .collection-stat,
+  .collection-extension-card,
+  .collection-card,
+  .market-listing-card,
+  .market-owned-card,
+  .market-my-listing,
+  .home-resource-card,
+  .home-progress-card,
+  .home-shortcut,
+  .home-featured-card,
+  .home-activity-item,
+  .ranking-table-section,
+  .extensions-overview,
+  .extension-card,
+  .game-confirm-card,
+  .trade-new-panel,
+  .trade-side,
+  .trade-offered-card,
+  .trade-picker-card
+) :is(h1, h2, h3, h4, strong, b) {
+  color: var(--ink);
+}
+
+.christmas-mode :is(
+  .stat-detail,
+  .stat-label,
+  .activity-card p,
+  .home-resource-card p,
+  .home-progress-card p,
+  .home-shortcut p,
+  .home-featured-card p,
+  .home-activity-item p,
+  .extension-card p
+) {
+  color: var(--muted);
+}
+
+/* =========================================
+   ACCUEIL
+   ========================================= */
+
+.christmas-mode .daily-card {
+  border-color: #426c50;
+  background: linear-gradient(135deg, #204936, #28563b);
+}
+
+.christmas-mode .daily-card h3 {
+  color: #e9f5e3;
+}
+
+.christmas-mode .daily-card p {
+  color: #c0d8bd;
+}
+
+.christmas-mode .daily-icon {
+  background: #365f40;
+  color: #c7e8b6;
+}
+
+.christmas-mode .daily-decoration {
+  color: rgba(183, 220, 168, .10);
+}
+
+.christmas-mode .empty-icon {
+  background: #294e38;
+  color: #b7dca8;
+}
+
+.christmas-mode .home-secondary-button {
+  border-color: var(--line-strong);
+  background: #204936;
+  color: #e4f0df;
+}
+
+.christmas-mode .home-secondary-button:hover {
+  background: #2b5940;
+}
+
+.christmas-mode .home-resource-icon,
+.christmas-mode .home-shortcut-icon {
+  background: #315b40;
+  color: #c5e8b9;
+}
+
+.christmas-mode .home-resource-card.money .home-resource-icon,
+.christmas-mode .home-shortcut.market .home-shortcut-icon {
+  background: #59442e;
+  color: #f0c98a;
+}
+
+.christmas-mode .home-shortcut.ranking .home-shortcut-icon {
+  background: #51472d;
+  color: #e8ce82;
+}
+
+.christmas-mode .home-empty-cards {
+  border-color: var(--line-strong);
+  background: #193d2e;
+  color: #b9dfa8;
+}
+
+/* =========================================
+   CONNEXION
+   ========================================= */
+
+.christmas-mode .login-page {
+  background: #102c22;
+}
+
+.christmas-mode .login-panel {
+  color: var(--ink);
+}
+
+.christmas-mode .login-panel h1 {
+  color: var(--ink);
+}
+
+.christmas-mode .login-intro,
+.christmas-mode .login-legal,
+.christmas-mode .login-back {
+  color: var(--muted);
+}
+
+.christmas-mode .login-provider {
+  border-color: var(--line-strong);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.christmas-mode .login-provider:hover {
+  background: var(--paper-soft);
+}
+
+.christmas-mode .login-provider.discord {
+  border-color: #5865f2;
+  background: #5865f2;
+  color: #ffffff;
+}
+
+.christmas-mode .login-visual {
+  background: #173e2c;
+}
+
+.christmas-mode .login-visual-glow {
+  background: #285d3c;
+}
+
+.christmas-mode .login-visual-card {
+  border-color: #315b40;
+  background: linear-gradient(145deg, #315f40, #204631);
+  color: #c5e8b9;
+}
+
+/* =========================================
+   FORMULAIRES ET CHAMPS
+   ========================================= */
+
+.christmas-mode input:not([type="checkbox"]):not([type="radio"]),
+.christmas-mode textarea,
+.christmas-mode select {
+  border-color: var(--line-strong);
+  background-color: #153728;
+  color: var(--ink);
+}
+
+.christmas-mode input::placeholder,
+.christmas-mode textarea::placeholder {
+  color: #8da691;
+}
+
+.christmas-mode input:focus,
+.christmas-mode textarea:focus,
+.christmas-mode select:focus {
+  border-color: #82b875;
+  outline-color: #82b875;
+}
+
+.christmas-mode .auth-card,
+.christmas-mode .admin-manager > input,
+.christmas-mode .profile-edit-field,
+.christmas-mode .trade-new-panel,
+.christmas-mode .trade-side {
+  border-color: var(--line);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.christmas-mode .auth-card select,
+.christmas-mode .auth-card input {
+  background: #153728;
+  color: var(--ink);
+}
+
+.christmas-mode .card-creator-form input[type="file"] {
+  border-color: var(--line-strong);
+  background: #204936;
+  color: var(--ink);
+}
+
+/* =========================================
+   BOOSTERS
+   ========================================= */
+
+.christmas-mode .booster-product,
+.christmas-mode .booster-opening,
+.christmas-mode .booster-result,
+.christmas-mode .booster-empty,
+.christmas-mode .booster-energy-display {
+  border-color: var(--line);
+  background: #193d2e;
+  color: var(--ink);
+}
+
+.christmas-mode .booster-card-front {
+  border-color: #426c50;
+  background: #204936;
+}
+
+.christmas-mode .booster-single-info {
+  background: #204936;
+  color: var(--ink);
+}
+
+.christmas-mode .booster-won-card {
+  border-color: #426c50;
+  background: #193d2e;
+  color: var(--ink);
+}
+
+/* =========================================
+   COLLECTION
+   ========================================= */
+
+.christmas-mode .collection-extension-card {
+  background: #193d2e;
+  color: var(--ink);
+}
+
+.christmas-mode .collection-extension-card.active {
+  border-color: #91c47d;
+  background: #28543a;
+  box-shadow: 0 0 0 2px rgba(145, 196, 125, .15);
+}
+
+.christmas-mode .collection-filter,
+.christmas-mode .collection-status-filters button {
+  border-color: var(--line-strong);
+  background: #204936;
+  color: var(--ink-soft);
+}
+
+.christmas-mode .collection-status-filters button.active {
+  border-color: #82b875;
+  background: #315b40;
+  color: #ffffff;
+}
+
+.christmas-mode .collection-empty {
+  border-color: var(--line-strong);
+  background: #193d2e;
+  color: var(--muted);
+}
+
+.christmas-mode .collection-modal {
+  border-color: var(--line-strong);
+  background: #173a2b;
+  color: var(--ink);
+}
+
+.christmas-mode .collection-modal-close {
+  border-color: var(--line);
+  background: #28513a;
+  color: #ffffff;
+}
+
+.christmas-mode .collection-missing-details,
+.christmas-mode .collection-sale-panel {
+  border-color: var(--line);
+  background: #204936;
+  color: var(--ink);
+}
+
+.christmas-mode .collection-modal-owned.is-missing {
+  background: #34443a;
+  color: #aab8aa;
+}
+
+/* =========================================
+   MARCHÉ
+   ========================================= */
+
+.christmas-mode .market-tabs {
+  background: #153728;
+}
+
+.christmas-mode .market-tabs button {
+  color: var(--muted);
+}
+
+.christmas-mode .market-tabs button.active {
+  background: #315b40;
+  color: #ffffff;
+}
+
+.christmas-mode .market-search,
+.christmas-mode .market-sell-panel input,
+.christmas-mode .market-cancel-button {
+  border-color: var(--line-strong);
+  background: #153728;
+  color: var(--ink);
+}
+
+.christmas-mode .market-card-image {
+  background: #204936;
+}
+
+.christmas-mode .market-owned-card.selected {
+  border-color: #82b875;
+  background: #28543a;
+}
+
+.christmas-mode .market-my-listing {
+  background: #193d2e;
+}
+
+/* =========================================
+   CLASSEMENT
+   ========================================= */
+
+.christmas-mode .ranking-total {
+  border-color: var(--line);
+  background: #204936;
+  color: var(--ink);
+}
+
+.christmas-mode .podium-player {
+  border-color: var(--line);
+  background: #193d2e;
+  color: var(--ink);
+}
+
+.christmas-mode .ranking-row:hover {
+  background: #28513a;
+}
+
+.christmas-mode .ranking-row {
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+/* =========================================
+   EXTENSIONS
+   ========================================= */
+
+.christmas-mode .extensions-overview,
+.christmas-mode .extension-card {
+  border-color: var(--line);
+  background: #193d2e;
+  color: var(--ink);
+}
+
+/* =========================================
+   ÉCHANGES
+   ========================================= */
+
+.christmas-mode .trade-new-panel,
+.christmas-mode .trade-side,
+.christmas-mode .trade-offered-card,
+.christmas-mode .trade-picker-card,
+.christmas-mode .trades-empty {
+  border-color: var(--line);
+  background: #193d2e;
+  color: var(--ink);
+}
+
+.christmas-mode .trade-draft-selected,
+.christmas-mode .trade-draft-value {
+  border-color: var(--line);
+  background: #204936;
+  color: var(--ink);
+}
+
+.christmas-mode .trade-draft-row button,
+.christmas-mode .trade-danger-button,
+.christmas-mode .trade-close-button,
+.christmas-mode .trade-coins-field input {
+  border-color: var(--line-strong);
+  background: #204936;
+  color: var(--ink);
+}
+
+/* =========================================
+   ADMINISTRATION
+   ========================================= */
+
+.christmas-mode .christmas-admin-card {
+  border-color: #426c50;
+  background: linear-gradient(135deg, #193d2e, #204936);
+}
+
+.christmas-mode .christmas-admin-heading h2 {
+  color: #e8f4e3;
+}
+
+.christmas-mode .christmas-admin-heading p {
+  color: #b5cbb6;
+}
+
+.christmas-mode .christmas-admin-info > div {
+  border-color: var(--line);
+  background: #153728;
+}
+
+.christmas-mode .christmas-admin-info span {
+  color: var(--muted);
+}
+
+.christmas-mode .christmas-admin-info strong {
+  color: #e5f1df;
+}
+
+.christmas-mode .christmas-admin-status {
+  background: #34443a;
+  color: #c2cec1;
+}
+
+.christmas-mode .christmas-admin-status.is-enabled {
+  background: #28583b;
+  color: #b9e3ad;
+}
+
+.christmas-mode .christmas-admin-button {
+  background: #b52e3a;
+  color: #ffffff;
+}
+
+.christmas-mode .christmas-admin-button:hover:not(:disabled) {
+  background: #98232e;
+}
+
+/* =========================================
+   ALERTES
+   ========================================= */
+
+.christmas-mode .form-error {
+  border-color: #81444a;
+  background: #542e32;
+  color: #ffc4c4;
+}
+
+.christmas-mode .form-success {
+  border-color: #426c50;
+  background: #294c37;
+  color: #c6e8bc;
+}
+
+/* =========================================
+   SÉLECTION ET SCROLLBAR
+   ========================================= */
 
 .christmas-mode ::selection {
-  background: #c8e5bb;
+  background: #b7dca8;
   color: #174b35;
 }
 
-/* Liens */
-
-.christmas-mode a:not(.nav-link):hover {
-  color: #b52e3a;
-}
-
-/* Scrollbar */
-
 .christmas-mode * {
-  scrollbar-color: #b9d1b3 transparent;
+  scrollbar-color: #527b59 transparent;
 }
 
 .christmas-mode *::-webkit-scrollbar-thumb {
-  background: #b9d1b3;
+  background: #527b59;
 }
 
+.christmas-mode a:not(.nav-link):hover {
+  color: #d2eac5;
+}
 
 /* =========================================
-   ADMINISTRATION — CHRISTMAS SETTINGS
+   FLOCONS ET LUMIÈRES
    ========================================= */
 
-.christmas-admin-card {
-  padding: 24px;
-  margin: 28px 0;
-  background: linear-gradient(135deg, #fff 0%, #f5faf3 100%);
-  border: 1px solid #dce9d9;
-  border-radius: 18px;
-  box-shadow: 0 8px 25px rgba(23, 75, 53, .06);
+.christmas-mode .brand-mark {
+  animation: christmas-glow 3s ease-in-out infinite;
 }
 
-.christmas-admin-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 16px;
-  flex-wrap: wrap;
+@keyframes christmas-glow {
+  0%, 100% {
+    box-shadow: 0 0 0 rgba(220, 184, 92, 0);
+  }
+
+  50% {
+    box-shadow: 0 0 18px rgba(220, 184, 92, .4);
+  }
 }
 
-.christmas-admin-eyebrow {
-  display: block;
-  margin-bottom: 8px;
-  color: #398050;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 1.4px;
-}
+/* =========================================
+   RESPONSIVE
+   ========================================= */
 
-.christmas-admin-heading h2 {
-  margin-bottom: 7px;
-  color: #174b35;
-}
-
-.christmas-admin-heading p {
-  margin: 0;
-  color: #737e72;
-  font-size: 14px;
-}
-
-.christmas-admin-status {
-  padding: 7px 13px;
-  border-radius: 30px;
-  background: #f0eeee;
-  color: #777;
-  font-size: 12px;
-  font-weight: 800;
-}
-
-.christmas-admin-status.is-enabled {
-  background: #e1f3df;
-  color: #287c49;
-}
-
-.christmas-admin-info {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-  margin: 24px 0;
-}
-
-.christmas-admin-info > div {
-  padding: 15px;
-  background: rgba(255, 255, 255, .8);
-  border: 1px solid #e6eee3;
-  border-radius: 12px;
-}
-
-.christmas-admin-info span {
-  display: block;
-  margin-bottom: 7px;
-  color: #828b80;
-  font-size: 12px;
-}
-
-.christmas-admin-info strong {
-  color: #244b34;
-  font-size: 14px;
-}
-
-.christmas-admin-button {
-  width: 100%;
-  min-height: 48px;
-  padding: 12px 18px;
-  border: 0;
-  border-radius: 12px;
-  background: #174b35;
-  color: #fff;
-  font-weight: 800;
-  cursor: pointer;
-  transition: background .2s, transform .2s;
-}
-
-.christmas-admin-button:hover:not(:disabled) {
-  background: #236044;
-  transform: translateY(-1px);
-}
-
-.christmas-admin-button:disabled {
-  opacity: .6;
-  cursor: wait;
-}
-
-.christmas-admin-error {
-  margin: 12px 0 0;
-  color: #b52e3a;
-  font-size: 13px;
-}
-
-.christmas-admin-footnote {
-  margin: 13px 0 0;
-  color: #858b82;
-  font-size: 12px;
-  line-height: 1.5;
+@media (max-width: 760px) {
+  .christmas-mode .main-content::before {
+    left: 0;
+    height: 12px;
+    background-size: 55px 11px;
+  }
 }
 
 @media (max-width: 600px) {
-  .christmas-admin-card {
+  .christmas-mode .christmas-admin-card {
     padding: 17px;
   }
 
-  .christmas-admin-info {
+  .christmas-mode .christmas-admin-info {
     grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITÉ
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .christmas-mode .brand-mark {
+    animation: none !important;
   }
 }
