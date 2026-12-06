@@ -10,7 +10,9 @@ type Rarity =
   | 'uncommon'
   | 'rare'
   | 'epic'
-  | 'legendary';
+  | 'legendary'
+  | 'mythic'
+  | 'divine';
 
 type Genre = 'Terrain' | 'Personnage' | 'Objet';
 
@@ -449,6 +451,8 @@ export function CardManager() {
             <option value="rare">Rare</option>
             <option value="epic">Épique</option>
             <option value="legendary">Légendaire</option>
+            <option value="mythic">Mythique</option>
+            <option value="divine">Divin</option>
           </select>
 
           <RarityBadge rarity={rarity} />
