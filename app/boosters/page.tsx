@@ -41,7 +41,9 @@ type WonCard = {
     | 'epic'
     | 'legendary'
     | 'mythic'
-    | 'divine';
+    | 'divine'
+    | 'festive'
+    | 'spooky';
   card_number: number | null;
 };
 
@@ -60,6 +62,8 @@ const rarityOrder: Record<WonCard['rarity'], number> = {
   legendary: 5,
   mythic: 6,
   divine: 7,
+  festive : 8,
+  spooky : 8,
 };
 
 export default function BoostersPage() {
