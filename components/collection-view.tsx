@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useMemo, useState } from 'react';
@@ -14,7 +13,7 @@ export type OwnedCard = {
   image_position_x: number;
   image_position_y: number;
   image_zoom: number;
-  rarity: 'common' | 'uncommon' | 'rare' | 'epic' | 'legendary';
+  rarity: 'common' | 'uncommon' | 'rare' | 'epic' | 'legendary' | 'mythic' | 'divine';
   genre: 'Terrain' | 'Personnage' | 'Objet';
   card_number: number | null;
   quantity: number;
@@ -32,6 +31,8 @@ const rarityLabels = {
   rare: 'Rare',
   epic: 'Épique',
   legendary: 'Légendaire',
+  mythic: 'Mythique',
+  divine: 'Divin',
 };
 
 type StatusFilter = 'all' | 'owned' | 'missing' | 'duplicates';
