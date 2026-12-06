@@ -68,7 +68,7 @@ export function Sidebar() {
       if (currentUser) {
         const { data } = await supabase
           .from('profiles')
-          .select('username, display_name, role')
+          .select('username, display_name, role, avatar_url')
           .eq('id', currentUser.id)
           .maybeSingle();
 
