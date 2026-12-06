@@ -10037,3 +10037,45 @@ h1 span {
     animation: none !important;
   }
 }
+
+/* =========================================
+   MMI POCKET — LOADING AUX COULEURS DU JEU
+========================================= */
+
+.mmi-loading-logo {
+  color: var(--green-dark) !important;
+  background: var(--green-soft) !important;
+  border-color: var(--green-mid) !important;
+  box-shadow: 0 0 35px rgba(169, 217, 76, 0.22) !important;
+}
+
+.mmi-loading-content h2 {
+  color: var(--ink) !important;
+}
+
+.mmi-loading-content h2 span {
+  color: var(--green-text) !important;
+}
+
+.mmi-loading-track {
+  background: var(--green-soft) !important;
+}
+
+.mmi-loading-bar {
+  background: linear-gradient(
+    90deg,
+    var(--green-mid),
+    var(--green),
+    var(--green-mid)
+  ) !important;
+  box-shadow: 0 0 12px rgba(169, 217, 76, 0.55) !important;
+}
+
+.mmi-loading-stars,
+.mmi-loading-content p {
+  color: var(--green-dark) !important;
+}
+
+.mmi-loading-stars svg {
+  color: var(--green-text) !important;
+}
