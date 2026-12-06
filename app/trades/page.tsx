@@ -36,7 +36,7 @@ export default async function TradesPage() {
   ] = await Promise.all([
     supabase
       .from('profiles')
-      .select('id, username, display_name')
+      .select('id, username, display_name, avatar_url')
       .not('username', 'is', null)
       .order('username', { ascending: true }),
 
@@ -112,6 +112,7 @@ export default async function TradesPage() {
         user_id: player.id,
         username: player.username ?? 'joueur',
         display_name: player.display_name ?? null,
+        avatar_url: player.avatar_url ?? null,
       },
     ])
   );
@@ -221,6 +222,8 @@ export default async function TradesPage() {
       proposer_display_name: proposer?.display_name ?? null,
       recipient_username: recipient?.username ?? 'joueur',
       recipient_display_name: recipient?.display_name ?? null,
+      proposer_avatar_url: proposer?.avatar_url ?? null,
+      recipient_avatar_url: recipient?.avatar_url ?? null,
     };
   });
 
