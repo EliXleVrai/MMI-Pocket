@@ -8,6 +8,7 @@ type Player = {
   id: string;
   username: string | null;
   display_name: string | null;
+  avatar_url: string | null;
   role: string;
   created_at: string;
 };
@@ -41,7 +42,7 @@ export function PlayerManager() {
     const [playersResult, providersResult] = await Promise.all([
       supabase
         .from('profiles')
-        .select('id, username, display_name, role, created_at')
+        .select('id, username, display_name, avatar_url, role, created_at')
         .order('created_at', { ascending: false }),
 
       supabase.rpc('admin_list_player_auth_providers'),
@@ -180,7 +181,21 @@ export function PlayerManager() {
           return (
             <article className="admin-player-item" key={player.id}>
               <div className="admin-player-avatar">
-                {(player.username ?? '?').charAt(0).toUpperCase()}
+                {player.avatar_url ? (
+                  <img
+                    src={player.avatar_url}
+                    alt={`Photo de ${player.display_name || player.username || 'ce joueur'}`}
+                    style={{
+                      width: '100%',
+                      height: '100%',
+                      borderRadius: '50%',
+                      objectFit: 'cover',
+                      display: 'block',
+                    }}
+                  />
+                ) : (
+                  (player.username ?? '?').charAt(0).toUpperCase()
+                )}
               </div>
 
               <div className="admin-player-info">
