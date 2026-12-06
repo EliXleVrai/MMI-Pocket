@@ -10,6 +10,9 @@ type Extension = {
   slug: string;
   description: string | null;
   cover_url: string | null;
+  image_position_x: number;
+  image_position_y: number;
+  image_zoom: number;
 };
 
 export default async function ExtensionsPage() {
@@ -21,7 +24,6 @@ export default async function ExtensionsPage() {
 
   if (!user) redirect('/login');
 
-  
   const [
     { data: profile },
     { data: extensionRows, error: extensionsError },
@@ -36,7 +38,16 @@ export default async function ExtensionsPage() {
 
     supabase
       .from('extensions')
-      .select('id, name, slug, description, cover_url')
+      .select(`
+        id,
+        name,
+        slug,
+        description,
+        cover_url,
+        image_position_x,
+        image_position_y,
+        image_zoom
+      `)
       .eq('is_active', true)
       .order('created_at', { ascending: true }),
 
@@ -48,7 +59,7 @@ export default async function ExtensionsPage() {
     supabase
       .from('player_cards')
       .select('card_id, quantity')
-      .eq('user_id', user.id)
+      .eq('user_id', user.id),
   ]);
 
   if (!profile?.username) redirect('/choisir-pseudo');
@@ -67,6 +78,7 @@ export default async function ExtensionsPage() {
 
   const extensions = (extensionRows ?? []) as Extension[];
   const cards = cardRows ?? [];
+
   const ownedCards = new Set(
     (ownedRows ?? []).map((card) => card.card_id)
   );
@@ -158,11 +170,13 @@ export default async function ExtensionsPage() {
         <div className="extensions-overview-progress">
           <div className="extensions-overview-progress-top">
             <span>Progression générale</span>
-            <strong className={
-              totalCards > 0 && globalPercentage === 100
-                ? 'progress-percentage-completed'
-                : ''
-            }>
+            <strong
+              className={
+                totalCards > 0 && globalPercentage === 100
+                  ? 'progress-percentage-completed'
+                  : ''
+              }
+            >
               {globalPercentage}%
             </strong>
           </div>
@@ -195,7 +209,9 @@ export default async function ExtensionsPage() {
         <section className="extensions-empty">
           <Package size={32} />
           <h2>Impossible de charger les extensions</h2>
-          <p>Une erreur est survenue pendant le chargement des données.</p>
+          <p>
+            Une erreur est survenue pendant le chargement des données.
+          </p>
         </section>
       ) : extensions.length === 0 ? (
         <section className="extensions-empty">
@@ -220,6 +236,10 @@ export default async function ExtensionsPage() {
                   <img
                     src={extension.cover_url}
                     alt={extension.name}
+                    style={{
+                      objectPosition: `${extension.image_position_x ?? 50}% ${extension.image_position_y ?? 50}%`,
+                      transform: `scale(${extension.image_zoom ?? 1})`,
+                    }}
                   />
                 ) : (
                   <div className="extension-cover-placeholder">
@@ -260,11 +280,14 @@ export default async function ExtensionsPage() {
                   </div>
 
                   <div>
-                    <strong className={
-                      extension.totalCount > 0 && extension.percentage === 100
-                        ? 'progress-percentage-completed'
-                        : ''
-                    }>
+                    <strong
+                      className={
+                        extension.totalCount > 0 &&
+                        extension.percentage === 100
+                          ? 'progress-percentage-completed'
+                          : ''
+                      }
+                    >
                       {extension.percentage}%
                     </strong>
                     <span>Complétée</span>
@@ -274,7 +297,8 @@ export default async function ExtensionsPage() {
                 <div className="extension-progress-track">
                   <div
                     className={`extension-progress-fill ${
-                      extension.totalCount > 0 && extension.percentage === 100
+                      extension.totalCount > 0 &&
+                      extension.percentage === 100
                         ? 'progress-fill-completed'
                         : ''
                     }`}
