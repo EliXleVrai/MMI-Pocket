@@ -14,6 +14,7 @@ import { createClient } from '@/lib/supabase/server';
 import { HomeEnergyDisplay } from '@/components/home-energy-display';
 import { HomeDailyShop } from '@/components/home-daily-shop';
 import { HomeCoinsDisplay } from '@/components/home-coins-display';
+import { ChristmasAdvent } from '@/components/christmas/christmas-advent';
 
 const rarityLabels: Record<string, string> = {
   common: 'Commune',
@@ -388,6 +389,8 @@ export default async function Home() {
           <span className="home-spark home-spark-two">✧</span>
         </div>
       </section>
+
+      <ChristmasAdvent />
 
       <section className="home-resource-grid">
         {user ? (
