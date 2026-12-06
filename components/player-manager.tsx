@@ -33,11 +33,6 @@ type PlayerProviders = {
 
 type ResourceAction = 'refill_energy' | 'add_coins';
 
-type PendingAction = {
-  player: Player;
-  action: ResourceAction;
-};
-
 export function PlayerManager() {
   const supabase = createClient();
 
@@ -47,7 +42,6 @@ export function PlayerManager() {
   const [search, setSearch] = useState('');
   const [loading, setLoading] = useState(true);
   const [actionPlayer, setActionPlayer] = useState<string | null>(null);
-  const [pendingAction, setPendingAction] = useState<PendingAction | null>(null);
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
   const [providerError, setProviderError] = useState('');
@@ -75,7 +69,9 @@ export function PlayerManager() {
     }
 
     if (walletResult.error) {
-      setError(`Erreur lors du chargement des ressources : ${walletResult.error.message}`);
+      setError(
+        `Erreur lors du chargement des ressources : ${walletResult.error.message}`
+      );
       setLoading(false);
       return;
     }
@@ -122,8 +118,8 @@ export function PlayerManager() {
     if (!query) return players;
 
     return players.filter((player) =>
-      [player.username ?? '', player.display_name ?? ''].some(
-        (value) => value.toLowerCase().includes(query)
+      [player.username ?? '', player.display_name ?? ''].some((value) =>
+        value.toLowerCase().includes(query)
       )
     );
   }, [players, search]);
@@ -136,16 +132,18 @@ export function PlayerManager() {
     });
   }
 
-  async function confirmResourceAction() {
-    if (!pendingAction) return;
+  async function performResourceAction(
+    player: Player,
+    action: ResourceAction
+  ) {
+    if (actionPlayer) return;
 
-    const { player, action } = pendingAction;
-    const playerName = player.display_name || player.username || 'ce joueur';
+    const playerName =
+      player.display_name || player.username || 'ce joueur';
 
     setActionPlayer(player.id);
     setError('');
     setMessage('');
-    setPendingAction(null);
 
     const { data, error: actionError } = await supabase.rpc(
       'admin_update_player_resources',
@@ -205,16 +203,16 @@ export function PlayerManager() {
       >
         <span className="admin-provider-dot" />
         <div>
-          <strong>{provider === 'google' ? 'Google' : 'Discord'}</strong>
-          <span>{connected ? email || 'Compte connecté' : 'Non connecté'}</span>
+          <strong>
+            {provider === 'google' ? 'Google' : 'Discord'}
+          </strong>
+          <span>
+            {connected ? email || 'Compte connecté' : 'Non connecté'}
+          </span>
         </div>
       </div>
     );
   }
-
-  const pendingPlayerName = pendingAction
-    ? pendingAction.player.display_name || pendingAction.player.username || 'ce joueur'
-    : '';
 
   return (
     <section className="admin-manager">
@@ -223,6 +221,7 @@ export function PlayerManager() {
           <h2>Joueurs</h2>
           <p>Consulte les comptes et gère leurs ressources.</p>
         </div>
+
         <span>{players.length} joueur(s)</span>
       </div>
 
@@ -235,11 +234,13 @@ export function PlayerManager() {
       />
 
       {error && <p className="form-error">{error}</p>}
+
       {message && <p className="form-success">{message}</p>}
 
       {providerError && (
         <p className="form-error">
-          Impossible de récupérer les comptes Google et Discord : {providerError}
+          Impossible de récupérer les comptes Google et Discord :{' '}
+          {providerError}
         </p>
       )}
 
@@ -268,7 +269,9 @@ export function PlayerManager() {
                     {player.avatar_url ? (
                       <img
                         src={player.avatar_url}
-                        alt={`Photo de ${player.display_name || player.username || 'ce joueur'}`}
+                        alt={`Photo de ${
+                          player.display_name || player.username || 'ce joueur'
+                        }`}
                         style={{
                           width: '100%',
                           height: '100%',
@@ -284,15 +287,27 @@ export function PlayerManager() {
 
                   <div className="admin-player-info">
                     <strong>
-                      {player.display_name || player.username || 'Sans pseudo'}
+                      {player.display_name ||
+                        player.username ||
+                        'Sans pseudo'}
                     </strong>
 
                     <span>@{player.username || 'non défini'}</span>
-                    <span>Inscrit le {formatDate(player.created_at)}</span>
+
+                    <span>
+                      Inscrit le {formatDate(player.created_at)}
+                    </span>
 
                     <div className="admin-player-providers">
-                      <ProviderStatus provider="google" email={playerProviders.google} />
-                      <ProviderStatus provider="discord" email={playerProviders.discord} />
+                      <ProviderStatus
+                        provider="google"
+                        email={playerProviders.google}
+                      />
+
+                      <ProviderStatus
+                        provider="discord"
+                        email={playerProviders.discord}
+                      />
                     </div>
 
                     <div className="admin-player-resources">
@@ -319,20 +334,22 @@ export function PlayerManager() {
                       <button
                         type="button"
                         className="secondary-button"
-                        disabled={isBusy || !wallet}
+                        disabled={!!actionPlayer || !wallet}
                         onClick={() =>
-                          setPendingAction({ player, action: 'refill_energy' })
+                          performResourceAction(player, 'refill_energy')
                         }
                       >
-                        {isBusy ? 'Patiente...' : '⚡ Recharger énergie'}
+                        {isBusy
+                          ? 'Patiente...'
+                          : '⚡ Recharger énergie'}
                       </button>
 
                       <button
                         type="button"
                         className="secondary-button"
-                        disabled={isBusy || !wallet}
+                        disabled={!!actionPlayer || !wallet}
                         onClick={() =>
-                          setPendingAction({ player, action: 'add_coins' })
+                          performResourceAction(player, 'add_coins')
                         }
                       >
                         {isBusy ? 'Patiente...' : '🪙 +100 pièces'}
@@ -347,66 +364,15 @@ export function PlayerManager() {
                         : 'admin-player-role'
                     }
                   >
-                    {player.role === 'admin' ? 'Administrateur' : 'Joueur'}
+                    {player.role === 'admin'
+                      ? 'Administrateur'
+                      : 'Joueur'}
                   </span>
                 </article>
               );
             })}
           </div>
         </details>
-      )}
-
-      {pendingAction && (
-        <div
-          className="admin-game-modal-overlay"
-          onClick={() => setPendingAction(null)}
-        >
-          <div
-            className="admin-game-modal"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="admin-game-modal-title"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <div className="admin-game-modal-icon">
-              {pendingAction.action === 'refill_energy' ? '⚡' : '🪙'}
-            </div>
-
-            <span className="admin-game-modal-eyebrow">
-              ADMINISTRATION MMI POCKET
-            </span>
-
-            <h3 id="admin-game-modal-title">
-              {pendingAction.action === 'refill_energy'
-                ? 'Recharger l’énergie'
-                : 'Ajouter des pièces'}
-            </h3>
-
-            <p>
-              {pendingAction.action === 'refill_energy'
-                ? `Veux-tu recharger l’énergie de ${pendingPlayerName} au maximum ?`
-                : `Veux-tu ajouter 100 pièces au compte de ${pendingPlayerName} ?`}
-            </p>
-
-            <div className="admin-game-modal-actions">
-              <button
-                type="button"
-                className="secondary-button"
-                onClick={() => setPendingAction(null)}
-              >
-                Annuler
-              </button>
-
-              <button
-                type="button"
-                className="primary-button"
-                onClick={confirmResourceAction}
-              >
-                Confirmer
-              </button>
-            </div>
-          </div>
-        </div>
       )}
     </section>
   );
