@@ -22,7 +22,7 @@ type Booster = {
   image_zoom: number;
 };
 
-type Rarity = 'common' | 'uncommon' | 'rare' | 'epic' | 'legendary';
+type Rarity = 'common' | 'uncommon' | 'rare' | 'epic' | 'legendary' | 'mythic' | 'divine';
 
 type Rates = Record<Rarity, number>;
 
@@ -32,6 +32,8 @@ const rarityLabels: Record<Rarity, string> = {
   rare: 'Rare',
   epic: 'Épique',
   legendary: 'Légendaire',
+  mythic: 'Mythique',
+  divine: 'Divin',
 };
 
 const defaultRates: Rates = {
@@ -40,6 +42,8 @@ const defaultRates: Rates = {
   rare: 10,
   epic: 4,
   legendary: 1,
+  mythic: 0.25,
+  divine: 0.1,
 };
 
 export function BoosterManager() {
