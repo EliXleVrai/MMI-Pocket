@@ -11,12 +11,19 @@ type Booster = {
   energy_cost: number;
   cards_per_pack: number;
   extension_id: string;
+  image_url: string | null;
+  image_position_x: number;
+  image_position_y: number;
+  image_zoom: number;
 };
 
 type Extension = {
   id: string;
   name: string;
   cover_url: string | null;
+  image_position_x: number;
+  image_position_y: number;
+  image_zoom: number;
 };
 
 type WonCard = {
@@ -24,6 +31,9 @@ type WonCard = {
   name: string;
   description: string | null;
   image_url: string | null;
+  image_position_x: number;
+  image_position_y: number;
+  image_zoom: number;
   rarity: 'common' | 'uncommon' | 'rare' | 'epic' | 'legendary';
   card_number: number | null;
 };
@@ -80,28 +90,47 @@ export default function BoostersPage() {
         await Promise.all([
           supabase
             .from('boosters')
-            .select('id, name, energy_cost, cards_per_pack, extension_id')
+            .select(`
+              id,
+              name,
+              energy_cost,
+              cards_per_pack,
+              extension_id,
+              image_url,
+              image_position_x,
+              image_position_y,
+              image_zoom
+            `)
             .eq('is_active', true)
             .order('name'),
-      
+
           supabase
             .from('extensions')
-            .select('id, name, cover_url')
+            .select(`
+              id,
+              name,
+              cover_url,
+              image_position_x,
+              image_position_y,
+              image_zoom
+            `)
             .eq('is_active', true),
-      
+
           supabase.rpc('recharge_player_energy'),
         ]);
 
       if (boostersResult.error) {
+        console.error('Erreur boosters :', boostersResult.error);
         setError('Impossible de charger les boosters.');
       } else {
-        setBoosters(boostersResult.data ?? []);
+        setBoosters((boostersResult.data ?? []) as Booster[]);
       }
 
       if (extensionsResult.error) {
+        console.error('Erreur extensions :', extensionsResult.error);
         setError('Impossible de charger les extensions.');
       } else {
-        setExtensions(extensionsResult.data ?? []);
+        setExtensions((extensionsResult.data ?? []) as Extension[]);
       }
 
       if (walletResult.error) {
@@ -123,19 +152,19 @@ export default function BoostersPage() {
       setEnergyCountdown('');
       return;
     }
-  
+
     async function refreshEnergy() {
       const { data, error } = await supabase.rpc(
         'recharge_player_energy'
       );
-  
+
       if (error || !data) return;
-  
+
       setEnergy(data.energy);
       setMaxEnergy(data.max_energy);
       setNextEnergyAt(data.next_energy_at);
     }
-  
+
     function updateCountdown() {
       const remaining = Math.max(
         0,
@@ -143,25 +172,25 @@ export default function BoostersPage() {
           (new Date(nextEnergyAt!).getTime() - Date.now()) / 1000
         )
       );
-  
+
       if (remaining <= 0) {
         setNextEnergyAt(null);
         void refreshEnergy();
         return;
       }
-  
+
       const minutes = Math.floor(remaining / 60);
       const seconds = remaining % 60;
-  
+
       setEnergyCountdown(
         `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`
       );
     }
-  
+
     updateCountdown();
-  
+
     const timer = setInterval(updateCountdown, 1000);
-  
+
     return () => clearInterval(timer);
   }, [nextEnergyAt, energy, maxEnergy, supabase]);
 
@@ -194,6 +223,35 @@ export default function BoostersPage() {
 
     const opening = data as OpeningResult;
 
+    // Récupération du cadrage enregistré pour chaque carte.
+    const cardIds = opening.cards.map((card) => card.id);
+
+    if (cardIds.length > 0) {
+      const { data: framingRows, error: framingError } = await supabase
+        .from('cards')
+        .select('id, image_position_x, image_position_y, image_zoom')
+        .in('id', cardIds);
+
+      if (framingError) {
+        console.error('Erreur récupération cadrage des cartes :', framingError);
+      }
+
+      const framingMap = new Map(
+        (framingRows ?? []).map((card) => [card.id, card])
+      );
+
+      opening.cards = opening.cards.map((card) => {
+        const framing = framingMap.get(card.id);
+
+        return {
+          ...card,
+          image_position_x: framing?.image_position_x ?? 50,
+          image_position_y: framing?.image_position_y ?? 50,
+          image_zoom: framing?.image_zoom ?? 1,
+        };
+      });
+    }
+
     setResult(opening);
 
     if (energy >= maxEnergy) {
@@ -201,7 +259,7 @@ export default function BoostersPage() {
         new Date(Date.now() + 5 * 60 * 1000).toISOString()
       );
     }
-    
+
     setEnergy((current) => current - opening.energy_spent);
     setOpeningId(null);
   }
@@ -286,11 +344,33 @@ export default function BoostersPage() {
               {boosters.map((booster) => {
                 const extension = getExtension(booster.extension_id);
 
+                const productImage =
+                  booster.image_url || extension?.cover_url;
+
+                const positionX = booster.image_url
+                  ? booster.image_position_x
+                  : extension?.image_position_x ?? 50;
+
+                const positionY = booster.image_url
+                  ? booster.image_position_y
+                  : extension?.image_position_y ?? 50;
+
+                const zoom = booster.image_url
+                  ? booster.image_zoom
+                  : extension?.image_zoom ?? 1;
+
                 return (
                   <article className="booster-product" key={booster.id}>
                     <div className="booster-product-image">
-                      {extension?.cover_url ? (
-                        <img src={extension.cover_url} alt={extension.name} />
+                      {productImage ? (
+                        <img
+                          src={productImage}
+                          alt={booster.image_url ? booster.name : extension?.name ?? booster.name}
+                          style={{
+                            objectPosition: `${positionX ?? 50}% ${positionY ?? 50}%`,
+                            transform: `scale(${zoom ?? 1})`,
+                          }}
+                        />
                       ) : (
                         <span>🎴</span>
                       )}
@@ -424,6 +504,10 @@ export default function BoostersPage() {
                       <img
                         src={currentCard.image_url}
                         alt={currentCard.name}
+                        style={{
+                          objectPosition: `${currentCard.image_position_x ?? 50}% ${currentCard.image_position_y ?? 50}%`,
+                          transform: `scale(${currentCard.image_zoom ?? 1})`,
+                        }}
                       />
                     ) : (
                       <span>🃏</span>
@@ -515,7 +599,14 @@ export default function BoostersPage() {
                 >
                   <div className="booster-won-image">
                     {card.image_url ? (
-                      <img src={card.image_url} alt={card.name} />
+                      <img
+                        src={card.image_url}
+                        alt={card.name}
+                        style={{
+                          objectPosition: `${card.image_position_x ?? 50}% ${card.image_position_y ?? 50}%`,
+                          transform: `scale(${card.image_zoom ?? 1})`,
+                        }}
+                      />
                     ) : (
                       <span>🃏</span>
                     )}
