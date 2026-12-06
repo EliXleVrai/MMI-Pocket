@@ -11,6 +11,9 @@ export type OwnedCard = {
   name: string;
   description: string | null;
   image_url: string | null;
+  image_position_x: number;
+  image_position_y: number;
+  image_zoom: number;
   rarity: 'common' | 'uncommon' | 'rare' | 'epic' | 'legendary';
   genre: 'Terrain' | 'Personnage' | 'Objet';
   card_number: number | null;
@@ -447,6 +450,10 @@ export function CollectionView({
                     <img
                       src={card.image_url}
                       alt={missing ? 'Carte non obtenue' : card.name}
+                      style={{
+                        objectPosition: `${card.image_position_x ?? 50}% ${card.image_position_y ?? 50}%`,
+                        transform: `scale(${card.image_zoom ?? 1})`,
+                      }}
                     />
                   ) : (
                     <div className="collection-card-placeholder">
@@ -545,6 +552,10 @@ export function CollectionView({
                       <img
                         src={selectedCard.image_url}
                         alt={selectedCard.name}
+                        style={{
+                          objectPosition: `${selectedCard.image_position_x ?? 50}% ${selectedCard.image_position_y ?? 50}%`,
+                          transform: `scale(${selectedCard.image_zoom ?? 1})`,
+                        }}
                       />
                     ) : (
                       <div className="collection-card-placeholder">
@@ -783,6 +794,10 @@ export function CollectionView({
                       <img
                         src={selectedCard.image_url}
                         alt={selectedCard.name}
+                        style={{
+                          objectPosition: `${selectedCard.image_position_x ?? 50}% ${selectedCard.image_position_y ?? 50}%`,
+                          transform: `scale(${selectedCard.image_zoom ?? 1})`,
+                        }}
                       />
                     ) : (
                       <div className="game-confirm-card-placeholder">
