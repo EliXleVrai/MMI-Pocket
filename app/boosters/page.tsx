@@ -646,10 +646,6 @@ export default function BoostersPage() {
               Passer au récapitulatif
             </button>
           </div>
-
-          <p className="booster-keyboard-hint">
-            Appuie sur ESPACE pour révéler ou passer à la carte suivante
-          </p>
         </section>
       )}
 
