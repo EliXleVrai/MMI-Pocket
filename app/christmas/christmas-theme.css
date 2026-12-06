@@ -1961,11 +1961,11 @@
 }
 
 /* Nom des cartes dans la collection */
-.christmas-theme .collection-card .card-name {
+.christmas-mode .collection-card-info strong {
   color: #1f2937 !important;
 }
 
-/* Nom de la carte dans l'inspection */
-.christmas-theme .card-inspection .card-name {
+/* Nom de la carte dans la fenêtre d'inspection */
+.christmas-mode .collection-modal-info h2 {
   color: #ffffff !important;
 }
