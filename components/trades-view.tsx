@@ -9,6 +9,7 @@ type Player = {
   user_id: string;
   username: string;
   display_name: string | null;
+  avatar_url: string | null;
 };
 
 type TradeCard = {
@@ -48,8 +49,10 @@ type Trade = {
   items: TradeItem[];
   proposer_username: string;
   proposer_display_name: string | null;
+  proposer_avatar_url: string | null;
   recipient_username: string;
   recipient_display_name: string | null;
+  recipient_avatar_url: string | null;
 };
 
 type Props = {
@@ -72,6 +75,48 @@ const rarityLabels: Record<string, string> = {
   epic: 'Épique',
   legendary: 'Légendaire',
 };
+
+function PlayerAvatar({
+  url,
+  name,
+}: {
+  url: string | null;
+  name: string;
+}) {
+  return (
+    <span
+      className="trade-player-avatar"
+      style={{
+        width: 42,
+        height: 42,
+        minWidth: 42,
+        borderRadius: '50%',
+        overflow: 'hidden',
+        display: 'inline-flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        background: '#25283a',
+        color: '#fff',
+        fontWeight: 700,
+      }}
+    >
+      {url ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={url}
+          alt={`Photo de ${name}`}
+          style={{
+            width: '100%',
+            height: '100%',
+            objectFit: 'cover',
+          }}
+        />
+      ) : (
+        name.charAt(0).toUpperCase()
+      )}
+    </span>
+  );
+}
 
 function formatNumber(value: number) {
   return Number(value || 0).toLocaleString('fr-FR');
@@ -121,12 +166,10 @@ export function TradesView({
   const [showNewTrade, setShowNewTrade] = useState(false);
   const [selectedPlayer, setSelectedPlayer] = useState('');
 
-  // Cartes et pièces proposées par le joueur connecté.
   const [cardSearch, setCardSearch] = useState('');
   const [draftItems, setDraftItems] = useState<DraftItem[]>([]);
   const [draftCoins, setDraftCoins] = useState(0);
 
-  // Cartes et pièces demandées au destinataire.
   const [requestSearch, setRequestSearch] = useState('');
   const [requestedItems, setRequestedItems] = useState<DraftItem[]>([]);
   const [requestedCoins, setRequestedCoins] = useState(0);
@@ -142,7 +185,6 @@ export function TradesView({
     setTrades(initialTrades);
   }, [initialTrades]);
 
-  // Charger les cartes du joueur sélectionné.
   useEffect(() => {
     let cancelled = false;
 
@@ -194,7 +236,6 @@ export function TradesView({
     };
   }, [selectedPlayer, supabase]);
 
-  // Actualisation automatique des échanges et des collections.
   useEffect(() => {
     let refreshTimeout: ReturnType<typeof setTimeout> | null = null;
 
@@ -1082,7 +1123,25 @@ export function TradesView({
               {isProposer ? 'DEMANDE ENVOYÉE À' : 'DEMANDE REÇUE DE'}
             </span>
 
-            <h3>{getTradePlayer(trade)}</h3>
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: 12,
+                marginTop: 8,
+              }}
+            >
+              <PlayerAvatar
+                url={
+                  isProposer
+                    ? trade.recipient_avatar_url
+                    : trade.proposer_avatar_url
+                }
+                name={getTradePlayer(trade)}
+              />
+
+              <h3>{getTradePlayer(trade)}</h3>
+            </div>
 
             <small>
               Créé le {formatDate(trade.created_at)}
@@ -1117,13 +1176,35 @@ export function TradesView({
             const sideValue = getSideValue(trade, side.id);
             const isMine = side.id === currentUserId;
 
+            const sideName = isMine
+              ? 'Toi'
+              : getTradePlayer(trade);
+
+            const sideAvatar = isMine
+              ? null
+              : side.id === trade.proposer_id
+                ? trade.proposer_avatar_url
+                : trade.recipient_avatar_url;
+
             return (
               <div className="trade-side" key={side.id}>
-                <div className="trade-side-heading">
-                  <strong>
-                    {isMine ? 'Toi' : getTradePlayer(trade)}
-                  </strong>
-                  <span>{side.title}</span>
+                <div
+                  className="trade-side-heading"
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: 10,
+                  }}
+                >
+                  <PlayerAvatar
+                    url={sideAvatar}
+                    name={sideName}
+                  />
+
+                  <div>
+                    <strong>{sideName}</strong>
+                    <span>{side.title}</span>
+                  </div>
                 </div>
 
                 <div className="trade-side-items">
