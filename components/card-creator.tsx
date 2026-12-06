@@ -305,28 +305,31 @@ export function CardCreator() {
           <option value="Objet">Objet</option>
         </select>
 
-        <label>Extensions de la carte</label>
-
-        <div className="card-extension-checkboxes">
-          {loadingExtensions && <p>Chargement des extensions...</p>}
-
-          {!loadingExtensions && extensions.length === 0 && (
-            <p>Aucune extension disponible.</p>
-          )}
-
-          {extensions.map((extension) => (
-            <label
-              key={extension.id}
-              className="card-extension-checkbox"
-            >
-              <input
-                type="checkbox"
-                checked={selectedExtensionIds.includes(extension.id)}
-                onChange={() => toggleExtension(extension.id)}
-              />
-              <span>{extension.name}</span>
-            </label>
-          ))}
+        <div className="card-extension-dropdown">
+          <label>Extensions de la carte</label>
+        
+          <details className="admin-items-dropdown">
+            <summary>
+              {selectedExtensionIds.length === 0
+                ? 'Choisir les extensions'
+                : `${selectedExtensionIds.length} extension(s) sélectionnée(s)`}
+            </summary>
+        
+            <div className="card-extension-checkboxes">
+              {loadingExtensions && <p>Chargement...</p>}
+        
+              {extensions.map((extension) => (
+                <label key={extension.id} className="card-extension-checkbox">
+                  <input
+                    type="checkbox"
+                    checked={selectedExtensionIds.includes(extension.id)}
+                    onChange={() => toggleExtension(extension.id)}
+                  />
+                  <span>{extension.name}</span>
+                </label>
+              ))}
+            </div>
+          </details>
         </div>
 
         <small>
