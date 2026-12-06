@@ -10521,16 +10521,19 @@ h1 span {
   );
 }
 
+/* Nom des cartes */
 .collection-card-info strong {
-  color: #263b2b;
+  color: #17291c;
 }
 
+/* Nom de l'extension */
 .collection-card-info > span:last-of-type {
-  color: #465642;
-  font-weight: 600;
+  color: #263d2b;
+  font-weight: 700;
 }
 
+/* Numéro de la carte */
 .collection-card-info small {
-  color: #596653;
+  color: #354638;
   font-weight: 600;
 }
