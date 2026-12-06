@@ -1,3 +1,4 @@
+
 import { createClient } from '@/lib/supabase/server';
 import { redirect } from 'next/navigation';
 import {
@@ -171,15 +172,23 @@ export default async function RankingPage() {
             <div className="ranking-podium">
               {topThree[1] && (
                 <article className="podium-player podium-second">
+                  <div className="podium-avatar">
+                    <Medal size={25} />
+                  </div>
+
                   <span className="podium-position">2e PLACE</span>
+
                   <strong>
                     {topThree[1].display_name || topThree[1].username}
                   </strong>
+
                   <small>@{topThree[1].username}</small>
+
                   <div className="podium-score">
                     <Layers size={15} />
                     {formatNumber(topThree[1].unique_cards)} cartes
                   </div>
+
                   <div className="podium-base">
                     <span>2</span>
                   </div>
@@ -191,15 +200,24 @@ export default async function RankingPage() {
                   <div className="podium-crown">
                     <Crown size={24} />
                   </div>
+
+                  <div className="podium-avatar">
+                    <Trophy size={28} />
+                  </div>
+
                   <span className="podium-position">1re PLACE</span>
+
                   <strong>
                     {topThree[0].display_name || topThree[0].username}
                   </strong>
+
                   <small>@{topThree[0].username}</small>
+
                   <div className="podium-score">
                     <Layers size={15} />
                     {formatNumber(topThree[0].unique_cards)} cartes
                   </div>
+
                   <div className="podium-base">
                     <span>1</span>
                   </div>
@@ -208,15 +226,23 @@ export default async function RankingPage() {
 
               {topThree[2] && (
                 <article className="podium-player podium-third">
+                  <div className="podium-avatar">
+                    <Medal size={25} />
+                  </div>
+
                   <span className="podium-position">3e PLACE</span>
+
                   <strong>
                     {topThree[2].display_name || topThree[2].username}
                   </strong>
+
                   <small>@{topThree[2].username}</small>
+
                   <div className="podium-score">
                     <Layers size={15} />
                     {formatNumber(topThree[2].unique_cards)} cartes
                   </div>
+
                   <div className="podium-base">
                     <span>3</span>
                   </div>
@@ -231,6 +257,7 @@ export default async function RankingPage() {
                 <span>TOUS LES JOUEURS</span>
                 <h2>Classement général</h2>
               </div>
+
               <span className="ranking-count">
                 {players.length} joueurs
               </span>
@@ -283,6 +310,7 @@ export default async function RankingPage() {
                             <span className="ranking-you">TOI</span>
                           )}
                         </strong>
+
                         <small>@{player.username}</small>
                       </div>
                     </div>
@@ -310,16 +338,20 @@ export default async function RankingPage() {
               <div className="ranking-my-icon">
                 <User size={22} />
               </div>
+
               <div className="ranking-my-info">
                 <span>TA POSITION</span>
+
                 <strong>
                   {currentPlayer.display_name || currentPlayer.username}
                 </strong>
+
                 <small>
                   {formatNumber(currentPlayer.unique_cards)} cartes uniques
                   · {formatNumber(currentPlayer.total_cards)} exemplaires
                 </small>
               </div>
+
               <div className="ranking-my-rank">
                 <span>RANG</span>
                 <strong>#{currentPlayerIndex + 1}</strong>
