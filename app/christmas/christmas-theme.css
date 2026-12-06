@@ -1131,3 +1131,353 @@
     gap: 12px;
   }
 }
+
+/* =========================================
+   NOËL — CORRECTIFS DE CONTRASTE
+========================================= */
+
+/* BOUTIQUE QUOTIDIENNE DE L'ACCUEIL */
+
+.christmas-mode .home-daily-shop {
+  border-color: #315744 !important;
+  background: linear-gradient(145deg, #193d2e, #204936) !important;
+  color: #edf5e9 !important;
+}
+
+.christmas-mode .home-daily-shop-heading h2 {
+  color: #edf5e9 !important;
+}
+
+.christmas-mode .home-daily-shop-heading p {
+  color: #b5cbb6 !important;
+}
+
+.christmas-mode .home-daily-shop-icon {
+  background: #315b40 !important;
+  color: #c5e8b9 !important;
+}
+
+.christmas-mode .home-shop-balance {
+  border-color: #806b3c !important;
+  background: #493d29 !important;
+  color: #f0d58c !important;
+}
+
+.christmas-mode .home-shop-energy-info {
+  border-color: #426c50 !important;
+  background: #153728 !important;
+}
+
+.christmas-mode .home-shop-energy-info > div:first-child,
+.christmas-mode .home-shop-energy-info > strong {
+  color: #e5f1df !important;
+}
+
+.christmas-mode .home-shop-energy-bar {
+  background: #315744 !important;
+}
+
+.christmas-mode .home-shop-energy-bar span {
+  background: linear-gradient(90deg, #82b875, #c4df9b) !important;
+}
+
+/* PRÉSENTATION DES CARTES SUR L'ACCUEIL */
+
+.christmas-mode .home-featured-card {
+  border-color: #315744 !important;
+  background: #193d2e !important;
+}
+
+.christmas-mode .home-featured-info {
+  background: #193d2e !important;
+  color: #edf5e9 !important;
+}
+
+.christmas-mode .home-featured-info > span {
+  color: #b9dfa8 !important;
+}
+
+.christmas-mode .home-featured-info strong {
+  color: #f0f6ec !important;
+}
+
+.christmas-mode .home-featured-info small {
+  color: #b5cbb6 !important;
+}
+
+/* PROGRESSION GLOBALE DE LA COLLECTION */
+
+.christmas-mode .collection-progress {
+  border-color: #426c50 !important;
+  background: linear-gradient(120deg, #193d2e, #204936) !important;
+  color: #edf5e9 !important;
+}
+
+.christmas-mode .collection-progress-heading h2 {
+  color: #edf5e9 !important;
+}
+
+.christmas-mode .collection-progress-heading p,
+.christmas-mode .collection-progress-legend {
+  color: #b5cbb6 !important;
+}
+
+.christmas-mode .collection-progress-heading > strong {
+  color: #c5e8b9 !important;
+}
+
+.christmas-mode .collection-progress-track {
+  background: #315744 !important;
+}
+
+.christmas-mode .collection-progress-fill {
+  background: linear-gradient(90deg, #82b875, #c4df9b) !important;
+}
+
+/* ÉNERGIE : VALEURS DU TYPE 7/10 */
+
+.christmas-mode .booster-energy-display {
+  border-color: #426c50 !important;
+  background: #193d2e !important;
+}
+
+.christmas-mode .booster-energy-display strong {
+  color: #d7edca !important;
+}
+
+.christmas-mode .booster-energy-display small {
+  color: #b5cbb6 !important;
+}
+
+/* PODIUM DU CLASSEMENT */
+
+.christmas-mode .ranking-podium-section,
+.christmas-mode .ranking-table-section {
+  border-color: #315744 !important;
+  background: #193d2e !important;
+  color: #edf5e9 !important;
+}
+
+.christmas-mode .ranking-section-heading h2 {
+  color: #edf5e9 !important;
+}
+
+.christmas-mode .ranking-section-heading > div > span {
+  color: #b9dfa8 !important;
+}
+
+.christmas-mode .ranking-count {
+  background: #315b40 !important;
+  color: #e5f1df !important;
+}
+
+.christmas-mode .podium-player {
+  border-color: #426c50 !important;
+  background: #204936 !important;
+}
+
+.christmas-mode .podium-first {
+  border-color: #a88c45 !important;
+  background: linear-gradient(180deg, #385238, #244332) !important;
+}
+
+.christmas-mode .podium-player > strong {
+  color: #f0f6ec !important;
+}
+
+.christmas-mode .podium-player > small,
+.christmas-mode .podium-position {
+  color: #b5cbb6 !important;
+}
+
+.christmas-mode .podium-score {
+  color: #c5e8b9 !important;
+}
+
+.christmas-mode .podium-base {
+  background: #315b40 !important;
+  color: #e5f1df !important;
+}
+
+.christmas-mode .podium-first .podium-base {
+  background: linear-gradient(135deg, #806b3c, #b69a53) !important;
+  color: #fff5d5 !important;
+}
+
+.christmas-mode .podium-third .podium-base {
+  background: #53665b !important;
+  color: #edf5e9 !important;
+}
+
+.christmas-mode .podium-avatar {
+  border-color: #527b59 !important;
+  background: #315b40 !important;
+  color: #d7edca !important;
+}
+
+/* LIGNES DU CLASSEMENT */
+
+.christmas-mode .ranking-row {
+  border-color: #315744 !important;
+  color: #edf5e9 !important;
+}
+
+.christmas-mode .ranking-row:hover {
+  background: #28543a !important;
+}
+
+/* ÉCHANGES */
+
+.christmas-mode .trade-card,
+.christmas-mode .trade-new-panel {
+  border-color: #315744 !important;
+  background: #193d2e !important;
+  color: #edf5e9 !important;
+}
+
+.christmas-mode .trade-card-header h3 {
+  color: #edf5e9 !important;
+}
+
+.christmas-mode .trade-card-header small {
+  color: #b5cbb6 !important;
+}
+
+.christmas-mode .trade-side {
+  border-color: #426c50 !important;
+  background: #204936 !important;
+  color: #edf5e9 !important;
+}
+
+.christmas-mode .trade-side-heading strong {
+  color: #edf5e9 !important;
+}
+
+.christmas-mode .trade-side-heading span {
+  color: #b5cbb6 !important;
+}
+
+/* HAUT DU MARCHÉ */
+
+.christmas-mode .market-header {
+  border-color: #426c50 !important;
+  background: linear-gradient(120deg, #193d2e, #28543a) !important;
+}
+
+.christmas-mode .market-eyebrow {
+  color: #c5e8b9 !important;
+}
+
+.christmas-mode .market-header h1 {
+  color: #edf5e9 !important;
+}
+
+.christmas-mode .market-header p {
+  color: #c8d9c8 !important;
+}
+
+.christmas-mode .market-header-icon {
+  border: 1px solid #527b59 !important;
+  background: #315b40 !important;
+  color: #d7edca !important;
+}
+
+/* EXTENSIONS — STATISTIQUES GLOBALES */
+
+.christmas-mode .extensions-overview {
+  border-color: #426c50 !important;
+  background: #193d2e !important;
+}
+
+.christmas-mode .extensions-overview-item {
+  border-color: #315744 !important;
+}
+
+.christmas-mode .extensions-overview-item span {
+  color: #b5cbb6 !important;
+}
+
+.christmas-mode .extensions-overview-item strong {
+  color: #edf5e9 !important;
+}
+
+.christmas-mode .extensions-overview-progress {
+  border-color: #315744 !important;
+}
+
+.christmas-mode .extensions-overview-progress-top span {
+  color: #c8d9c8 !important;
+}
+
+.christmas-mode .extensions-overview-progress-top strong {
+  color: #c5e8b9 !important;
+}
+
+.christmas-mode .extensions-progress-track,
+.christmas-mode .extension-progress-track {
+  background: #315744 !important;
+}
+
+.christmas-mode .extensions-progress-fill,
+.christmas-mode .extension-progress-fill {
+  background: linear-gradient(90deg, #82b875, #c4df9b) !important;
+}
+
+/* EXTENSIONS — CARTES ET STATISTIQUES */
+
+.christmas-mode .extension-card-content h3 {
+  color: #edf5e9 !important;
+}
+
+.christmas-mode .extension-description {
+  color: #b5cbb6 !important;
+}
+
+.christmas-mode .extension-card-stats > div {
+  border: 1px solid #315744 !important;
+  background: #153728 !important;
+}
+
+.christmas-mode .extension-card-stats strong {
+  color: #edf5e9 !important;
+}
+
+.christmas-mode .extension-card-stats span {
+  color: #b5cbb6 !important;
+}
+
+.christmas-mode .extension-collection-link {
+  border-color: #527b59 !important;
+  background: #315b40 !important;
+  color: #e5f1df !important;
+}
+
+.christmas-mode .extension-collection-link:hover {
+  border-color: #91c47d !important;
+  background: #3b6847 !important;
+  color: #ffffff !important;
+}
+
+/* =========================================
+   GUIRLANDE — COURBE PLUS NATURELLE
+========================================= */
+
+.christmas-mode .main-content::before {
+  height: 23px;
+  background:
+    radial-gradient(circle, #f3d77c 0 3px, transparent 4px)
+      0 7px / 65px 13px repeat-x,
+    radial-gradient(circle, #d65b61 0 3px, transparent 4px)
+      32px 7px / 65px 13px repeat-x;
+  border-bottom: 2px solid rgba(31, 82, 51, .9);
+  border-radius: 0 0 50% 50% / 0 0 15px 15px;
+  filter: drop-shadow(0 2px 5px rgba(240, 207, 119, .35));
+}
+
+@media (max-width: 760px) {
+  .christmas-mode .main-content::before {
+    height: 19px;
+    background-size: 55px 11px;
+    border-radius: 0 0 50% 50% / 0 0 11px 11px;
+  }
+}
