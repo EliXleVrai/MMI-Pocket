@@ -1918,3 +1918,26 @@
     background-size: 155px 28px;
   }
 }
+
+/* Note historique des cours — thème Noël */
+.christmas-mode .market-footer-note {
+  background: linear-gradient(
+    135deg,
+    rgba(15, 65, 43, 0.96),
+    rgba(105, 28, 38, 0.88)
+  );
+  border: 1px solid rgba(220, 180, 105, 0.35);
+  border-left: 4px solid #b8323e;
+  border-radius: 14px;
+  color: #f5ead5;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+.christmas-mode .market-footer-note span {
+  color: #f2c879;
+  filter: drop-shadow(0 0 5px rgba(242, 200, 121, 0.45));
+}
+
+.christmas-mode .market-footer-note p {
+  color: #f5ead5;
+}
