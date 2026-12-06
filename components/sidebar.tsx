@@ -18,6 +18,7 @@ import {
   LogOut,
   Shield,
   Newspaper,
+  Snowflake,
 } from 'lucide-react';
 
 import { createClient } from '@/lib/supabase/client';
@@ -149,6 +150,28 @@ export function Sidebar() {
           </Link>
         ))}
 
+        <div className="nav-caption">NOËL 2026</div>
+        
+          <Link
+            href="/christmas/quetes"
+            className={`nav-link ${
+              pathname === '/christmas/quetes' ? 'active' : ''
+            }`}
+          >
+            <Sparkles size={18} />
+            Quêtes de Noël
+          </Link>
+          
+          <Link
+            href="/christmas/classement"
+            className={`nav-link ${
+              pathname === '/christmas/classement' ? 'active' : ''
+            }`}
+          >
+            <Snowflake size={18} />
+            Classement Flocon
+          </Link>
+        
         {isAdmin && (
           <>
             <div className="nav-caption">ADMINISTRATION</div>
