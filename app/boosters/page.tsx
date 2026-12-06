@@ -339,7 +339,7 @@ export default function BoostersPage() {
       }
 
       // Pression suivante : carte suivante
-      if (currentCardIndex < result.cards.length - 1) {
+      if (result && currentCardIndex < result.cards.length - 1) {
         setCurrentCardIndex((current) => current + 1);
         setIsCardRevealed(false);
       } else {
