@@ -15,7 +15,7 @@ type Rarity =
   | 'epic'
   | 'legendary'
   | 'mythic'
-  | 'divine';
+  | 'divine'
   | 'festive'
   | 'spooky';
 
