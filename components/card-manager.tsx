@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useEffect, useState } from 'react';
@@ -44,13 +43,17 @@ export function CardManager() {
 
   const [cards, setCards] = useState<Card[]>([]);
   const [extensions, setExtensions] = useState<Extension[]>([]);
+  const [cardExtensionMap, setCardExtensionMap] = useState<
+    Record<string, string[]>
+  >({});
+
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
 
   const [editingCard, setEditingCard] = useState<Card | null>(null);
   const [name, setName] = useState('');
   const [description, setDescription] = useState('');
-  const [extensionId, setExtensionId] = useState('');
+  const [selectedExtensionIds, setSelectedExtensionIds] = useState<string[]>([]);
   const [rarity, setRarity] = useState<Rarity>('common');
   const [genre, setGenre] = useState<Genre>('Personnage');
   const [cardNumber, setCardNumber] = useState('');
@@ -95,8 +98,53 @@ export function CardManager() {
       return;
     }
 
-    setCards((cardResult.data ?? []) as Card[]);
-    setExtensions(extensionResult.data ?? []);
+    const loadedCards = (cardResult.data ?? []) as Card[];
+    const loadedExtensions = extensionResult.data ?? [];
+
+    setCards(loadedCards);
+    setExtensions(loadedExtensions);
+
+    // Charge les associations entre les cartes et les extensions.
+    if (loadedCards.length > 0) {
+      const { data: associationData, error: associationError } =
+        await supabase
+          .from('card_extensions')
+          .select('card_id, extension_id')
+          .in(
+            'card_id',
+            loadedCards.map((card) => card.id)
+          );
+
+      if (associationError) {
+        setError(
+          `Impossible de charger les extensions des cartes : ${associationError.message}`
+        );
+        setLoading(false);
+        return;
+      }
+
+      const map: Record<string, string[]> = {};
+
+      for (const association of associationData ?? []) {
+        if (!map[association.card_id]) {
+          map[association.card_id] = [];
+        }
+
+        map[association.card_id].push(association.extension_id);
+      }
+
+      // Compatibilité avec les cartes créées avant la table card_extensions.
+      for (const card of loadedCards) {
+        if (!map[card.id] && card.extension_id) {
+          map[card.id] = [card.extension_id];
+        }
+      }
+
+      setCardExtensionMap(map);
+    } else {
+      setCardExtensionMap({});
+    }
+
     setLoading(false);
   }
 
@@ -104,11 +152,24 @@ export function CardManager() {
     loadData();
   }, []);
 
+  function toggleExtension(extensionId: string) {
+    setSelectedExtensionIds((current) =>
+      current.includes(extensionId)
+        ? current.filter((id) => id !== extensionId)
+        : [...current, extensionId]
+    );
+  }
+
   function startEditing(card: Card) {
     setEditingCard(card);
     setName(card.name);
     setDescription(card.description ?? '');
-    setExtensionId(card.extension_id);
+
+    const cardExtensions = cardExtensionMap[card.id] ??
+      (card.extension_id ? [card.extension_id] : []);
+
+    setSelectedExtensionIds(cardExtensions);
+
     setRarity(card.rarity);
     setGenre(card.genre ?? 'Personnage');
 
@@ -136,6 +197,7 @@ export function CardManager() {
   function cancelEditing() {
     setEditingCard(null);
     setImageFile(null);
+    setSelectedExtensionIds([]);
     setError('');
     setMessage('');
   }
@@ -177,8 +239,8 @@ export function CardManager() {
     setError('');
     setMessage('');
 
-    if (!extensionId) {
-      setError('Choisis une extension.');
+    if (selectedExtensionIds.length === 0) {
+      setError('Choisis au moins une extension.');
       return;
     }
 
@@ -267,12 +329,15 @@ export function CardManager() {
       finalImageUrl = publicUrlData.publicUrl;
     }
 
+    // La première extension reste l'extension principale historique.
+    const primaryExtensionId = selectedExtensionIds[0];
+
     const { error: updateError } = await supabase
       .from('cards')
       .update({
         name: name.trim(),
         description: description.trim() || null,
-        extension_id: extensionId,
+        extension_id: primaryExtensionId,
         rarity,
         genre,
         card_number: parsedCardNumber,
@@ -290,9 +355,41 @@ export function CardManager() {
       return;
     }
 
+    // Remplace les anciennes associations par la nouvelle sélection.
+    const { error: deleteAssociationsError } = await supabase
+      .from('card_extensions')
+      .delete()
+      .eq('card_id', editingCard.id);
+
+    if (deleteAssociationsError) {
+      setError(
+        `La carte a été modifiée, mais les anciennes extensions n'ont pas pu être remplacées : ${deleteAssociationsError.message}`
+      );
+      setSaving(false);
+      return;
+    }
+
+    const associations = selectedExtensionIds.map((extensionId) => ({
+      card_id: editingCard.id,
+      extension_id: extensionId,
+    }));
+
+    const { error: insertAssociationsError } = await supabase
+      .from('card_extensions')
+      .insert(associations);
+
+    if (insertAssociationsError) {
+      setError(
+        `La carte a été modifiée, mais les extensions n'ont pas pu être enregistrées : ${insertAssociationsError.message}`
+      );
+      setSaving(false);
+      return;
+    }
+
     setMessage('Carte modifiée avec succès !');
     setEditingCard(null);
     setImageFile(null);
+    setSelectedExtensionIds([]);
     setSaving(false);
 
     await loadData();
@@ -422,22 +519,28 @@ export function CardManager() {
             Tu peux attribuer un numéro personnalisé ou laisser ce champ vide.
           </small>
 
-          <label htmlFor="edit-card-extension">
-            Extension
-          </label>
+          <label>Extensions de la carte</label>
 
-          <select
-            id="edit-card-extension"
-            value={extensionId}
-            onChange={(e) => setExtensionId(e.target.value)}
-            required
-          >
+          <div className="card-extension-checkboxes">
             {extensions.map((extension) => (
-              <option key={extension.id} value={extension.id}>
-                {extension.name}
-              </option>
+              <label
+                key={extension.id}
+                className="card-extension-checkbox"
+              >
+                <input
+                  type="checkbox"
+                  checked={selectedExtensionIds.includes(extension.id)}
+                  onChange={() => toggleExtension(extension.id)}
+                />
+                <span>{extension.name}</span>
+              </label>
             ))}
-          </select>
+          </div>
+
+          <small>
+            Sélectionne toutes les extensions dans lesquelles cette carte doit
+            apparaître. La première sélectionnée sera l’extension principale.
+          </small>
 
           <label htmlFor="edit-card-rarity">
             Rareté
@@ -608,7 +711,7 @@ export function CardManager() {
             <button
               type="submit"
               className="button-primary"
-              disabled={saving}
+              disabled={saving || selectedExtensionIds.length === 0}
             >
               {saving
                 ? 'Enregistrement...'
@@ -641,9 +744,14 @@ export function CardManager() {
 
           <div className="admin-card-list admin-items-scroll-grid">
             {cards.map((card) => {
-              const extension = extensions.find(
-                (item) => item.id === card.extension_id
-              );
+              const cardExtensionIds = cardExtensionMap[card.id] ??
+                (card.extension_id ? [card.extension_id] : []);
+
+              const cardExtensionNames = cardExtensionIds
+                .map((id) => extensions.find((item) => item.id === id)?.name)
+                .filter((extensionName): extensionName is string =>
+                  Boolean(extensionName)
+                );
 
               return (
                 <article className="admin-card-item" key={card.id}>
@@ -666,7 +774,9 @@ export function CardManager() {
                     <strong>{card.name}</strong>
 
                     <span>
-                      {extension?.name ?? 'Extension inconnue'}
+                      {cardExtensionNames.length > 0
+                        ? cardExtensionNames.join(', ')
+                        : 'Extension inconnue'}
                     </span>
 
                     <RarityBadge rarity={card.rarity} />
