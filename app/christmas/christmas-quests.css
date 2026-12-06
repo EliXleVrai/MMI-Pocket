@@ -1,0 +1,405 @@
+
+.christmas-quests {
+  margin: 20px 0 35px;
+  color: var(--foreground, #edf5e9);
+}
+
+.christmas-quests-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 28px;
+  border: 1px solid #a9434b;
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at 95% 0%, rgba(212, 71, 81, .17), transparent 35%),
+    linear-gradient(135deg, #193d2e, #204936 65%, #382d31);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .12);
+}
+
+.christmas-quests-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #f0c77b;
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: 2px;
+}
+
+.christmas-quests-header h1 {
+  margin: 10px 0 5px;
+  color: #fff;
+  font-size: clamp(26px, 4vw, 36px);
+  font-weight: 850;
+}
+
+.christmas-quests-header p {
+  margin: 0;
+  color: #c8d9c8;
+  font-size: 13px;
+}
+
+.christmas-quests-balance {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  flex-shrink: 0;
+  padding: 13px 17px;
+  border: 1px solid rgba(232, 200, 121, .35);
+  border-radius: 14px;
+  background: rgba(91, 67, 39, .48);
+  color: #f0cf83;
+}
+
+.christmas-quests-balance div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.christmas-quests-balance strong {
+  color: #fff0c4;
+  font-size: 21px;
+}
+
+.christmas-quests-balance span {
+  color: #d7c59d;
+  font-size: 10px;
+  font-weight: 750;
+  text-transform: uppercase;
+}
+
+.christmas-quests-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 20px 0;
+}
+
+.christmas-quests-summary > div {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 17px;
+  border: 1px solid rgba(168, 137, 83, .3);
+  border-radius: 14px;
+  background: rgba(31, 72, 49, .08);
+  color: #cda85e;
+}
+
+.christmas-quests-summary span {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  color: var(--muted-foreground, #999);
+  font-size: 11px;
+}
+
+.christmas-quests-summary strong {
+  color: var(--foreground, #edf5e9);
+  font-size: 17px;
+}
+
+.christmas-quests-progress {
+  margin: 25px 0;
+}
+
+.christmas-quests-progress > div:first-child {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 9px;
+  font-size: 12px;
+}
+
+.christmas-quests-progress-track,
+.christmas-quest-progress-track {
+  height: 7px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: rgba(128, 128, 128, .18);
+}
+
+.christmas-quests-progress-track span,
+.christmas-quest-progress-track span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #b52e3a, #e8c879, #b7dca8);
+  transition: width .3s ease;
+}
+
+.christmas-quests-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.christmas-quest-card {
+  display: flex;
+  gap: 17px;
+  padding: 20px;
+  border: 1px solid rgba(168, 137, 83, .3);
+  border-radius: 17px;
+  background: var(--card, rgba(128, 128, 128, .05));
+  transition: border-color .2s ease;
+}
+
+.christmas-quest-card.is-completed {
+  border-color: rgba(173, 145, 75, .7);
+}
+
+.christmas-quest-card.is-claimed {
+  border-color: rgba(100, 160, 105, .5);
+}
+
+.christmas-quest-number {
+  display: grid;
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+  place-items: center;
+  border: 1px solid rgba(201, 165, 94, .4);
+  border-radius: 13px;
+  background: rgba(181, 46, 58, .12);
+  color: #d9b66e;
+  font-size: 17px;
+  font-weight: 850;
+}
+
+.is-claimed .christmas-quest-number {
+  background: rgba(75, 145, 85, .15);
+  color: #78b981;
+}
+
+.christmas-quest-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.christmas-quest-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.christmas-quest-heading h2 {
+  margin: 0 0 5px;
+  color: var(--foreground, inherit);
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.christmas-quest-heading p {
+  margin: 0;
+  color: var(--muted-foreground, #999);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.christmas-quest-reward {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+  height: fit-content;
+  padding: 7px 10px;
+  border: 1px solid rgba(201, 165, 94, .35);
+  border-radius: 9px;
+  background: rgba(181, 46, 58, .08);
+  color: #d9b66e;
+  font-size: 12px;
+  font-weight: 850;
+}
+
+.christmas-quest-progress-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 17px 0 8px;
+  color: var(--muted-foreground, #999);
+  font-size: 11px;
+}
+
+.christmas-quest-progress-label strong {
+  color: var(--foreground, inherit);
+  font-variant-numeric: tabular-nums;
+}
+
+.christmas-quest-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.christmas-quest-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.christmas-quest-status.pending {
+  color: var(--muted-foreground, #999);
+}
+
+.christmas-quest-status.completed {
+  color: #c49c50;
+}
+
+.christmas-quest-status.claimed {
+  color: #68a878;
+}
+
+.christmas-quest-claim {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 38px;
+  padding: 0 14px;
+  border: 1px solid #d45a60;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #d44751, #a92332);
+  color: white;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.christmas-quest-claim:disabled {
+  cursor: not-allowed;
+  opacity: .6;
+}
+
+.christmas-quest-spinner {
+  animation: christmas-quest-spin 1s linear infinite;
+}
+
+@keyframes christmas-quest-spin {
+  to { transform: rotate(360deg); }
+}
+
+.christmas-quests-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  padding: 45px 20px;
+  border: 1px dashed rgba(168, 137, 83, .4);
+  border-radius: 16px;
+  color: #cda85e;
+  text-align: center;
+}
+
+.christmas-quests-empty strong {
+  color: var(--foreground, inherit);
+}
+
+.christmas-quests-empty p {
+  margin: 0;
+  color: var(--muted-foreground, #999);
+  font-size: 12px;
+}
+
+.christmas-quests-message {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 15px;
+  padding: 12px 15px;
+  border-radius: 10px;
+  font-size: 12px;
+}
+
+.christmas-quests-message.error {
+  border: 1px solid #b94a50;
+  background: rgba(181, 46, 58, .1);
+  color: #d96b70;
+}
+
+.christmas-quests-message.success {
+  border: 1px solid #65996b;
+  background: rgba(75, 145, 85, .1);
+  color: #68a878;
+}
+
+.christmas-quests-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 25px;
+  color: var(--muted-foreground, #999);
+  font-size: 11px;
+}
+
+@media (max-width: 600px) {
+  .christmas-quests-header {
+    align-items: flex-start;
+    padding: 18px 14px;
+  }
+
+  .christmas-quests-header h1 {
+    font-size: 24px;
+  }
+
+  .christmas-quests-header p {
+    max-width: 190px;
+    font-size: 11px;
+  }
+
+  .christmas-quests-balance {
+    gap: 7px;
+    padding: 9px;
+  }
+
+  .christmas-quests-balance strong {
+    font-size: 16px;
+  }
+
+  .christmas-quests-summary {
+    gap: 8px;
+  }
+
+  .christmas-quests-summary > div {
+    gap: 8px;
+    padding: 12px 9px;
+  }
+
+  .christmas-quests-summary strong {
+    font-size: 14px;
+  }
+
+  .christmas-quest-card {
+    gap: 11px;
+    padding: 14px 11px;
+  }
+
+  .christmas-quest-number {
+    width: 35px;
+    height: 35px;
+  }
+
+  .christmas-quest-heading h2 {
+    font-size: 14px;
+  }
+
+  .christmas-quest-reward {
+    padding: 6px;
+    font-size: 10px;
+  }
+
+  .christmas-quest-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .christmas-quest-claim {
+    width: 100%;
+  }
+}
