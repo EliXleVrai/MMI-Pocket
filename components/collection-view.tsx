@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useMemo, useState } from 'react';
@@ -13,7 +14,16 @@ export type OwnedCard = {
   image_position_x: number;
   image_position_y: number;
   image_zoom: number;
-  rarity: 'common' | 'uncommon' | 'rare' | 'epic' | 'legendary' | 'mythic' | 'divine' | 'festive' | 'spooky';
+  rarity:
+    | 'common'
+    | 'uncommon'
+    | 'rare'
+    | 'epic'
+    | 'legendary'
+    | 'mythic'
+    | 'divine'
+    | 'festive'
+    | 'spooky';
   genre: 'Terrain' | 'Personnage' | 'Objet';
   card_number: number | null;
   quantity: number;
@@ -154,6 +164,33 @@ export function CollectionView({
     statusFilter,
   ]);
 
+  // Regroupe les cartes par extension en conservant leur ordre.
+  const groupedFilteredCards = useMemo(() => {
+    const groups = new Map<
+      string,
+      {
+        extensionId: string | null;
+        cards: OwnedCard[];
+      }
+    >();
+
+    filteredCards.forEach((card) => {
+      const key = card.extension?.id ?? '__no_extension__';
+      const existing = groups.get(key);
+
+      if (existing) {
+        existing.cards.push(card);
+      } else {
+        groups.set(key, {
+          extensionId: card.extension?.id ?? null,
+          cards: [card],
+        });
+      }
+    });
+
+    return Array.from(groups.values());
+  }, [filteredCards]);
+
   async function sellCard() {
     if (!selectedCard || selling) return;
 
@@ -274,11 +311,13 @@ export function CollectionView({
             </p>
           </div>
 
-          <strong className={
-            completion === 100 && cards.length > 0
-              ? 'progress-percentage-completed'
-              : ''
-          }>
+          <strong
+            className={
+              completion === 100 && cards.length > 0
+                ? 'progress-percentage-completed'
+                : ''
+            }
+          >
             {completion}%
           </strong>
         </div>
@@ -326,11 +365,14 @@ export function CollectionView({
               >
                 <div className="collection-extension-heading">
                   <strong>{extension.name}</strong>
-                  <span className={
-                    extension.total > 0 && extension.percentage === 100
-                      ? 'progress-percentage-completed'
-                      : ''
-                  }>
+
+                  <span
+                    className={
+                      extension.total > 0 && extension.percentage === 100
+                        ? 'progress-percentage-completed'
+                        : ''
+                    }
+                  >
                     {extension.percentage}%
                   </span>
                 </div>
@@ -432,84 +474,98 @@ export function CollectionView({
         </div>
       ) : (
         <div className="collection-grid">
-          {filteredCards.map((card) => {
-            const discovered = isDiscovered(card);
-            const missing = !discovered;
+          {groupedFilteredCards.map((group, groupIndex) => (
+            <div
+              className="collection-extension-group"
+              key={group.extensionId ?? '__no_extension__'}
+            >
+              {groupIndex > 0 && (
+                <div
+                  className="collection-extension-divider"
+                  aria-hidden="true"
+                />
+              )}
 
-            return (
-              <button
-                key={card.id}
-                type="button"
-                className={`collection-card rarity-${card.rarity} ${
-                  missing
-                    ? 'collection-card-missing'
-                    : 'collection-card-owned'
-                }`}
-                onClick={() => openCard(card)}
-              >
-                <div className="collection-card-image">
-                  {card.image_url ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={card.image_url}
-                      alt={missing ? 'Carte non obtenue' : card.name}
-                      style={{
-                        objectPosition: `${card.image_position_x ?? 50}% ${card.image_position_y ?? 50}%`,
-                        transform: `scale(${card.image_zoom ?? 1})`,
-                      }}
-                    />
-                  ) : (
-                    <div className="collection-card-placeholder">
-                      🃏
+              {group.cards.map((card) => {
+                const discovered = isDiscovered(card);
+                const missing = !discovered;
+
+                return (
+                  <button
+                    key={card.id}
+                    type="button"
+                    className={`collection-card rarity-${card.rarity} ${
+                      missing
+                        ? 'collection-card-missing'
+                        : 'collection-card-owned'
+                    }`}
+                    onClick={() => openCard(card)}
+                  >
+                    <div className="collection-card-image">
+                      {card.image_url ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img
+                          src={card.image_url}
+                          alt={missing ? 'Carte non obtenue' : card.name}
+                          style={{
+                            objectPosition: `${card.image_position_x ?? 50}% ${card.image_position_y ?? 50}%`,
+                            transform: `scale(${card.image_zoom ?? 1})`,
+                          }}
+                        />
+                      ) : (
+                        <div className="collection-card-placeholder">
+                          🃏
+                        </div>
+                      )}
+
+                      {missing ? (
+                        <span className="collection-missing-label">?</span>
+                      ) : card.quantity === 0 ? (
+                        <span className="collection-owned-label">0</span>
+                      ) : (
+                        <span className="collection-owned-label">✓</span>
+                      )}
+
+                      {card.quantity > 1 && (
+                        <span className="collection-quantity">
+                          ×{card.quantity}
+                        </span>
+                      )}
                     </div>
-                  )}
 
-                  {missing ? (
-                    <span className="collection-missing-label">?</span>
-                  ) : card.quantity === 0 ? (
-                    <span className="collection-owned-label">0</span>
-                  ) : (
-                    <span className="collection-owned-label">✓</span>
-                  )}
+                    <div className="collection-card-info">
+                      <strong>
+                        {missing ? 'Carte inconnue' : card.name}
+                      </strong>
 
-                  {card.quantity > 1 && (
-                    <span className="collection-quantity">
-                      ×{card.quantity}
-                    </span>
-                  )}
-                </div>
+                      <div className="collection-card-badges">
+                        <RarityBadge
+                          rarity={card.rarity}
+                          showLabel={false}
+                        />
 
-                <div className="collection-card-info">
-                  <strong>
-                    {missing ? 'Carte inconnue' : card.name}
-                  </strong>
+                        <span className="collection-genre-badge">
+                          {card.genre ?? 'Personnage'}
+                        </span>
+                      </div>
 
-                  <div className="collection-card-badges">
-                    <RarityBadge
-                      rarity={card.rarity}
-                      showLabel={false}
-                    />
+                      <span>
+                        {card.extension?.name ?? 'Extension inconnue'}
+                      </span>
 
-                    <span className="collection-genre-badge">
-                      {card.genre ?? 'Personnage'}
-                    </span>
-                  </div>
+                      {discovered && card.quantity === 0 && (
+                        <small>0 copie</small>
+                      )}
 
-                  <span>
-                    {card.extension?.name ?? 'Extension inconnue'}
-                  </span>
-
-                  {discovered && card.quantity === 0 && (
-                    <small>0 copie</small>
-                  )}
-
-                  {discovered && card.card_number !== null && (
-                    <small>N° {card.card_number}</small>
-                  )}
-                </div>
-              </button>
-            );
-          })}
+                      {discovered && card.card_number !== null && (
+                        <small>N° {card.card_number}</small>
+                      )}
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          ))}
         </div>
       )}
 
