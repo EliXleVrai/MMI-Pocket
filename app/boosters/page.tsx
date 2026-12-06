@@ -575,6 +575,10 @@ export default function BoostersPage() {
                 result.lucky ? 'lucky-booster-card' : ''
               } ${
                 isChristmasBooster ? 'christmas-booster-opening' : ''
+              } ${
+                currentCard.rarity === 'festive' ? 'seasonal-festive-opening' : ''
+              } ${
+                currentCard.rarity === 'spooky' ? 'seasonal-spooky-opening' : ''
               }`}
               onClick={revealOrNextCard}
               role="button"
