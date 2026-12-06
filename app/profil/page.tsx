@@ -1,7 +1,7 @@
-
 import { redirect } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
 import { ProfileEditForm } from '@/components/profile-edit-form';
+import { ProfileAvatarUpload } from '@/components/profile-avatar-upload';
 import { ProfileAuthLinks } from '@/components/profile-auth-links';
 import DeleteAccountButton from '@/components/delete-account-button';
 
@@ -51,9 +51,23 @@ export default async function ProfilePage() {
     <main className="page-container">
       <section className="profile-header">
         <div className="profile-avatar">
-          {(profile.display_name || profile.username)
-            .charAt(0)
-            .toUpperCase()}
+          {profile.avatar_url ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              src={profile.avatar_url}
+              alt="Photo de profil"
+              style={{
+                width: '100%',
+                height: '100%',
+                objectFit: 'cover',
+                borderRadius: '50%',
+              }}
+            />
+          ) : (
+            (profile.display_name || profile.username)
+              .charAt(0)
+              .toUpperCase()
+          )}
         </div>
 
         <div>
@@ -61,6 +75,13 @@ export default async function ProfilePage() {
           <h1>{profile.display_name || profile.username}</h1>
           <p>@{profile.username}</p>
         </div>
+      </section>
+
+      <section className="profile-card">
+        <h2>Ma photo de profil</h2>
+        <ProfileAvatarUpload
+          initialAvatarUrl={profile.avatar_url ?? null}
+        />
       </section>
 
       <section className="profile-card">
