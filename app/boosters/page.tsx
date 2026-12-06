@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useEffect, useState } from 'react';
@@ -72,11 +73,18 @@ export default function BoostersPage() {
   const [energyCountdown, setEnergyCountdown] = useState('');
   const [loading, setLoading] = useState(true);
   const [openingId, setOpeningId] = useState<string | null>(null);
+  const [openingBoosterName, setOpeningBoosterName] = useState<string | null>(
+    null
+  );
   const [result, setResult] = useState<OpeningResult | null>(null);
   const [currentCardIndex, setCurrentCardIndex] = useState(0);
   const [isCardRevealed, setIsCardRevealed] = useState(false);
   const [showSummary, setShowSummary] = useState(false);
   const [error, setError] = useState('');
+
+  // Détection automatique des boosters de Noël
+  const isChristmasBooster =
+    openingBoosterName?.startsWith('Noël') ?? false;
 
   // Chargement des données
   useEffect(() => {
@@ -213,9 +221,11 @@ export default function BoostersPage() {
     setShowSummary(false);
     setCurrentCardIndex(0);
     setIsCardRevealed(false);
+    setOpeningBoosterName(booster.name);
 
     if (energy < booster.energy_cost) {
       setError('Tu ne possèdes pas assez d’énergie pour ouvrir ce booster.');
+      setOpeningBoosterName(null);
       return;
     }
 
@@ -229,6 +239,7 @@ export default function BoostersPage() {
     if (openingError) {
       setError(openingError.message);
       setOpeningId(null);
+      setOpeningBoosterName(null);
       return;
     }
 
@@ -360,6 +371,7 @@ export default function BoostersPage() {
     setShowSummary(false);
     setCurrentCardIndex(0);
     setIsCardRevealed(false);
+    setOpeningBoosterName(null);
   }
 
   const currentCard = result?.cards[currentCardIndex];
@@ -557,6 +569,8 @@ export default function BoostersPage() {
                 isCardRevealed ? 'is-revealed' : ''
               } rarity-${currentCard.rarity} ${
                 result.lucky ? 'lucky-booster-card' : ''
+              } ${
+                isChristmasBooster ? 'christmas-booster-opening' : ''
               }`}
               onClick={revealOrNextCard}
               role="button"
@@ -568,7 +582,13 @@ export default function BoostersPage() {
               }
             >
               <div className="booster-card-inner">
-                <div className="booster-card-face booster-card-back">
+                <div
+                  className={`booster-card-face booster-card-back ${
+                    isChristmasBooster
+                      ? 'christmas-booster-card-back'
+                      : ''
+                  }`}
+                >
                   <div className="booster-card-back-pattern">
                     <span>MMI</span>
                     <strong>POCKET</strong>
@@ -701,14 +721,16 @@ export default function BoostersPage() {
                 </article>
               ))}
             </div>
+          </section>
 
+          <div className="booster-summary-actions">
             <button
-              className="booster-again-button"
+              className="booster-reveal-button"
               onClick={closeOpening}
             >
-              Continuer
+              Retour aux boosters
             </button>
-          </section>
+          </div>
         </section>
       )}
     </main>
