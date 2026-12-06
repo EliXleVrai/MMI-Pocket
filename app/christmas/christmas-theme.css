@@ -1959,3 +1959,13 @@
   min-width: 0;
   min-height: 0;
 }
+
+/* Nom des cartes dans la collection */
+.christmas-theme .collection-card .card-name {
+  color: #1f2937 !important;
+}
+
+/* Nom de la carte dans l'inspection */
+.christmas-theme .card-inspection .card-name {
+  color: #ffffff !important;
+}
