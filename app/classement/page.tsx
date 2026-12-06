@@ -209,7 +209,6 @@ export default async function RankingPage() {
 
               {topThree[2] && (
                 <article className="podium-player podium-third">
-                  </div>
                   <span className="podium-position">3e PLACE</span>
                   <strong>
                     {topThree[2].display_name || topThree[2].username}
