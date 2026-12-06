@@ -362,14 +362,6 @@ export default function BoostersPage() {
     setIsCardRevealed(false);
   }
 
-  if (loading) {
-    return (
-      <main className="page-container">
-        <p>Chargement des boosters...</p>
-      </main>
-    );
-  }
-
   const currentCard = result?.cards[currentCardIndex];
 
   return (
