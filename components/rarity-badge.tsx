@@ -1,5 +1,12 @@
 
-type Rarity = 'common' | 'uncommon' | 'rare' | 'epic' | 'legendary';
+type Rarity =
+  | 'common'
+  | 'uncommon'
+  | 'rare'
+  | 'epic'
+  | 'legendary'
+  | 'mythic'
+  | 'divine';
 
 const rarityLabels: Record<Rarity, string> = {
   common: 'Commune',
@@ -7,6 +14,8 @@ const rarityLabels: Record<Rarity, string> = {
   rare: 'Rare',
   epic: 'Épique',
   legendary: 'Légendaire',
+  mythic: 'Mythique',
+  divine: 'Divin',
 };
 
 export function RarityBadge({
@@ -36,6 +45,15 @@ export function RarityBadge({
       <>
         <path d="M8 3 L15 10 L8 17 L1 10 Z" className="rarity-symbol-fill" />
         <path d="M17 7 L24 14 L17 21 L10 14 Z" className="rarity-symbol-fill" />
+      </>
+    ),
+    mythic: (
+      <path d="M12 2 L15 9 L22 12 L15 15 L12 22 L9 15 L2 12 L9 9 Z" className="rarity-symbol-fill" />
+    ),
+    divine: (
+      <>
+        <path d="M12 2 L15 9 L22 12 L15 15 L12 22 L9 15 L2 12 L9 9 Z" className="rarity-symbol-fill" />
+        <circle cx="12" cy="12" r="2" fill="white" />
       </>
     ),
   };
