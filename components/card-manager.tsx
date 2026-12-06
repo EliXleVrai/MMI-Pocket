@@ -455,6 +455,8 @@ export function CardManager() {
             <option value="legendary">Légendaire</option>
             <option value="mythic">Mythique</option>
             <option value="divine">Divin</option>
+            <option value="festive">Festif 🎄</option>
+            <option value="spooky">Effrayant 🎃</option>
           </select>
 
           <RarityBadge rarity={rarity} />
