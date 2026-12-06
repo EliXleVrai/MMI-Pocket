@@ -10296,3 +10296,209 @@ h1 span {
     transform: translateY(0);
   }
 }
+
+/* =========================================
+   RÉVÉLATIONS SPÉCIALES — CARTES SAISONNIÈRES
+========================================= */
+
+.booster-flip-card.seasonal-festive-opening,
+.booster-flip-card.seasonal-spooky-opening {
+  position: relative;
+  isolation: isolate;
+}
+
+/* NOËL : éclat doré et lumière rouge/verte */
+
+.booster-flip-card.seasonal-festive-opening.is-revealed {
+  animation: festive-reveal 1.1s ease-out;
+}
+
+.booster-flip-card.seasonal-festive-opening.is-revealed::after {
+  content: "✦  ❄  ✧  ❄  ✦";
+  position: absolute;
+  inset: -18px;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  color: #ffe8a0;
+  font-size: 30px;
+  letter-spacing: 12px;
+  text-shadow:
+    0 0 8px #fff,
+    0 0 20px #e9bd56,
+    0 0 35px #c52e43;
+  pointer-events: none;
+  animation: festive-sparkle 1.4s ease-out forwards;
+}
+
+/* SPOOKY : énergie violette et orange */
+
+.booster-flip-card.seasonal-spooky-opening.is-revealed {
+  animation: spooky-reveal .9s ease-out;
+}
+
+.booster-flip-card.seasonal-spooky-opening.is-revealed::after {
+  content: "☠";
+  position: absolute;
+  inset: -15px;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  color: #ff9a35;
+  font-size: 65px;
+  text-shadow:
+    0 0 8px #fff,
+    0 0 20px #a84be8,
+    0 0 40px #ff762e;
+  pointer-events: none;
+  animation: spooky-energy 1.2s ease-out forwards;
+}
+
+@keyframes festive-reveal {
+  0% {
+    filter: brightness(1);
+  }
+  35% {
+    filter: brightness(1.7) saturate(1.5);
+  }
+  65% {
+    filter: brightness(1.25);
+  }
+  100% {
+    filter: brightness(1);
+  }
+}
+
+@keyframes festive-sparkle {
+  0% {
+    opacity: 0;
+    transform: scale(.4) rotate(-20deg);
+  }
+  35% {
+    opacity: 1;
+    transform: scale(1.2) rotate(10deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.7) rotate(25deg);
+  }
+}
+
+@keyframes spooky-reveal {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  20%, 60% {
+    transform: translateX(-7px) rotate(-2deg);
+  }
+  40%, 80% {
+    transform: translateX(7px) rotate(2deg);
+  }
+}
+
+@keyframes spooky-energy {
+  0% {
+    opacity: 0;
+    transform: scale(.2) rotate(-90deg);
+  }
+  45% {
+    opacity: 1;
+    transform: scale(1.2) rotate(15deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.8) rotate(90deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .seasonal-festive-opening,
+  .seasonal-spooky-opening {
+    animation: none !important;
+  }
+
+  .seasonal-festive-opening::after,
+  .seasonal-spooky-opening::after {
+    animation: none !important;
+    display: none;
+  }
+}
+
+/* =========================================
+   COLLECTION — COULEURS DES RARETÉS
+========================================= */
+
+.collection-card.rarity-common {
+  background: linear-gradient(145deg, #f1f3ed, #e0e5d9);
+  border-color: #b7c1ad;
+}
+
+.collection-card.rarity-uncommon {
+  background: linear-gradient(145deg, #e0f5d9, #bce6ad);
+  border-color: #7dbb69;
+}
+
+.collection-card.rarity-rare {
+  background: linear-gradient(145deg, #dceeff, #a9d1ff);
+  border-color: #5b9de0;
+}
+
+.collection-card.rarity-epic {
+  background: linear-gradient(145deg, #f0ddff, #d4adf5);
+  border-color: #a56ad5;
+}
+
+.collection-card.rarity-legendary {
+  background: linear-gradient(145deg, #fff2bd, #f4d36e);
+  border-color: #d3a52e;
+}
+
+.collection-card.rarity-mythic {
+  background: linear-gradient(145deg, #c9fbf5, #72ded7);
+  border-color: #24aaa7;
+}
+
+.collection-card.rarity-divine {
+  background: linear-gradient(
+    135deg,
+    #ffd8e9,
+    #e2d0ff,
+    #c5e5ff,
+    #c9f3dd,
+    #fff0b8
+  );
+  border-color: #bd91df;
+}
+
+.collection-card.rarity-festive {
+  background: linear-gradient(145deg, #d8f5d9, #f4c4c7);
+  border-color: #d74750;
+}
+
+.collection-card.rarity-spooky {
+  background: linear-gradient(145deg, #e5c7ff, #ffcf9c);
+  border-color: #a45be0;
+}
+
+/* Effet de survol commun */
+.collection-card:not(.collection-card-missing) {
+  transition:
+    transform .28s ease,
+    box-shadow .28s ease,
+    border-color .28s ease;
+}
+
+.collection-card:not(.collection-card-missing):hover {
+  z-index: 6;
+  transform: translateY(-8px) scale(1.045);
+  box-shadow:
+    0 15px 30px rgba(0, 0, 0, .22),
+    0 0 0 2px rgba(255, 255, 255, .35);
+}
+
+/* Les illustrations restent nettes */
+.collection-card:not(.collection-card-missing):hover
+.collection-card-image img {
+  filter: brightness(1.07) saturate(1.12);
+  transform: scale(1.08);
+}
