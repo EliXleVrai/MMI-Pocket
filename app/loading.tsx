@@ -20,9 +20,7 @@ export default function Loading() {
         </div>
 
         <div className="mmi-loading-stars">
-          <Sparkles size={14} />
           <span>Chargement en cours</span>
-          <Sparkles size={14} />
         </div>
       </div>
     </main>
