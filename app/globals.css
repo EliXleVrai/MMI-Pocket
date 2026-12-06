@@ -9895,3 +9895,145 @@ h1 span {
     z-index: 5 !important;
   }
 }
+
+/* =========================================
+   MMI POCKET — LOADING PREMIUM
+========================================= */
+
+.mmi-loading {
+  min-height: 65vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px 20px;
+}
+
+.mmi-loading-content {
+  width: 100%;
+  max-width: 280px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  animation: loadingFadeIn 0.4s ease both;
+}
+
+/* Logo */
+
+.mmi-loading-logo {
+  width: 58px;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 18px;
+  color: #b6a5ff;
+  background: rgba(139, 112, 255, 0.09);
+  border: 1px solid rgba(139, 112, 255, 0.2);
+  box-shadow: 0 0 35px rgba(139, 112, 255, 0.12);
+  animation: loadingFloat 2.5s ease-in-out infinite;
+}
+
+/* Titre */
+
+.mmi-loading-content h2 {
+  margin: 18px 0 6px;
+  font-size: 25px;
+  font-weight: 850;
+  letter-spacing: -0.8px;
+  color: var(--text-primary, #fff);
+}
+
+.mmi-loading-content h2 span {
+  color: #a895ff;
+}
+
+.mmi-loading-content p {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary, #999);
+  opacity: 0.8;
+}
+
+/* Barre de progression */
+
+.mmi-loading-track {
+  position: relative;
+  width: 150px;
+  height: 3px;
+  margin-top: 25px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: rgba(150, 150, 180, 0.14);
+}
+
+.mmi-loading-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 40%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #8270ed, #c0aaff);
+  box-shadow: 0 0 10px rgba(160, 135, 255, 0.5);
+  animation: loadingProgress 1.4s ease-in-out infinite;
+}
+
+/* Texte inférieur */
+
+.mmi-loading-stars {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 13px;
+  color: var(--text-secondary, #999);
+  font-size: 10px;
+  font-weight: 600;
+  opacity: 0.65;
+}
+
+.mmi-loading-stars svg {
+  color: #a895ff;
+}
+
+/* Animations */
+
+@keyframes loadingProgress {
+  0% {
+    transform: translateX(-110%);
+  }
+  100% {
+    transform: translateX(260%);
+  }
+}
+
+@keyframes loadingFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes loadingFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mmi-loading-content,
+  .mmi-loading-logo,
+  .mmi-loading-bar {
+    animation: none !important;
+  }
+}
