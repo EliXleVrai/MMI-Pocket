@@ -10087,21 +10087,21 @@ h1 span {
 
 /* FESTIF — Vert sapin et rouge */
 
-.rarity-badge.rarity-festif {
+.rarity-badge.rarity-festive {
   color: #176b3a;
   background: linear-gradient(135deg, #d9f5df, #ffd8d8);
   border: 1px solid #e34b55;
   box-shadow: 0 2px 9px rgba(190, 35, 55, .2);
 }
 
-.collection-card.rarity-festif {
+.collection-card.rarity-festive {
   border-color: #b7d9bd;
   box-shadow:
     0 0 6px rgba(30, 130, 65, .18),
     0 0 12px rgba(210, 45, 55, .12);
 }
 
-.collection-card.rarity-festif:not(.collection-card-missing):hover {
+.collection-card.rarity-festive:not(.collection-card-missing):hover {
   z-index: 5;
   border-color: #e34b55;
   box-shadow:
@@ -10112,7 +10112,7 @@ h1 span {
   transform: translateY(-8px) scale(1.035);
 }
 
-.collection-card.rarity-festif:not(.collection-card-missing):hover::after {
+.collection-card.rarity-festive:not(.collection-card-missing):hover::after {
   content: "❄";
   position: absolute;
   top: 5px;
@@ -10129,21 +10129,21 @@ h1 span {
 
 /* EFFRAYANT — Orange et violet */
 
-.rarity-badge.rarity-effrayant {
+.rarity-badge.rarity-spooky {
   color: #7136a0;
   background: linear-gradient(135deg, #ffe0bd, #e8d4ff);
   border: 1px solid #a45be0;
   box-shadow: 0 2px 9px rgba(135, 65, 190, .22);
 }
 
-.collection-card.rarity-effrayant {
+.collection-card.rarity-spooky {
   border-color: #d3a2ef;
   box-shadow:
     0 0 6px rgba(150, 75, 210, .2),
     0 0 12px rgba(255, 130, 35, .13);
 }
 
-.collection-card.rarity-effrayant:not(.collection-card-missing):hover {
+.collection-card.rarity-spooky:not(.collection-card-missing):hover {
   z-index: 5;
   border-color: #ff922e;
   box-shadow:
@@ -10154,7 +10154,7 @@ h1 span {
   transform: translateY(-8px) scale(1.035);
 }
 
-.collection-card.rarity-effrayant:not(.collection-card-missing):hover::after {
+.collection-card.rarity-spooky:not(.collection-card-missing):hover::after {
   content: "☠";
   position: absolute;
   top: 5px;
@@ -10171,13 +10171,13 @@ h1 span {
 
 /* Badges saisonniers dans les détails de carte */
 
-.collection-modal-premium.rarity-festif {
+.collection-modal-premium.rarity-festive {
   border-color: #d34b54;
   box-shadow: 0 0 25px rgba(30, 140, 65, .25),
               0 0 35px rgba(210, 45, 55, .18);
 }
 
-.collection-modal-premium.rarity-effrayant {
+.collection-modal-premium.rarity-spooky {
   border-color: #a45be0;
   box-shadow: 0 0 25px rgba(255, 130, 35, .22),
               0 0 35px rgba(150, 65, 220, .25);
@@ -10186,8 +10186,8 @@ h1 span {
 /* Respect des préférences de réduction des animations */
 
 @media (prefers-reduced-motion: reduce) {
-  .collection-card.rarity-festif,
-  .collection-card.rarity-effrayant {
+  .collection-card.rarity-festive,
+  .collection-card.rarity-spooky {
     transition: none !important;
   }
 }
