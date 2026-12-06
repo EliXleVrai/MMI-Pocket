@@ -515,7 +515,7 @@ export function BoosterManager() {
               type="number"
               min="1"
               max="20"
-              step="1"
+              step="0.01"
               value={cardsPerPack}
               onChange={(event) =>
                 setCardsPerPack(Number(event.target.value))
@@ -653,7 +653,7 @@ export function BoosterManager() {
                 <input
                   type="number"
                   min="0"
-                  step="1"
+                  step="0.01"
                   value={rates[rarity]}
                   onChange={(event) =>
                     updateRate(rarity, Number(event.target.value))
