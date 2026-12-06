@@ -229,22 +229,6 @@ export default async function TradesPage() {
 
   return (
     <main className="page-container">
-      <pre
-        style={{
-          background: '#222',
-          color: '#fff',
-          padding: '15px',
-          marginBottom: '20px',
-          borderRadius: '8px',
-          whiteSpace: 'pre-wrap',
-          overflowWrap: 'anywhere',
-          fontSize: '12px',
-          maxWidth: '100%',
-          overflowX: 'auto',
-        }}
-      >
-      </pre>
-
       <TradesView
         currentUserId={user.id}
         players={players}
