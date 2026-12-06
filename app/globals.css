@@ -1446,6 +1446,8 @@ h1 span {
 .rarity-badge.rarity-rare      { color: var(--rarity-rare);      background: var(--rarity-rare-bg); }
 .rarity-badge.rarity-epic      { color: var(--rarity-epic);      background: var(--rarity-epic-bg); }
 .rarity-badge.rarity-legendary { color: var(--rarity-legendary); background: var(--rarity-legendary-bg); }
+.rarity-badge.rarity-mythic { color: #087f8c; background: linear-gradient(135deg, #d8fbf6, #a5eee7); border: 1px solid #8adbd2; box-shadow: 0 2px 8px rgba(20, 160, 165, 0.16); }
+.rarity-badge.rarity-divine { color: #6b5488; background: linear-gradient( 110deg, #ffe0ec 0%, #f0e2ff 25%, #dceaff 50%, #dcf8ed 75%, #fff3cc 100% ); border: 1px solid #e6d9f4; box-shadow: 0 2px 10px rgba(170, 140, 205, 0.2); }
 
 /* BADGE DU GENRE DES CARTES */
 
