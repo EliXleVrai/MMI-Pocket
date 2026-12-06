@@ -403,3 +403,537 @@
     width: 100%;
   }
 }
+
+
+/* =========================================
+   CLASSEMENT FLOCON — NOËL 2026
+========================================= */
+
+.christmas-ranking {
+  margin: 20px 0 40px;
+  color: var(--foreground, #edf5e9);
+}
+
+.christmas-ranking-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 28px;
+  border: 1px solid #a9434b;
+  border-radius: 22px;
+  background:
+    radial-gradient(circle at 95% 0%, rgba(212,71,81,.18), transparent 35%),
+    linear-gradient(135deg, #193d2e, #204936 65%, #382d31);
+}
+
+.christmas-ranking-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #f0c77b;
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: 2px;
+}
+
+.christmas-ranking-header h1 {
+  margin: 10px 0 6px;
+  color: white;
+  font-size: clamp(26px, 4vw, 36px);
+  font-weight: 850;
+}
+
+.christmas-ranking-header h1 span {
+  color: #e8c879;
+}
+
+.christmas-ranking-header p {
+  max-width: 550px;
+  margin: 0;
+  color: #c8d9c8;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.christmas-ranking-total {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  padding: 16px 22px;
+  border: 1px solid rgba(232,200,121,.35);
+  border-radius: 15px;
+  background: rgba(91,67,39,.4);
+  color: #e8c879;
+}
+
+.christmas-ranking-total strong {
+  color: white;
+  font-size: 25px;
+}
+
+.christmas-ranking-total span {
+  color: #d7c59d;
+  font-size: 10px;
+  font-weight: 750;
+  text-transform: uppercase;
+}
+
+.christmas-ranking-rewards,
+.christmas-ranking-podium-section,
+.christmas-ranking-list-section {
+  margin-top: 25px;
+}
+
+.christmas-ranking-section-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 16px;
+  color: #d9b66e;
+}
+
+.christmas-ranking-section-title > div > span {
+  color: #bd9a58;
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: 1.7px;
+}
+
+.christmas-ranking-section-title h2 {
+  margin: 5px 0 0;
+  color: var(--foreground, #edf5e9);
+  font-size: 21px;
+  font-weight: 850;
+}
+
+.christmas-rewards-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.christmas-rewards-grid article {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  min-height: 125px;
+  padding: 17px 10px;
+  border: 1px solid rgba(168,137,83,.3);
+  border-radius: 15px;
+  background: var(--card, rgba(128,128,128,.05));
+  color: #d9b66e;
+  text-align: center;
+}
+
+.christmas-rewards-grid article strong {
+  color: var(--foreground, inherit);
+  font-size: 15px;
+}
+
+.christmas-rewards-grid article span {
+  color: var(--foreground, inherit);
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.christmas-rewards-grid article small {
+  color: var(--muted-foreground, #999);
+  font-size: 11px;
+}
+
+.christmas-ranking-podium {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 14px;
+  padding: 25px 12px 0;
+  border: 1px solid rgba(168,137,83,.25);
+  border-radius: 18px;
+  background: rgba(31,72,49,.06);
+}
+
+.christmas-podium-player {
+  position: relative;
+  display: flex;
+  flex: 1;
+  max-width: 220px;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  text-align: center;
+}
+
+.christmas-podium-player.first {
+  order: 2;
+}
+
+.christmas-podium-player.second {
+  order: 1;
+}
+
+.christmas-podium-player.third {
+  order: 3;
+}
+
+.christmas-podium-crown,
+.christmas-podium-medal {
+  display: grid;
+  place-items: center;
+  color: #e8c879;
+}
+
+.christmas-podium-player .christmas-ranking-avatar {
+  width: 65px;
+  height: 65px;
+  border-width: 3px;
+}
+
+.christmas-podium-player.first .christmas-ranking-avatar {
+  width: 78px;
+  height: 78px;
+  border-color: #e8c879;
+}
+
+.christmas-podium-player strong {
+  max-width: 100%;
+  overflow: hidden;
+  color: var(--foreground, inherit);
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.christmas-podium-player small {
+  color: var(--muted-foreground, #999);
+  font-size: 10px;
+}
+
+.christmas-podium-position {
+  color: #cda85e;
+  font-size: 9px;
+  font-weight: 850;
+  letter-spacing: 1px;
+}
+
+.christmas-podium-score {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #d9b66e;
+  font-size: 12px;
+  font-weight: 850;
+}
+
+.christmas-podium-base {
+  display: grid;
+  width: 100%;
+  height: 55px;
+  margin-top: 8px;
+  place-items: center;
+  border-radius: 12px 12px 0 0;
+  background: linear-gradient(180deg, #a98a4b, #69502c);
+  color: white;
+  font-size: 24px;
+  font-weight: 900;
+}
+
+.second .christmas-podium-base {
+  height: 42px;
+  background: linear-gradient(180deg, #89959a, #515e63);
+}
+
+.third .christmas-podium-base {
+  height: 32px;
+  background: linear-gradient(180deg, #a97852, #67452f);
+}
+
+.christmas-ranking-list {
+  overflow: hidden;
+  border: 1px solid rgba(168,137,83,.3);
+  border-radius: 15px;
+}
+
+.christmas-ranking-list-head,
+.christmas-ranking-row {
+  display: grid;
+  grid-template-columns: 75px minmax(0, 1fr) 140px;
+  align-items: center;
+  gap: 15px;
+  padding: 13px 18px;
+}
+
+.christmas-ranking-list-head {
+  background: rgba(181,46,58,.08);
+  color: #bd9a58;
+  font-size: 9px;
+  font-weight: 850;
+  letter-spacing: 1px;
+}
+
+.christmas-ranking-row {
+  min-height: 70px;
+  border-top: 1px solid rgba(128,128,128,.12);
+}
+
+.christmas-ranking-row.is-current {
+  background: rgba(201,165,94,.10);
+  box-shadow: inset 3px 0 #d9b66e;
+}
+
+.christmas-ranking-rank {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #cda85e;
+  font-size: 13px;
+}
+
+.christmas-ranking-player {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+}
+
+.christmas-ranking-avatar {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  overflow: hidden;
+  place-items: center;
+  border: 2px solid rgba(217,182,110,.4);
+  border-radius: 50%;
+  background: #254432;
+  color: white;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.christmas-ranking-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.christmas-ranking-player > div:last-child {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.christmas-ranking-player strong {
+  overflow: hidden;
+  color: var(--foreground, inherit);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.christmas-ranking-player small {
+  color: var(--muted-foreground, #999);
+  font-size: 10px;
+}
+
+.christmas-ranking-you {
+  margin-left: 7px;
+  padding: 3px 6px;
+  border-radius: 5px;
+  background: rgba(201,165,94,.2);
+  color: #cda85e;
+  font-size: 8px;
+  font-weight: 900;
+}
+
+.christmas-ranking-score {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  color: #d9b66e;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.christmas-ranking-count {
+  color: var(--muted-foreground, #999);
+  font-size: 11px;
+}
+
+.christmas-ranking-my-position {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 20px;
+  padding: 17px;
+  border: 1px solid rgba(201,165,94,.4);
+  border-radius: 15px;
+  background: rgba(181,46,58,.06);
+}
+
+.christmas-ranking-my-icon {
+  display: grid;
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 12px;
+  background: rgba(201,165,94,.13);
+  color: #d9b66e;
+}
+
+.christmas-ranking-my-position > div:nth-child(2) {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.christmas-ranking-my-position span {
+  color: #bd9a58;
+  font-size: 9px;
+  font-weight: 850;
+  letter-spacing: 1px;
+}
+
+.christmas-ranking-my-position strong {
+  color: var(--foreground, inherit);
+  font-size: 14px;
+}
+
+.christmas-ranking-my-position small {
+  color: var(--muted-foreground, #999);
+  font-size: 10px;
+}
+
+.christmas-ranking-my-rank {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+}
+
+.christmas-ranking-my-rank strong {
+  color: #d9b66e;
+  font-size: 23px;
+}
+
+.christmas-ranking-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-top: 25px;
+  padding: 45px 20px;
+  border: 1px dashed rgba(168,137,83,.4);
+  border-radius: 17px;
+  color: #cda85e;
+  text-align: center;
+}
+
+.christmas-ranking-empty h2 {
+  margin: 0;
+  color: var(--foreground, inherit);
+  font-size: 18px;
+}
+
+.christmas-ranking-empty p {
+  margin: 0;
+  color: var(--muted-foreground, #999);
+  font-size: 12px;
+}
+
+.christmas-ranking-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 25px;
+  color: var(--muted-foreground, #999);
+  font-size: 11px;
+}
+
+@media (max-width: 700px) {
+  .christmas-ranking-header {
+    align-items: flex-start;
+    padding: 19px 14px;
+  }
+
+  .christmas-ranking-header p {
+    font-size: 11px;
+  }
+
+  .christmas-ranking-total {
+    padding: 10px;
+  }
+
+  .christmas-ranking-total strong {
+    font-size: 19px;
+  }
+
+  .christmas-rewards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .christmas-ranking-podium {
+    gap: 6px;
+    padding: 20px 5px 0;
+  }
+
+  .christmas-podium-player .christmas-ranking-avatar {
+    width: 48px;
+    height: 48px;
+  }
+
+  .christmas-podium-player.first .christmas-ranking-avatar {
+    width: 58px;
+    height: 58px;
+  }
+
+  .christmas-podium-player strong {
+    font-size: 10px;
+  }
+
+  .christmas-podium-player small {
+    font-size: 8px;
+  }
+
+  .christmas-podium-score {
+    font-size: 10px;
+  }
+
+  .christmas-ranking-list-head,
+  .christmas-ranking-row {
+    grid-template-columns: 38px minmax(0, 1fr) 90px;
+    gap: 7px;
+    padding: 11px 8px;
+  }
+
+  .christmas-ranking-list-head {
+    font-size: 8px;
+  }
+
+  .christmas-ranking-player {
+    gap: 7px;
+  }
+
+  .christmas-ranking-player .christmas-ranking-avatar {
+    width: 34px;
+    height: 34px;
+  }
+
+  .christmas-ranking-player strong {
+    font-size: 10px;
+  }
+
+  .christmas-ranking-score {
+    font-size: 10px;
+  }
+}
