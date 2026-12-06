@@ -13,7 +13,7 @@ export type OwnedCard = {
   image_position_x: number;
   image_position_y: number;
   image_zoom: number;
-  rarity: 'common' | 'uncommon' | 'rare' | 'epic' | 'legendary' | 'mythic' | 'divine';
+  rarity: 'common' | 'uncommon' | 'rare' | 'epic' | 'legendary' | 'mythic' | 'divine' | 'festif' | 'effrayant';
   genre: 'Terrain' | 'Personnage' | 'Objet';
   card_number: number | null;
   quantity: number;
@@ -33,6 +33,8 @@ const rarityLabels = {
   legendary: 'Légendaire',
   mythic: 'Mythique',
   divine: 'Divin',
+  festive: 'Festif',
+  spooky: 'Effrayant',
 };
 
 type StatusFilter = 'all' | 'owned' | 'missing' | 'duplicates';
