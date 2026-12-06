@@ -13,7 +13,7 @@ export type OwnedCard = {
   image_position_x: number;
   image_position_y: number;
   image_zoom: number;
-  rarity: 'common' | 'uncommon' | 'rare' | 'epic' | 'legendary' | 'mythic' | 'divine' | 'festif' | 'effrayant';
+  rarity: 'common' | 'uncommon' | 'rare' | 'epic' | 'legendary' | 'mythic' | 'divine' | 'festive' | 'spooky';
   genre: 'Terrain' | 'Personnage' | 'Objet';
   card_number: number | null;
   quantity: number;
