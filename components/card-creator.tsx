@@ -301,6 +301,8 @@ export function CardCreator() {
           <option value="legendary">Légendaire</option>
           <option value="mythic">Mythique</option>
           <option value="divine">Divin</option>
+          <option value="festive">Festif 🎄</option>
+          <option value="spooky">Effrayant 🎃</option>
         </select>
 
         <label htmlFor="card-image-file">Importer une image</label>
