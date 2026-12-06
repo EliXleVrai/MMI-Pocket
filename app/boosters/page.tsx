@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useEffect, useState } from 'react';
@@ -79,6 +78,7 @@ export default function BoostersPage() {
   const [showSummary, setShowSummary] = useState(false);
   const [error, setError] = useState('');
 
+  // Chargement des données
   useEffect(() => {
     async function loadData() {
       setLoading(true);
@@ -156,6 +156,7 @@ export default function BoostersPage() {
     void loadData();
   }, [supabase]);
 
+  // Recharge automatique de l'énergie
   useEffect(() => {
     if (!nextEnergyAt || energy >= maxEnergy) {
       setEnergyCountdown('');
@@ -203,6 +204,7 @@ export default function BoostersPage() {
     return () => clearInterval(timer);
   }, [nextEnergyAt, energy, maxEnergy, supabase]);
 
+  // Ouverture d'un booster
   async function openBooster(booster: Booster) {
     if (openingId) return;
 
@@ -232,7 +234,7 @@ export default function BoostersPage() {
 
     const opening = data as OpeningResult;
 
-    // Récupération du cadrage enregistré pour chaque carte.
+    // Récupération du cadrage enregistré pour chaque carte
     const cardIds = opening.cards.map((card) => card.id);
 
     if (cardIds.length > 0) {
@@ -264,7 +266,7 @@ export default function BoostersPage() {
       });
     }
 
-    // Les cartes les plus rares apparaissent en dernier.
+    // Les cartes les plus rares apparaissent en dernier
     opening.cards.sort(
       (a, b) => rarityOrder[a.rarity] - rarityOrder[b.rarity]
     );
@@ -285,6 +287,7 @@ export default function BoostersPage() {
     return extensions.find((extension) => extension.id === extensionId);
   }
 
+  // Passage à la carte suivante
   function nextCard() {
     if (!result) return;
 
@@ -296,6 +299,7 @@ export default function BoostersPage() {
     }
   }
 
+  // Révélation ou passage à la carte suivante
   function revealOrNextCard() {
     if (!result || showSummary) return;
 
@@ -306,21 +310,36 @@ export default function BoostersPage() {
     }
   }
 
-  // Gestion de la barre Espace pendant l'ouverture.
+  // Gestion globale de la barre Espace
   useEffect(() => {
     if (!result || showSummary) return;
 
     function handleSpacebar(event: KeyboardEvent) {
       if (event.code !== 'Space' || event.repeat) return;
 
-      event.preventDefault();
+      const target = event.target as HTMLElement;
 
+      // Ne pas interférer avec les champs de saisie
+      if (
+        target.tagName === 'INPUT' ||
+        target.tagName === 'TEXTAREA' ||
+        target.tagName === 'SELECT' ||
+        target.isContentEditable
+      ) {
+        return;
+      }
+
+      event.preventDefault();
+      event.stopPropagation();
+
+      // Première pression : révéler la carte
       if (!isCardRevealed) {
         setIsCardRevealed(true);
         return;
       }
 
-      if (currentCardIndex < result!.cards.length - 1) {
+      // Pression suivante : carte suivante
+      if (currentCardIndex < result.cards.length - 1) {
         setCurrentCardIndex((current) => current + 1);
         setIsCardRevealed(false);
       } else {
@@ -328,13 +347,14 @@ export default function BoostersPage() {
       }
     }
 
-    window.addEventListener('keydown', handleSpacebar);
+    document.addEventListener('keydown', handleSpacebar, true);
 
     return () => {
-      window.removeEventListener('keydown', handleSpacebar);
+      document.removeEventListener('keydown', handleSpacebar, true);
     };
   }, [result, showSummary, isCardRevealed, currentCardIndex]);
 
+  // Fermeture du récapitulatif
   function closeOpening() {
     setResult(null);
     setShowSummary(false);
@@ -353,8 +373,28 @@ export default function BoostersPage() {
   const currentCard = result?.cards[currentCardIndex];
 
   return (
-    <main className="page-container booster-page">
-
+    <main
+      className={`page-container booster-page ${
+        result ? 'booster-opening-active' : ''
+      }`}
+      style={
+        result
+          ? {
+              userSelect: 'none',
+              WebkitUserSelect: 'none',
+            }
+          : undefined
+      }
+      onSelect={(event) => {
+        if (result) {
+          window.getSelection()?.removeAllRanges();
+          event.preventDefault();
+        }
+      }}
+      onDragStart={(event) => {
+        if (result) event.preventDefault();
+      }}
+    >
       <div className="booster-page-heading">
         <div>
           <span className="booster-eyebrow">MMI POCKET</span>
@@ -384,6 +424,8 @@ export default function BoostersPage() {
           {error}
         </div>
       )}
+
+      {/* LISTE DES BOOSTERS */}
 
       {!result && (
         <>
@@ -478,13 +520,8 @@ export default function BoostersPage() {
       {result && !showSummary && currentCard && (
         <section
           className="booster-opening"
-          style={{
-            userSelect: 'none',
-            WebkitUserSelect: 'none',
-          }}
           onDragStart={(event) => event.preventDefault()}
         >
-
           {result.lucky && (
             <div className="lucky-booster-banner">
               <div className="lucky-booster-stars">✦ ✧ ✦</div>
@@ -539,7 +576,6 @@ export default function BoostersPage() {
               }
             >
               <div className="booster-card-inner">
-
                 <div className="booster-card-face booster-card-back">
                   <div className="booster-card-back-pattern">
                     <span>MMI</span>
@@ -579,7 +615,6 @@ export default function BoostersPage() {
                     )}
                   </div>
                 </div>
-
               </div>
             </div>
           </div>
@@ -615,7 +650,6 @@ export default function BoostersPage() {
           <p className="booster-keyboard-hint">
             Appuie sur ESPACE pour révéler ou passer à la carte suivante
           </p>
-
         </section>
       )}
 
@@ -623,7 +657,6 @@ export default function BoostersPage() {
 
       {result && showSummary && (
         <section className="booster-summary">
-
           {result.lucky && (
             <div className="lucky-summary-banner">
               <span>🌟</span>
@@ -688,10 +721,8 @@ export default function BoostersPage() {
               Continuer
             </button>
           </section>
-
         </section>
       )}
-
     </main>
   );
 }
