@@ -412,7 +412,7 @@ export function ExtensionManager() {
           {previewUrl && (
             <>
               <div className="card-image-adjustments">
-                <h4>Réglage de l'image</h4>
+                <h4>Réglage de l&apos;image</h4>
 
                 <label>
                   Position horizontale : {imagePositionX} %
