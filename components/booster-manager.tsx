@@ -496,7 +496,7 @@ export function BoosterManager() {
             <input
               type="number"
               min="0"
-              step="1"
+              step="0.01"
               value={energyCost}
               onChange={(event) =>
                 setEnergyCost(Number(event.target.value))
