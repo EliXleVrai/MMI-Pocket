@@ -155,3 +155,131 @@
 .christmas-mode *::-webkit-scrollbar-thumb {
   background: #b9d1b3;
 }
+
+
+/* =========================================
+   ADMINISTRATION — CHRISTMAS SETTINGS
+   ========================================= */
+
+.christmas-admin-card {
+  padding: 24px;
+  margin: 28px 0;
+  background: linear-gradient(135deg, #fff 0%, #f5faf3 100%);
+  border: 1px solid #dce9d9;
+  border-radius: 18px;
+  box-shadow: 0 8px 25px rgba(23, 75, 53, .06);
+}
+
+.christmas-admin-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.christmas-admin-eyebrow {
+  display: block;
+  margin-bottom: 8px;
+  color: #398050;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+}
+
+.christmas-admin-heading h2 {
+  margin-bottom: 7px;
+  color: #174b35;
+}
+
+.christmas-admin-heading p {
+  margin: 0;
+  color: #737e72;
+  font-size: 14px;
+}
+
+.christmas-admin-status {
+  padding: 7px 13px;
+  border-radius: 30px;
+  background: #f0eeee;
+  color: #777;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.christmas-admin-status.is-enabled {
+  background: #e1f3df;
+  color: #287c49;
+}
+
+.christmas-admin-info {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 24px 0;
+}
+
+.christmas-admin-info > div {
+  padding: 15px;
+  background: rgba(255, 255, 255, .8);
+  border: 1px solid #e6eee3;
+  border-radius: 12px;
+}
+
+.christmas-admin-info span {
+  display: block;
+  margin-bottom: 7px;
+  color: #828b80;
+  font-size: 12px;
+}
+
+.christmas-admin-info strong {
+  color: #244b34;
+  font-size: 14px;
+}
+
+.christmas-admin-button {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 12px;
+  background: #174b35;
+  color: #fff;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background .2s, transform .2s;
+}
+
+.christmas-admin-button:hover:not(:disabled) {
+  background: #236044;
+  transform: translateY(-1px);
+}
+
+.christmas-admin-button:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
+.christmas-admin-error {
+  margin: 12px 0 0;
+  color: #b52e3a;
+  font-size: 13px;
+}
+
+.christmas-admin-footnote {
+  margin: 13px 0 0;
+  color: #858b82;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+@media (max-width: 600px) {
+  .christmas-admin-card {
+    padding: 17px;
+  }
+
+  .christmas-admin-info {
+    grid-template-columns: 1fr;
+  }
+}
