@@ -1562,3 +1562,359 @@
   letter-spacing: 3px;
   margin-bottom: 4px;
 }
+
+
+/* =====================================================
+   NOËL — GUIRLANDE COURBÉE ET RENFORT DU ROUGE
+===================================================== */
+
+/* Guirlande : fil et ampoules dessinés sur la même courbe */
+
+.christmas-mode .main-content::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: var(--sidebar-width);
+  right: 0;
+  height: 32px;
+  z-index: 20;
+  pointer-events: none;
+
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 32'%3E%3Cpath d='M0 3 Q45 28 90 3 Q135 28 180 3' fill='none' stroke='%231b5938' stroke-width='3'/%3E%3Ccircle cx='0' cy='3' r='4' fill='%23f4d77e'/%3E%3Ccircle cx='22' cy='14' r='4' fill='%23c93643'/%3E%3Ccircle cx='45' cy='20' r='4' fill='%23f4d77e'/%3E%3Ccircle cx='68' cy='14' r='4' fill='%23c93643'/%3E%3Ccircle cx='90' cy='3' r='4' fill='%23f4d77e'/%3E%3Ccircle cx='112' cy='14' r='4' fill='%23c93643'/%3E%3Ccircle cx='135' cy='20' r='4' fill='%23f4d77e'/%3E%3Ccircle cx='158' cy='14' r='4' fill='%23c93643'/%3E%3Ccircle cx='180' cy='3' r='4' fill='%23f4d77e'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-size: 180px 32px;
+  background-position: top left;
+  filter: drop-shadow(0 2px 5px rgba(230, 190, 90, .35));
+  opacity: 1;
+}
+
+/* =====================================================
+   LOGO ET SIDEBAR
+===================================================== */
+
+.christmas-mode .brand-mark {
+  background: linear-gradient(145deg, #d74750, #a51f30) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 220, 180, .35);
+  box-shadow:
+    0 0 12px rgba(190, 35, 50, .35),
+    inset 0 1px 3px rgba(255, 255, 255, .2);
+}
+
+.christmas-mode .brand-light {
+  color: #f0c77b !important;
+}
+
+.christmas-mode .nav-link.active {
+  background: rgba(190, 42, 55, .2);
+  box-shadow: inset 3px 0 #d74750;
+}
+
+/* =====================================================
+   CLASSEMENT — MISE EN AVANT DU JOUEUR CONNECTÉ
+===================================================== */
+
+.christmas-mode .ranking-current-player {
+  border: 1px solid #bd4650 !important;
+  background: linear-gradient(
+    105deg,
+    #244b36 0%,
+    #493039 100%
+  ) !important;
+  box-shadow:
+    inset 4px 0 #c83d49,
+    0 0 12px rgba(190, 45, 55, .12);
+}
+
+.christmas-mode .ranking-current-player:hover {
+  background: linear-gradient(
+    105deg,
+    #2d6042 0%,
+    #603640 100%
+  ) !important;
+}
+
+.christmas-mode .ranking-you {
+  background: #b52e3a !important;
+  color: #ffffff !important;
+  border: 1px solid #e16b70;
+}
+
+.christmas-mode .ranking-my-position {
+  border-color: #b9444d !important;
+  background: linear-gradient(
+    110deg,
+    #244b36,
+    #542e35
+  ) !important;
+  box-shadow:
+    inset 4px 0 #d74750,
+    0 8px 22px rgba(0, 0, 0, .15);
+}
+
+.christmas-mode .ranking-my-icon {
+  background: #a92d3b;
+  color: #ffffff;
+}
+
+.christmas-mode .ranking-my-info strong,
+.christmas-mode .ranking-my-rank strong {
+  color: #f4d58c !important;
+}
+
+/* =====================================================
+   ÉCHANGES — EN-TÊTE ET FILTRES
+===================================================== */
+
+.christmas-mode .trades-header {
+  border-color: #a94149 !important;
+  background: linear-gradient(
+    115deg,
+    #194631 0%,
+    #285239 55%,
+    #642f37 100%
+  ) !important;
+  box-shadow:
+    0 10px 28px rgba(0, 0, 0, .16),
+    inset 0 1px rgba(255, 255, 255, .06);
+}
+
+.christmas-mode .trades-eyebrow {
+  color: #f0c77b !important;
+}
+
+.christmas-mode .trades-header h1 {
+  color: #ffffff !important;
+}
+
+.christmas-mode .trades-header p {
+  color: #e2d9ce !important;
+}
+
+.christmas-mode .trades-header-icon {
+  border-color: #d65b61 !important;
+  background: linear-gradient(145deg, #b52e3a, #79232f) !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 22px rgba(190, 40, 55, .25);
+}
+
+.christmas-mode .trades-tabs {
+  border-color: #75434a !important;
+  background: #153728 !important;
+}
+
+.christmas-mode .trades-tabs button {
+  color: #c5d5c6 !important;
+}
+
+.christmas-mode .trades-tabs button:hover {
+  background: rgba(181, 46, 58, .2) !important;
+  color: #ffffff !important;
+}
+
+.christmas-mode .trades-tabs button.active {
+  background: #b52e3a !important;
+  color: #ffffff !important;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, .2);
+}
+
+/* =====================================================
+   ACCUEIL — GRANDE FENÊTRE ET BOUTONS
+===================================================== */
+
+.christmas-mode .home-hero {
+  border-color: #a9434b !important;
+  background:
+    radial-gradient(
+      circle at 90% 15%,
+      rgba(208, 65, 75, .24),
+      transparent 35%
+    ),
+    linear-gradient(
+      120deg,
+      #173e2d 0%,
+      #245239 55%,
+      #572e36 100%
+    ) !important;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .18);
+}
+
+.christmas-mode .home-hero h2 {
+  color: #ffffff !important;
+}
+
+.christmas-mode .home-hero h2 span {
+  color: #f0c77b !important;
+}
+
+.christmas-mode .home-hero p {
+  color: #d5e2d3 !important;
+}
+
+.christmas-mode .home-hero-tag {
+  color: #f1cf86 !important;
+}
+
+.christmas-mode .home-primary-button {
+  border: 1px solid #e56c72 !important;
+  background: linear-gradient(135deg, #d44751, #a92332) !important;
+  color: #ffffff !important;
+  box-shadow: 0 5px 16px rgba(190, 35, 50, .3);
+}
+
+.christmas-mode .home-primary-button:hover {
+  background: linear-gradient(135deg, #e45b63, #bd2c3b) !important;
+  transform: translateY(-2px);
+}
+
+.christmas-mode .home-secondary-button {
+  border-color: #b7cda9 !important;
+  background: #244b36 !important;
+  color: #ffffff !important;
+}
+
+.christmas-mode .home-secondary-button:hover {
+  border-color: #e4c47d !important;
+  background: #315d40 !important;
+}
+
+/* =====================================================
+   ACCUEIL — BOUTIQUE QUOTIDIENNE
+===================================================== */
+
+.christmas-mode .home-daily-shop {
+  border-color: #a94149 !important;
+  background: linear-gradient(
+    145deg,
+    #193d2e,
+    #254b35 65%,
+    #492d34
+  ) !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, .16);
+}
+
+.christmas-mode .home-daily-shop-heading h2 {
+  color: #ffffff !important;
+}
+
+.christmas-mode .home-daily-shop-heading p {
+  color: #c8d9c8 !important;
+}
+
+.christmas-mode .home-daily-shop-icon {
+  background: #a92d3b !important;
+  color: #ffffff !important;
+  box-shadow: 0 0 15px rgba(190, 45, 55, .2);
+}
+
+.christmas-mode .home-shop-balance {
+  border-color: #a94149 !important;
+  background: #512e36 !important;
+  color: #f3d28b !important;
+}
+
+.christmas-mode .home-shop-energy-info {
+  color: #e0e9dc !important;
+}
+
+.christmas-mode .home-shop-energy-bar {
+  background: #493039 !important;
+}
+
+.christmas-mode .home-shop-energy-bar > div {
+  background: linear-gradient(
+    90deg,
+    #b52e3a,
+    #e8c879,
+    #b52e3a
+  ) !important;
+}
+
+/* Les trois fenêtres d'achat */
+
+.christmas-mode .home-shop-offer {
+  border-color: #76504a !important;
+  background: linear-gradient(
+    145deg,
+    #244a35,
+    #193b2d
+  ) !important;
+  color: #edf5e9 !important;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, .14);
+}
+
+.christmas-mode .home-shop-offer:nth-child(2) {
+  border-color: #a9434b !important;
+  background: linear-gradient(
+    145deg,
+    #5b3038,
+    #263f30
+  ) !important;
+}
+
+.christmas-mode .home-shop-offer:nth-child(3) {
+  border-color: #b78e4c !important;
+  background: linear-gradient(
+    145deg,
+    #4d4030,
+    #244533
+  ) !important;
+}
+
+.christmas-mode .home-shop-offer-icon {
+  background: #a92d3b !important;
+  color: #ffffff !important;
+}
+
+.christmas-mode .home-shop-offer-tag {
+  background: #b52e3a !important;
+  color: #ffffff !important;
+}
+
+.christmas-mode .home-shop-price {
+  color: #f2d18a !important;
+}
+
+.christmas-mode .home-shop-offer button {
+  border-color: #d65b61 !important;
+  background: #b52e3a !important;
+  color: #ffffff !important;
+}
+
+.christmas-mode .home-shop-offer button:hover:not(:disabled) {
+  background: #d0444e !important;
+}
+
+.christmas-mode .home-shop-offer button:disabled {
+  opacity: .5;
+}
+
+/* =====================================================
+   PETITES FINITIONS ROUGES
+===================================================== */
+
+.christmas-mode .home-section-eyebrow,
+.christmas-mode .trade-eyebrow {
+  color: #e9b9a7 !important;
+}
+
+.christmas-mode .home-kicker {
+  color: #e9b9a7 !important;
+}
+
+.christmas-mode .home-progress-card,
+.christmas-mode .home-resource-card {
+  border-color: #65434a;
+}
+
+.christmas-mode .home-progress-card::before {
+  background: #b52e3a;
+}
+
+@media (max-width: 760px) {
+  .christmas-mode .main-content::before {
+    left: 0;
+    height: 28px;
+    background-size: 155px 28px;
+  }
+}
