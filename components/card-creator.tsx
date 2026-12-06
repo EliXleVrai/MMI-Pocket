@@ -25,6 +25,10 @@ export function CardCreator() {
   const [rarity, setRarity] = useState<Rarity>('common');
   const [imageUrl, setImageUrl] = useState('');
   const [imageFile, setImageFile] = useState<File | null>(null);
+  const [previewUrl, setPreviewUrl] = useState('');
+  const [imagePositionX, setImagePositionX] = useState(50);
+  const [imagePositionY, setImagePositionY] = useState(50);
+  const [imageZoom, setImageZoom] = useState(1);
   const [loadingExtensions, setLoadingExtensions] = useState(true);
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState('');
@@ -54,6 +58,18 @@ export function CardCreator() {
     loadExtensions();
   }, []);
 
+  useEffect(() => {
+    if (!imageFile) {
+      setPreviewUrl(imageUrl.trim());
+      return;
+    }
+
+    const objectUrl = URL.createObjectURL(imageFile);
+    setPreviewUrl(objectUrl);
+
+    return () => URL.revokeObjectURL(objectUrl);
+  }, [imageFile, imageUrl]);
+
   function handleImageChange(file: File | null) {
     setError('');
     setMessage('');
@@ -77,6 +93,9 @@ export function CardCreator() {
 
     setImageFile(file);
     setImageUrl('');
+    setImagePositionX(50);
+    setImagePositionY(50);
+    setImageZoom(1);
   }
 
   async function createCard(event: React.FormEvent<HTMLFormElement>) {
@@ -179,6 +198,9 @@ export function CardCreator() {
         genre,
         card_number: nextNumber,
         is_active: true,
+        image_position_x: imagePositionX,
+        image_position_y: imagePositionY,
+        image_zoom: imageZoom,
       });
 
     if (insertError) {
@@ -194,6 +216,9 @@ export function CardCreator() {
     setGenre('Personnage');
     setImageUrl('');
     setImageFile(null);
+    setImagePositionX(50);
+    setImagePositionY(50);
+    setImageZoom(1);
 
     const fileInput = document.getElementById(
       'card-image-file'
@@ -203,10 +228,6 @@ export function CardCreator() {
 
     setSaving(false);
   }
-
-  const previewUrl = imageFile
-    ? URL.createObjectURL(imageFile)
-    : imageUrl.trim();
 
   return (
     <section className="profile-card">
@@ -232,16 +253,17 @@ export function CardCreator() {
           placeholder="Raconte l’histoire de cette carte..."
           rows={4}
         />
+
         <label htmlFor="card-genre">Genre de la carte</label>
-          <select
-            id="card-genre"
-            value={genre}
-            onChange={(event) => setGenre(event.target.value as Genre)}
-          >
-            <option value="Terrain">Terrain</option>
-            <option value="Personnage">Personnage</option>
-            <option value="Objet">Objet</option>
-          </select>
+        <select
+          id="card-genre"
+          value={genre}
+          onChange={(event) => setGenre(event.target.value as Genre)}
+        >
+          <option value="Terrain">Terrain</option>
+          <option value="Personnage">Personnage</option>
+          <option value="Objet">Objet</option>
+        </select>
 
         <label htmlFor="card-extension">Extension</label>
         <select
@@ -301,12 +323,76 @@ export function CardCreator() {
         {previewUrl && (
           <div className="card-image-preview">
             <p>Aperçu de l’illustration</p>
+
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={previewUrl}
               alt="Aperçu de la carte"
+              style={{
+                objectPosition: `${imagePositionX}% ${imagePositionY}%`,
+                transform: `scale(${imageZoom})`,
+              }}
               onError={() => setError('Impossible de charger cette image.')}
             />
+
+            <div className="image-framing-controls">
+              <h3>Cadrage de l’image</h3>
+
+              <label htmlFor="card-image-x">
+                Position horizontale : {imagePositionX} %
+              </label>
+              <input
+                id="card-image-x"
+                type="range"
+                min="0"
+                max="100"
+                value={imagePositionX}
+                onChange={(event) =>
+                  setImagePositionX(Number(event.target.value))
+                }
+              />
+
+              <label htmlFor="card-image-y">
+                Position verticale : {imagePositionY} %
+              </label>
+              <input
+                id="card-image-y"
+                type="range"
+                min="0"
+                max="100"
+                value={imagePositionY}
+                onChange={(event) =>
+                  setImagePositionY(Number(event.target.value))
+                }
+              />
+
+              <label htmlFor="card-image-zoom">
+                Zoom : {imageZoom.toFixed(2)}x
+              </label>
+              <input
+                id="card-image-zoom"
+                type="range"
+                min="1"
+                max="3"
+                step="0.05"
+                value={imageZoom}
+                onChange={(event) =>
+                  setImageZoom(Number(event.target.value))
+                }
+              />
+
+              <button
+                type="button"
+                className="button-secondary"
+                onClick={() => {
+                  setImagePositionX(50);
+                  setImagePositionY(50);
+                  setImageZoom(1);
+                }}
+              >
+                Réinitialiser le cadrage
+              </button>
+            </div>
           </div>
         )}
 
