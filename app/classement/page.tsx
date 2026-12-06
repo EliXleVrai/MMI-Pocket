@@ -18,10 +18,56 @@ type LeaderboardPlayer = {
   unique_cards: number;
   total_cards: number;
   coins: number;
+  avatar_url: string | null;
 };
 
 function formatNumber(value: number) {
   return Number(value ?? 0).toLocaleString('fr-FR');
+}
+
+function PlayerAvatar({
+  url,
+  name,
+  size = 44,
+}: {
+  url: string | null;
+  name: string;
+  size?: number;
+}) {
+  return (
+    <div
+      style={{
+        width: size,
+        height: size,
+        minWidth: size,
+        borderRadius: '50%',
+        overflow: 'hidden',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        background: '#25283a',
+        color: '#fff',
+        fontSize: size * 0.42,
+        fontWeight: 700,
+        border: '2px solid rgba(255,255,255,0.15)',
+      }}
+    >
+      {url ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={url}
+          alt={`Photo de ${name}`}
+          style={{
+            width: '100%',
+            height: '100%',
+            objectFit: 'cover',
+          }}
+        />
+      ) : (
+        name.charAt(0).toUpperCase()
+      )}
+    </div>
+  );
 }
 
 export default async function RankingPage() {
@@ -49,7 +95,26 @@ export default async function RankingPage() {
     console.error('Erreur classement :', error);
   }
 
-  const players = (data ?? []) as LeaderboardPlayer[];
+  const leaderboard = (data ?? []) as Omit<
+    LeaderboardPlayer,
+    'avatar_url'
+  >[];
+
+  const { data: profiles } = await supabase
+    .from('profiles')
+    .select('id, avatar_url');
+
+  const avatarMap = new Map(
+    (profiles ?? []).map((item) => [
+      item.id,
+      item.avatar_url,
+    ])
+  );
+
+  const players: LeaderboardPlayer[] = leaderboard.map((player) => ({
+    ...player,
+    avatar_url: avatarMap.get(player.user_id) ?? null,
+  }));
 
   const currentPlayerIndex = players.findIndex(
     (player) => player.user_id === user.id
@@ -59,7 +124,6 @@ export default async function RankingPage() {
     currentPlayerIndex >= 0 ? players[currentPlayerIndex] : null;
 
   const topThree = players.slice(0, 3);
-  const otherPlayers = players.slice(3);
 
   return (
     <main className="page-container ranking-page">
@@ -109,7 +173,11 @@ export default async function RankingPage() {
               {topThree[1] && (
                 <article className="podium-player podium-second">
                   <div className="podium-avatar">
-                    <Medal size={25} />
+                    <PlayerAvatar
+                      url={topThree[1].avatar_url}
+                      name={topThree[1].display_name || topThree[1].username}
+                      size={76}
+                    />
                   </div>
                   <span className="podium-position">2e PLACE</span>
                   <strong>
@@ -132,7 +200,11 @@ export default async function RankingPage() {
                     <Crown size={24} />
                   </div>
                   <div className="podium-avatar">
-                    <Trophy size={28} />
+                    <PlayerAvatar
+                      url={topThree[0].avatar_url}
+                      name={topThree[0].display_name || topThree[0].username}
+                      size={88}
+                    />
                   </div>
                   <span className="podium-position">1re PLACE</span>
                   <strong>
@@ -152,7 +224,11 @@ export default async function RankingPage() {
               {topThree[2] && (
                 <article className="podium-player podium-third">
                   <div className="podium-avatar">
-                    <Medal size={25} />
+                    <PlayerAvatar
+                      url={topThree[2].avatar_url}
+                      name={topThree[2].display_name || topThree[2].username}
+                      size={76}
+                    />
                   </div>
                   <span className="podium-position">3e PLACE</span>
                   <strong>
@@ -193,6 +269,8 @@ export default async function RankingPage() {
 
               {players.map((player, index) => {
                 const isCurrentPlayer = player.user_id === user.id;
+                const playerName =
+                  player.display_name || player.username;
 
                 return (
                   <div
@@ -214,14 +292,15 @@ export default async function RankingPage() {
                     </div>
 
                     <div className="ranking-player">
-                      <div className="ranking-player-avatar">
-                        {(player.display_name || player.username)
-                          .charAt(0)
-                          .toUpperCase()}
-                      </div>
+                      <PlayerAvatar
+                        url={player.avatar_url}
+                        name={playerName}
+                        size={42}
+                      />
+
                       <div>
                         <strong>
-                          {player.display_name || player.username}
+                          {playerName}
                           {isCurrentPlayer && (
                             <span className="ranking-you">TOI</span>
                           )}
