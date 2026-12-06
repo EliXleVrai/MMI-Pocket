@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useEffect, useState } from 'react';
@@ -27,6 +26,7 @@ type PlayerProfile = {
   username: string | null;
   display_name: string | null;
   role: string | null;
+  avatar_url: string | null;
 };
 
 const links = [
