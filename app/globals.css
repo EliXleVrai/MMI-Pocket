@@ -9786,3 +9786,135 @@ h1 span {
     -webkit-overflow-scrolling: touch;
   }
 }
+
+/* ================================
+   MODALE DE CONFIRMATION ADMIN
+================================ */
+
+.admin-game-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(5, 8, 20, 0.78);
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+  animation: adminModalFadeIn 0.2s ease;
+}
+
+.admin-game-modal {
+  position: relative;
+  width: 100%;
+  max-width: 430px;
+  padding: 30px 26px 24px;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 22px;
+  background: linear-gradient(145deg, #202943, #111827);
+  box-shadow:
+    0 25px 80px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  text-align: center;
+  animation: adminModalAppear 0.25s ease;
+}
+
+.admin-game-modal-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 66px;
+  height: 66px;
+  margin: 0 auto 18px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 32px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.admin-game-modal-eyebrow {
+  display: block;
+  margin-bottom: 9px;
+  color: #9daed0;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.admin-game-modal h3 {
+  margin: 0 0 12px;
+  color: #ffffff;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.admin-game-modal p {
+  margin: 0;
+  color: #c1cbe0;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.admin-game-modal-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.admin-game-modal-actions button {
+  flex: 1;
+  min-height: 44px;
+  border-radius: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    filter 0.2s ease;
+}
+
+.admin-game-modal-actions button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.12);
+}
+
+.admin-game-modal-actions button:active {
+  transform: scale(0.97);
+}
+
+@keyframes adminModalFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes adminModalAppear {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 480px) {
+  .admin-game-modal {
+    padding: 25px 20px 20px;
+    border-radius: 18px;
+  }
+
+  .admin-game-modal h3 {
+    font-size: 19px;
+  }
+
+  .admin-game-modal-actions {
+    flex-direction: column-reverse;
+  }
+
+  .admin-game-modal-actions button {
+    width: 100%;
+  }
+}
