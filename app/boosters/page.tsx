@@ -35,7 +35,6 @@ type WonCard = {
   image_position_y: number;
   image_zoom: number;
   rarity: 'common' | 'uncommon' | 'rare' | 'epic' | 'legendary' | 'mythic' | 'divine';
-
   card_number: number | null;
 };
 
@@ -54,6 +53,16 @@ const rarityLabels: Record<string, string> = {
   legendary: 'Légendaire',
   mythic: 'Mythique',
   divine: 'Divin',
+};
+
+const rarityOrder: Record<WonCard['rarity'], number> = {
+  common: 1,
+  uncommon: 2,
+  rare: 3,
+  epic: 4,
+  legendary: 5,
+  mythic: 6,
+  divine: 7,
 };
 
 export default function BoostersPage() {
@@ -255,6 +264,10 @@ export default function BoostersPage() {
       });
     }
 
+    opening.cards.sort(
+      (a, b) => rarityOrder[a.rarity] - rarityOrder[b.rarity]
+    );
+    
     setResult(opening);
 
     if (energy >= maxEnergy) {
