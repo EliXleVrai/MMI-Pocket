@@ -9770,3 +9770,19 @@ h1 span {
   }
 }
 
+/* CORRECTION SCROLL SIDEBAR SUR MOBILE */
+@media (max-width: 760px) {
+  .sidebar {
+    overflow: visible !important;
+  }
+
+  .sidebar nav {
+    flex: 0 0 auto !important;
+    min-height: auto !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    overscroll-behavior: auto !important;
+    touch-action: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+}
