@@ -13,7 +13,7 @@ export default function Loading() {
           MMI<span>Pocket</span>
         </h2>
 
-        <p>Préparation de ta collection...</p>
+        <p>Préparation de la page...</p>
 
         <div className="mmi-loading-track">
           <div className="mmi-loading-bar" />
