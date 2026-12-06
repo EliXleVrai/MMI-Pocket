@@ -1,0 +1,157 @@
+
+/* =========================================
+   MMI POCKET — CHRISTMAS THEME
+   ========================================= */
+
+.christmas-mode {
+  --bg: #f3f6f1;
+  --paper: #ffffff;
+  --paper-soft: #f8faf6;
+  --line: #e0e9df;
+  --line-strong: #cad9c9;
+
+  --green: #b7dca8;
+  --green-hover: #a4cf93;
+  --green-soft: #eaf3e7;
+  --green-tint: #dcebd8;
+  --green-mid: #82b875;
+  --green-text: #347747;
+  --green-dark: #174b35;
+  --green-dark-hover: #236044;
+
+  --danger: #b52e3a;
+  --danger-soft: #fff0f0;
+  --danger-line: #f1d0d0;
+
+  --success: #287c49;
+  --warning: #a66c18;
+
+  --rarity-legendary: #b28a30;
+  --rarity-legendary-bg: #fff3d3;
+
+  --shadow-sm: 0 4px 14px rgba(27, 74, 47, .07);
+  --shadow-md: 0 12px 35px rgba(27, 74, 47, .09);
+}
+
+/* Fond général */
+
+.christmas-mode body {
+  background:
+    radial-gradient(
+      circle at 90% 5%,
+      rgba(190, 45, 59, .055),
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at 5% 90%,
+      rgba(50, 125, 75, .06),
+      transparent 35%
+    ),
+    var(--bg);
+}
+
+/* Sidebar */
+
+.christmas-mode .sidebar {
+  border-right-color: rgba(36, 92, 59, .2);
+  background: linear-gradient(
+    180deg,
+    #174b35 0%,
+    #123e2d 100%
+  );
+  color: #ffffff;
+}
+
+.christmas-mode .brand {
+  color: #ffffff;
+}
+
+.christmas-mode .brand-light {
+  color: #c5e8b9;
+}
+
+.christmas-mode .brand-mark {
+  background: #b52e3a;
+  color: #ffffff;
+}
+
+.christmas-mode .nav-caption {
+  color: #a9cbb1;
+}
+
+.christmas-mode .nav-link {
+  color: #e0eee2;
+}
+
+.christmas-mode .nav-link:hover,
+.christmas-mode .nav-link.active {
+  background: rgba(255, 255, 255, .12);
+  color: #ffffff;
+}
+
+.christmas-mode .nav-link.active {
+  box-shadow: inset 3px 0 #d9b85c;
+}
+
+.christmas-mode .sidebar-bottom {
+  border-top-color: rgba(255, 255, 255, .14);
+}
+
+.christmas-mode .profile-link,
+.christmas-mode .profile-link small {
+  color: #ffffff;
+}
+
+.christmas-mode .logout-button {
+  color: #f1c6c6;
+}
+
+/* Boutons */
+
+.christmas-mode .primary-button,
+.christmas-mode button.primary-button {
+  background: #b52e3a;
+  color: #ffffff;
+}
+
+.christmas-mode .primary-button:hover {
+  background: #98232e;
+}
+
+/* Cartes et panneaux */
+
+.christmas-mode .profile-card,
+.christmas-mode .admin-stat-card,
+.christmas-mode .admin-activity-card {
+  border-color: #e1e9dd;
+}
+
+/* Titres */
+
+.christmas-mode h1,
+.christmas-mode h2 {
+  text-decoration-color: #b52e3a;
+}
+
+/* Sélection */
+
+.christmas-mode ::selection {
+  background: #c8e5bb;
+  color: #174b35;
+}
+
+/* Liens */
+
+.christmas-mode a:not(.nav-link):hover {
+  color: #b52e3a;
+}
+
+/* Scrollbar */
+
+.christmas-mode * {
+  scrollbar-color: #b9d1b3 transparent;
+}
+
+.christmas-mode *::-webkit-scrollbar-thumb {
+  background: #b9d1b3;
+}
