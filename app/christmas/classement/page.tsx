@@ -208,7 +208,9 @@ export default async function ChristmasRankingPage() {
         <section className="christmas-ranking-empty">
           <Trophy size={30} />
           <h2>Impossible de charger le classement</h2>
-          <p>Une erreur est survenue pendant le chargement.</p>
+          <p>
+            {scoresResult.error?.message || 'Erreur inconnue'}
+          </p>    
         </section>
       ) : players.length === 0 ? (
         <section className="christmas-ranking-empty">
