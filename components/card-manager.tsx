@@ -519,22 +519,29 @@ export function CardManager() {
             Tu peux attribuer un numéro personnalisé ou laisser ce champ vide.
           </small>
 
-          <label>Extensions de la carte</label>
-
-          <div className="card-extension-checkboxes">
-            {extensions.map((extension) => (
-              <label
-                key={extension.id}
-                className="card-extension-checkbox"
-              >
-                <input
-                  type="checkbox"
-                  checked={selectedExtensionIds.includes(extension.id)}
-                  onChange={() => toggleExtension(extension.id)}
-                />
-                <span>{extension.name}</span>
-              </label>
-            ))}
+          <div className="card-extension-dropdown">
+            <label>Extensions de la carte</label>
+          
+            <details className="admin-items-dropdown">
+              <summary>
+                {selectedExtensionIds.length === 0
+                  ? 'Choisir les extensions'
+                  : `${selectedExtensionIds.length} extension(s) sélectionnée(s)`}
+              </summary>
+          
+              <div className="card-extension-checkboxes">
+                {extensions.map((extension) => (
+                  <label key={extension.id} className="card-extension-checkbox">
+                    <input
+                      type="checkbox"
+                      checked={selectedExtensionIds.includes(extension.id)}
+                      onChange={() => toggleExtension(extension.id)}
+                    />
+                    <span>{extension.name}</span>
+                  </label>
+                ))}
+              </div>
+            </details>
           </div>
 
           <small>
