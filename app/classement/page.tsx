@@ -172,13 +172,6 @@ export default async function RankingPage() {
             <div className="ranking-podium">
               {topThree[1] && (
                 <article className="podium-player podium-second">
-                  <div className="podium-avatar">
-                    <PlayerAvatar
-                      url={topThree[1].avatar_url}
-                      name={topThree[1].display_name || topThree[1].username}
-                      size={76}
-                    />
-                  </div>
                   <span className="podium-position">2e PLACE</span>
                   <strong>
                     {topThree[1].display_name || topThree[1].username}
@@ -199,13 +192,6 @@ export default async function RankingPage() {
                   <div className="podium-crown">
                     <Crown size={24} />
                   </div>
-                  <div className="podium-avatar">
-                    <PlayerAvatar
-                      url={topThree[0].avatar_url}
-                      name={topThree[0].display_name || topThree[0].username}
-                      size={88}
-                    />
-                  </div>
                   <span className="podium-position">1re PLACE</span>
                   <strong>
                     {topThree[0].display_name || topThree[0].username}
@@ -223,12 +209,6 @@ export default async function RankingPage() {
 
               {topThree[2] && (
                 <article className="podium-player podium-third">
-                  <div className="podium-avatar">
-                    <PlayerAvatar
-                      url={topThree[2].avatar_url}
-                      name={topThree[2].display_name || topThree[2].username}
-                      size={76}
-                    />
                   </div>
                   <span className="podium-position">3e PLACE</span>
                   <strong>
