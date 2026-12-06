@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 import './christmas/christmas-theme.css';
 import './christmas/christmas-animations.css';
+import './christmas/christmas-advent.css';
 
 import { Sidebar } from '@/components/sidebar';
 import { ChristmasThemeProvider } from '../components/christmas/christmas-theme-provider';
