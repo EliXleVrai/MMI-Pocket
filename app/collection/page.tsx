@@ -1,4 +1,3 @@
-
 import { createClient } from '@/lib/supabase/server';
 import { redirect } from 'next/navigation';
 import { CollectionView } from '@/components/collection-view';
@@ -12,7 +11,6 @@ export default async function CollectionPage() {
 
   if (!user) redirect('/login');
 
-  // Chargement simultané du profil, des cartes et de la collection.
   const [profileResult, cardsResult, ownedResult] = await Promise.all([
     supabase
       .from('profiles')
@@ -27,6 +25,9 @@ export default async function CollectionPage() {
         name,
         description,
         image_url,
+        image_position_x,
+        image_position_y,
+        image_zoom,
         rarity,
         card_number,
         buyback_price,
@@ -61,7 +62,6 @@ export default async function CollectionPage() {
     console.error('Erreur chargement de la collection :', ownedError);
   }
 
-  // Création rapide d'un index des cartes possédées.
   const ownedQuantities = new Map(
     (ownedRows ?? []).map((item) => [
       item.card_id,
@@ -69,32 +69,35 @@ export default async function CollectionPage() {
     ])
   );
 
-  // Construction de la collection complète.
   const cards = (allCards ?? []).map((card) => {
-      const extension = Array.isArray(card.extensions)
-        ? card.extensions[0]
-        : card.extensions;
+    const extension = Array.isArray(card.extensions)
+      ? card.extensions[0]
+      : card.extensions;
 
-      return {
-        id: card.id,
-        name: card.name,
-        description: card.description,
-        image_url: card.image_url,
-        rarity: card.rarity,
-        genre: card.genre ?? 'Personnage',
-        card_number: card.card_number,
-        quantity: ownedQuantities.get(card.id) ?? 0,
-        discovered: ownedQuantities.has(card.id) &&
-          ownedQuantities.get(card.id) !== null,
-        buyback_price: card.buyback_price ?? 0,
-        extension: extension
-          ? {
-              id: extension.id,
-              name: extension.name,
-            }
-          : null,
-      };
-    });
+    return {
+      id: card.id,
+      name: card.name,
+      description: card.description,
+      image_url: card.image_url,
+      image_position_x: card.image_position_x ?? 50,
+      image_position_y: card.image_position_y ?? 50,
+      image_zoom: card.image_zoom ?? 1,
+      rarity: card.rarity,
+      genre: card.genre ?? 'Personnage',
+      card_number: card.card_number,
+      quantity: ownedQuantities.get(card.id) ?? 0,
+      discovered:
+        ownedQuantities.has(card.id) &&
+        ownedQuantities.get(card.id) !== null,
+      buyback_price: card.buyback_price ?? 0,
+      extension: extension
+        ? {
+            id: extension.id,
+            name: extension.name,
+          }
+        : null,
+    };
+  });
 
   const error = cardsError || ownedError;
 
