@@ -2,6 +2,7 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import {
   CalendarDays,
   Check,
@@ -335,6 +336,13 @@ export function ChristmasAdventClient({
               </span>
             </div>
           </div>
+
+          {lastResult.reward_type === 'booster' && (
+            <div className="christmas-advent-booster-notice">
+              <p>🎁 Tes boosters ont été ajoutés à ton inventaire. Tu pourras les ouvrir gratuitement quand tu le souhaites.</p>
+              <Link href="/inventaire">Voir mon inventaire →</Link>
+            </div>
+          )}
 
           {lastResult.cards.length > 0 && (
             <div className="christmas-advent-won-cards">
