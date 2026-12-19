@@ -13,6 +13,7 @@ type MarketCard = {
   image_url: string | null;
   rarity: string;
   card_number: number | null;
+  buyback_price: number;
 };
 
 type Listing = {
@@ -539,7 +540,7 @@ export function MarketView({
                   onClick={() => {
                     setSelectedCard(card);
                     setQuantity(1);
-                    setPrice(100);
+                    setPrice(card.buyback_price);
                   }}
                 >
                   {card.image_url ? (
