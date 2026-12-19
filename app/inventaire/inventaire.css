@@ -4,13 +4,19 @@
 .inventory-heading p { margin:0; color:var(--text-muted,#8b9189); }
 .inventory-eyebrow,.inventory-section-kicker { display:inline-flex; align-items:center; gap:7px; color:var(--green-text,#27834b); font-size:11px; font-weight:800; letter-spacing:.12em; }
 .inventory-heading-icon { display:grid; place-items:center; width:64px; height:64px; border-radius:20px; color:var(--green-text,#27834b); background:var(--card-bg,#f2f5ef); }
-.inventory-wallet-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-bottom:38px; }
-.inventory-wallet-card { display:flex; align-items:center; gap:14px; padding:18px; border:1px solid var(--border-color,#dce2d8); border-radius:16px; background:var(--card-bg,#fff); }
-.inventory-wallet-icon { display:grid; place-items:center; width:44px; height:44px; border-radius:13px; }
-.inventory-wallet-icon.coins { color:#b7811c; background:#fff3d4; }
-.inventory-wallet-icon.energy { color:#3182b9; background:#e1f2ff; }
-.inventory-wallet-card small,.inventory-booster-info>small { display:block; color:var(--text-muted,#858b82); font-size:12px; }
-.inventory-wallet-card strong { display:block; margin-top:3px; font-size:22px; }
+.inventory-wallet-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin-bottom:38px; }
+.inventory-wallet-card { position:relative; isolation:isolate; display:flex; align-items:center; gap:15px; min-height:104px; overflow:hidden; padding:20px 22px; border:1px solid var(--border-color,#dce2d8); border-radius:18px; background:var(--card-bg,#fff); box-shadow:0 8px 22px rgba(0,0,0,.08); }
+.inventory-wallet-card::before { content:""; position:absolute; inset:0 auto 0 0; width:5px; background:linear-gradient(180deg,#e8c879,#b52e3a); }
+.inventory-wallet-card.coins { border-color:rgba(207,166,83,.55); background:linear-gradient(125deg,#fff8e6,#f4e4bc); color:#594321; }
+.inventory-wallet-card.energy { border-color:rgba(110,174,207,.5); background:linear-gradient(125deg,#edfaff,#cfe7f3); color:#244b62; }
+.inventory-wallet-card.coins::before { background:linear-gradient(180deg,#f4d98c,#b9822c); }
+.inventory-wallet-card.energy::before { background:linear-gradient(180deg,#e8faff,#4b9fc5); }
+.inventory-wallet-icon { z-index:1; display:grid; place-items:center; width:48px; height:48px; flex:0 0 48px; border:1px solid rgba(255,255,255,.55); border-radius:15px; background:rgba(255,255,255,.52); box-shadow:0 4px 12px rgba(80,60,30,.08); }
+.inventory-wallet-card.coins .inventory-wallet-icon { color:#a66b19; }
+.inventory-wallet-card.energy .inventory-wallet-icon { color:#347fa6; }
+.inventory-wallet-card small { display:block; font-size:11px; font-weight:850; letter-spacing:.13em; text-transform:uppercase; opacity:.75; }
+.inventory-wallet-card strong { display:block; margin-top:4px; font-size:25px; font-weight:900; letter-spacing:-.03em; }
+.inventory-wallet-decoration { position:absolute; right:18px; top:8px; z-index:-1; font-size:65px; line-height:1; opacity:.12; }
 .inventory-section-heading { display:flex; align-items:end; justify-content:space-between; gap:12px; margin-bottom:18px; }
 .inventory-section-heading h2 { margin:5px 0 0; font-size:1.55rem; }
 .inventory-total { color:var(--text-muted,#858b82); font-size:13px; }
@@ -22,7 +28,7 @@
 .inventory-booster-info { padding:16px; }
 .inventory-booster-info h3 { margin:5px 0; font-size:18px; }
 .inventory-booster-info p { margin:0 0 15px; color:var(--text-muted,#858b82); font-size:13px; }
-.inventory-booster-info button,.inventory-done { display:flex; align-items:center; justify-content:center; gap:8px; width:100%; padding:11px 14px; border:0; border-radius:10px; color:white; background:var(--green-dark,#287447); font-weight:750; cursor:pointer; }
+.inventory-booster-info button { display:flex; align-items:center; justify-content:center; gap:8px; width:100%; padding:11px 14px; border:0; border-radius:10px; color:white; background:var(--green-dark,#287447); font-weight:750; cursor:pointer; }
 .inventory-booster-info button:disabled { opacity:.55; cursor:wait; }
 .inventory-message,.inventory-empty { padding:28px; text-align:center; color:var(--text-muted,#858b82); }
 .inventory-error { color:#c34444; }
@@ -30,18 +36,24 @@
 .inventory-empty svg { color:var(--green-text,#27834b); }
 .inventory-empty strong { color:var(--text-color,inherit); }
 .inventory-empty p { margin:0; font-size:13px; }
-.inventory-success { margin-top:18px; color:var(--green-text,#27834b); font-weight:650; }
-.inventory-opening-overlay { position:fixed; inset:0; z-index:1000; display:grid; place-items:center; padding:22px; overflow-y:auto; background:#101610d9; }
-.inventory-opening-panel { position:relative; width:min(920px,100%); max-height:calc(100vh - 44px); overflow:auto; padding:28px; border-radius:20px; background:var(--card-bg,#fff); color:var(--text-color,inherit); }
-.inventory-close { position:absolute; top:18px; right:18px; display:grid; place-items:center; width:38px; height:38px; border:1px solid var(--border-color,#ddd); border-radius:50%; background:transparent; color:inherit; cursor:pointer; }
-.inventory-opening-panel h2 { margin:8px 44px 5px 0; }
-.inventory-opening-subtitle { margin:0 0 20px; color:var(--text-muted,#858b82); font-size:13px; }
-.inventory-won-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(145px,1fr)); gap:14px; }
-.inventory-won-card { overflow:hidden; border:1px solid var(--border-color,#dce2d8); border-radius:13px; background:var(--subtle-bg,#f7f8f5); }
-.inventory-won-image { display:grid; place-items:center; height:175px; overflow:hidden; background:#e9ede6; }
-.inventory-won-image img { width:100%; height:100%; object-fit:cover; }
-.inventory-won-info { display:flex; flex-direction:column; align-items:flex-start; gap:7px; padding:11px; }
-.inventory-won-info strong { font-size:13px; }
-.inventory-won-info small { color:var(--text-muted,#858b82); }
-.inventory-done { margin-top:22px; }
-@media(max-width:640px) { .inventory-wallet-grid { grid-template-columns:1fr; } .inventory-heading-icon { width:50px;height:50px; } .inventory-opening-panel { padding:20px 14px; } .inventory-won-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+.inventory-opening-active { user-select:none; }
+.inventory-page .booster-opening { margin-top:10px; }
+.inventory-page .booster-summary { margin-top:10px; }
+.inventory-page .booster-opening-heading p { color:var(--muted); }
+.inventory-page .booster-reveal-actions { display:flex; flex-wrap:wrap; justify-content:center; gap:12px; }
+.inventory-page .booster-summary-actions { display:flex; justify-content:center; margin-top:20px; }
+.inventory-page .booster-reveal-button { min-width:210px; }
+.inventory-page .booster-energy-display { display:none; }
+@media (max-width:760px) { .inventory-wallet-grid { grid-template-columns:1fr; } }
+@media (max-width:640px) { .inventory-heading-icon { width:50px;height:50px; } .inventory-page .booster-reveal-actions { flex-direction:column; } .inventory-page .booster-reveal-actions button { width:100%; } }
+.christmas-mode .inventory-wallet-card.coins { border-color:#c49b4e; background:linear-gradient(125deg,#59472d,#3d3527); color:#ffedc2; box-shadow:0 8px 25px rgba(0,0,0,.2),inset 0 0 28px rgba(232,200,121,.07); }
+.christmas-mode .inventory-wallet-card.energy { border-color:#7eb9c9; background:linear-gradient(125deg,#244c50,#193d43); color:#d8f6f7; box-shadow:0 8px 25px rgba(0,0,0,.2),inset 0 0 28px rgba(125,205,225,.07); }
+.christmas-mode .inventory-wallet-card.coins .inventory-wallet-icon { border-color:rgba(240,207,131,.35); background:rgba(232,200,121,.13); color:#f0cf83; }
+.christmas-mode .inventory-wallet-card.energy .inventory-wallet-icon { border-color:rgba(168,222,235,.35); background:rgba(113,190,211,.13); color:#b8e9f2; }
+.christmas-mode .inventory-wallet-card.coins::before { background:linear-gradient(180deg,#fff0b5,#b52e3a); }
+.christmas-mode .inventory-wallet-card.energy::before { background:linear-gradient(180deg,#d9faff,#4b9fc5); }
+.christmas-mode .inventory-wallet-card.coins .inventory-wallet-decoration { color:#f0cf83; opacity:.16; }
+.christmas-mode .inventory-wallet-card.energy .inventory-wallet-decoration { color:#b8e9f2; opacity:.17; }
+.christmas-mode .inventory-wallet-card small { color:inherit; }
+.christmas-mode .inventory-wallet-card strong { color:#fff7e6; }
+.christmas-mode .inventory-wallet-card.energy strong { color:#e7fbff; }
