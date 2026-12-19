@@ -13,7 +13,7 @@ type MarketCard = {
   image_url: string | null;
   rarity: string;
   card_number: number | null;
-  buyback_price: number;
+  buyback_price?: number;
 };
 
 type Listing = {
@@ -29,6 +29,7 @@ type Listing = {
 
 type OwnedCard = MarketCard & {
   quantity: number;
+  buyback_price: number;
 };
 
 type PricePoint = {
