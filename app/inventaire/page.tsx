@@ -69,7 +69,7 @@ export default function InventoryPage() {
       return;
     }
 
-    const [inventoryResult, walletResult] = await Promise.all([
+    const [inventoryResult, walletResult, energyResult] = await Promise.all([
       supabase
         .from('player_inventory')
         .select(`
@@ -93,6 +93,7 @@ export default function InventoryPage() {
         .select('coins, energy, max_energy')
         .eq('user_id', user.id)
         .maybeSingle(),
+      supabase.rpc('recharge_player_energy'),
     ]);
 
     if (inventoryResult.error) {
@@ -103,8 +104,12 @@ export default function InventoryPage() {
 
     if (walletResult.error) {
       setError("Impossible de charger ton portefeuille.");
-    } else {
-      setWallet(walletResult.data);
+    } else if (walletResult.data) {
+      setWallet({
+        coins: walletResult.data.coins,
+        energy: energyResult.data?.energy ?? walletResult.data.energy,
+        max_energy: energyResult.data?.max_energy ?? walletResult.data.max_energy,
+      });
     }
 
     setLoading(false);
