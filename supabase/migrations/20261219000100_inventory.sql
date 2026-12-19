@@ -85,14 +85,15 @@ begin
     raise exception 'Ce booster n''est plus disponible.';
   end if;
 
-  update public.player_inventory
-  set quantity = quantity - 1,
-      updated_at = now()
-  where id = v_inventory.id;
-
-  delete from public.player_inventory
-  where id = v_inventory.id
-    and quantity <= 0;
+  if v_inventory.quantity = 1 then
+    delete from public.player_inventory
+    where id = v_inventory.id;
+  else
+    update public.player_inventory
+    set quantity = quantity - 1,
+        updated_at = now()
+    where id = v_inventory.id;
+  end if;
 
   insert into public.booster_openings(user_id, booster_id, energy_spent)
   values (v_user_id, v_booster.id, 0)
