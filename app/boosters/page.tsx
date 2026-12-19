@@ -288,13 +288,18 @@ export default function BoostersPage() {
 
     setResult(opening);
 
-    if (energy >= maxEnergy) {
-      setNextEnergyAt(
-        new Date(Date.now() + 5 * 60 * 1000).toISOString()
-      );
+    // Le serveur décide si la recharge naturelle reprend après la dépense.
+    const { data: refreshedEnergy, error: energyRefreshError } =
+      await supabase.rpc('recharge_player_energy');
+
+    if (!energyRefreshError && refreshedEnergy) {
+      setEnergy(refreshedEnergy.energy);
+      setMaxEnergy(refreshedEnergy.max_energy);
+      setNextEnergyAt(refreshedEnergy.next_energy_at);
+    } else {
+      setEnergy((current) => current - opening.energy_spent);
     }
 
-    setEnergy((current) => current - opening.energy_spent);
     setOpeningId(null);
   }
 
