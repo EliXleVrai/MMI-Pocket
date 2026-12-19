@@ -206,7 +206,7 @@ export function MarketView({
     setQuantity(1);
     setPrice(100);
 
-    router.refresh();
+    
   }
 
   function buyListing(listing: Listing) {
@@ -258,7 +258,7 @@ export function MarketView({
 
       if (error) {
         setConfirmationError(error.message);
-        router.refresh();
+        
         return;
       }
 
@@ -278,7 +278,7 @@ export function MarketView({
       );
 
       setConfirmation(null);
-      router.refresh();
+      
       return;
     }
 
@@ -290,7 +290,7 @@ export function MarketView({
 
     if (error) {
       setConfirmationError(error.message);
-      router.refresh();
+      
       return;
     }
 
@@ -301,7 +301,7 @@ export function MarketView({
     setMessage('Annonce annulée. Tes cartes ont été rendues.');
     setConfirmation(null);
 
-    router.refresh();
+    
   }
 
   function closeConfirmation() {
