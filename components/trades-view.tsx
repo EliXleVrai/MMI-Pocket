@@ -249,12 +249,14 @@ export function TradesView({
 
     const channel = supabase
       .channel(`trades-realtime-${currentUserId}`)
+      // Ne suivre que les échanges auxquels le joueur participe.
       .on(
         'postgres_changes',
         {
           event: '*',
           schema: 'public',
           table: 'trades',
+          filter: `proposer_id=eq.${currentUserId}`,
         },
         scheduleRefresh
       )
@@ -263,7 +265,8 @@ export function TradesView({
         {
           event: '*',
           schema: 'public',
-          table: 'trade_items',
+          table: 'trades',
+          filter: `recipient_id=eq.${currentUserId}`,
         },
         scheduleRefresh
       )
@@ -353,7 +356,10 @@ export function TradesView({
         item.card.name.toLowerCase().includes(requestSearch.toLowerCase())
     );
 
+  // L'écran Échanges ne conserve que les demandes encore actives.
+  // Les échanges terminés, refusés ou expirés ne polluent plus la liste.
   const visibleTrades = trades
+    .filter((trade) => getTradeStatus(trade) === 'pending')
     .filter((trade) => {
       if (activeTab === 'incoming') {
         return trade.recipient_id === currentUserId;
@@ -608,7 +614,7 @@ export function TradesView({
     setSelectedPlayer('');
     setRecipientInventory([]);
     resetDraft();
-    router.refresh();
+    
   }
 
   async function counterOffer(trade: Trade) {
@@ -642,7 +648,7 @@ export function TradesView({
     setMessage('Ta contre-offre a bien été envoyée !');
     setActiveTradeId(null);
     resetDraft();
-    router.refresh();
+    
   }
 
   async function acceptTrade(trade: Trade) {
@@ -658,14 +664,14 @@ export function TradesView({
 
     if (error) {
       setErrorMessage(error.message);
-      router.refresh();
+      
       return;
     }
 
     setMessage(
       'Échange accepté ! Les cartes et les pièces ont été transférées.'
     );
-    router.refresh();
+    
   }
 
   async function declineTrade(trade: Trade) {
@@ -681,12 +687,12 @@ export function TradesView({
 
     if (error) {
       setErrorMessage(error.message);
-      router.refresh();
+      
       return;
     }
 
     setMessage('La demande a été refusée.');
-    router.refresh();
+    
   }
 
   function renderDraftEditor(
@@ -1490,7 +1496,7 @@ export function TradesView({
               ? 'Demandes reçues'
               : activeTab === 'outgoing'
                 ? 'Demandes envoyées'
-                : 'Historique des échanges'}
+                : 'Toutes les demandes'}
           </h2>
         </div>
 
