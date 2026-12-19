@@ -225,7 +225,7 @@ export function HomeDailyShop({
         <div className="home-shop-energy-bar">
           <span
             style={{
-              width: `${maxEnergy > 0 ? (energy / maxEnergy) * 100 : 0}%`,
+              width: `${maxEnergy > 0 ? Math.min(100, (energy / maxEnergy) * 100) : 0}%`,
             }}
           />
         </div>
