@@ -2,7 +2,6 @@
 'use client';
 
 import { useState } from 'react';
-import { useRouter } from 'next/navigation';
 import {
   Snowflake,
   Sparkles,
@@ -31,8 +30,6 @@ export function ChristmasQuests({
   initialQuests: Quest[];
   initialSnowflakes: number;
 }) {
-  const router = useRouter();
-
   const [quests, setQuests] = useState(initialQuests);
   const [snowflakes, setSnowflakes] = useState(initialSnowflakes);
   const [loadingId, setLoadingId] = useState<string | null>(null);
@@ -85,8 +82,6 @@ export function ChristmasQuests({
     setSuccess(`Bravo ! Tu as gagné ${awarded} flocons.`);
 
     setLoadingId(null);
-
-    router.refresh();
   }
 
   return (

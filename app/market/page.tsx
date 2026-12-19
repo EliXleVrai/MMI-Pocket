@@ -2,6 +2,7 @@
 import { createClient } from '@/lib/supabase/server';
 import { redirect } from 'next/navigation';
 import { MarketView } from '@/components/market-view';
+import Link from 'next/link';
 
 export default async function MarketPage() {
   const supabase = await createClient();
@@ -168,7 +169,7 @@ export default async function MarketPage() {
           justifyContent: 'flex-end',
         }}
       >
-        <a
+        <Link
           href="/market/favoris"
           style={{
             display: 'inline-flex',
@@ -184,7 +185,7 @@ export default async function MarketPage() {
           }}
         >
           ★ Mes favoris
-        </a>
+        </Link>
       </div>
 
       <MarketView
