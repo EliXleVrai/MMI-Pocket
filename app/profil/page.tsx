@@ -16,22 +16,11 @@ export default async function ProfilePage() {
     redirect('/login');
   }
 
-  const [
-    { data: profile },
-    { data: wallet },
-  ] = await Promise.all([
-    supabase
-      .from('profiles')
-      .select('*')
-      .eq('id', user.id)
-      .single(),
-
-    supabase
-      .from('player_wallets')
-      .select('coins, energy, max_energy')
-      .eq('user_id', user.id)
-      .maybeSingle(),
-  ]);
+  const { data: profile } = await supabase
+    .from('profiles')
+    .select('*')
+    .eq('id', user.id)
+    .single();
 
   if (!profile?.username) {
     redirect('/choisir-pseudo');
@@ -102,19 +91,6 @@ export default async function ProfilePage() {
         </p>
       </section>
 
-      <section className="profile-card">
-        <h2>Portefeuille</h2>
-
-        <div className="profile-wallet">
-          <p>🪙 Pièces</p>
-          <strong>{wallet?.coins ?? 0}</strong>
-        </div>
-
-        <div className="profile-wallet">
-          <p>⚡ Énergie</p>
-          <strong>{wallet?.energy ?? 0}</strong>
-        </div>
-      </section>
 
       <section className="profile-card">
         <h2>Modifier mon profil</h2>
