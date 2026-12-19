@@ -150,7 +150,9 @@ export function HomeEnergyDisplay({
 
         <small>
           {energy >= maxEnergy
-            ? 'Énergie maximale'
+            ? energy > maxEnergy
+              ? 'Énergie bonus disponible'
+              : 'Énergie maximale'
             : countdown
               ? `Prochaine énergie dans ${countdown}`
               : 'Calcul de la recharge...'}
