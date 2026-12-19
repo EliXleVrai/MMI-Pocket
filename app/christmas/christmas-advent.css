@@ -470,3 +470,31 @@
     justify-content: center;
   }
 }
+
+
+/* Récompenses boosters désormais stockées dans l'inventaire */
+.christmas-advent-booster-notice {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 16px 0;
+  padding: 14px 16px;
+  border: 1px solid rgba(47, 145, 83, .3);
+  border-radius: 12px;
+  background: rgba(47, 145, 83, .08);
+}
+
+.christmas-advent-booster-notice p {
+  margin: 0;
+}
+
+.christmas-advent-booster-notice a {
+  width: fit-content;
+  color: var(--green-text, #27834b);
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.christmas-advent-booster-notice a:hover {
+  text-decoration: underline;
+}
