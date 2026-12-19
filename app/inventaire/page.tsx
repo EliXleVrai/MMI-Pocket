@@ -33,7 +33,7 @@ type WonCard = {
   id: string;
   name: string;
   description: string | null;
-  rarity: string;
+  rarity: 'common' | 'uncommon' | 'rare' | 'epic' | 'legendary' | 'mythic' | 'divine' | 'festive' | 'spooky';
   image_url: string | null;
   card_number: number | null;
   image_position_x?: number;
@@ -112,6 +112,8 @@ export default function InventoryPage() {
 
   useEffect(() => {
     void loadInventory();
+    // Le chargement initial ne dépend pas des états de rendu.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   async function openBooster(item: InventoryBooster) {
@@ -242,8 +244,6 @@ export default function InventoryPage() {
       </section>
 
       {notice && !opening && <p className="inventory-success">{notice}</p>}
-      {error && !loading && <p className="inventory-message inventory-error">{error}</p>}
-
       {opening && (
         <div className="inventory-opening-overlay" role="dialog" aria-modal="true" aria-label="Résultat du booster">
           <section className="inventory-opening-panel">
