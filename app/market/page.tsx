@@ -59,7 +59,8 @@ export default async function MarketPage() {
           name,
           image_url,
           rarity,
-          card_number
+          card_number,
+          buyback_price
         )
       `)
       .eq('user_id', user.id)
