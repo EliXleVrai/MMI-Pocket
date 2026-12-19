@@ -418,7 +418,9 @@ export default function BoostersPage() {
             <strong>{energy} / {maxEnergy}</strong>
             <small>
               {energy >= maxEnergy
-                ? 'Énergie maximale'
+                ? energy > maxEnergy
+                  ? 'Énergie bonus disponible'
+                  : 'Énergie maximale'
                 : energyCountdown
                   ? `Prochaine énergie dans ${energyCountdown}`
                   : 'Recharge en cours...'}
