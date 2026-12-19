@@ -232,7 +232,7 @@ export default function InventoryPage() {
             <article className="inventory-wallet-card energy">
               <span className="inventory-wallet-icon"><Zap size={22} /></span>
               <div><small>Énergie</small><strong>{wallet ? `${wallet.energy} / ${wallet.max_energy}` : '—'}</strong></div>
-              <span className="inventory-wallet-decoration" aria-hidden="true">❄</span>
+              <span className="inventory-wallet-decoration" aria-hidden="true">⚡</span>
             </article>
           </section>
 
