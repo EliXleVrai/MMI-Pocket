@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import { createClient } from '@/lib/supabase/client';
 
-type Deck = { id: string; name: string; slot: number };
+type Deck = { id: string; name: string; slot: number; totalCards: number; characters: number; unconfigured: number; inactive: number; ready: boolean };
 type MatchPlayer = {
   seat: number;
   user_id: string | null;
@@ -43,8 +43,11 @@ export function CombatArena() {
   async function loadData() {
     setLoading(true);
     setError('');
-    const [deckResult, matchResult] = await Promise.all([
+    const [deckResult, entriesResult, cardsResult, definitionsResult, matchResult] = await Promise.all([
       supabase.from('battle_decks').select('id, name, slot').order('slot'),
+      supabase.from('battle_deck_cards').select('deck_id, card_id, quantity'),
+      supabase.from('cards').select('id, genre, is_active'),
+      supabase.from('battle_card_definitions').select('card_id'),
       supabase
         .from('battle_matches')
         .select('id, mode, status, turn_number, active_seat, created_at, battle_match_players(seat, user_id, is_ai, energy, hand, draw_pile)')
@@ -52,13 +55,24 @@ export function CombatArena() {
         .limit(20),
     ]);
 
-    if (deckResult.error || matchResult.error) {
-      setError(deckResult.error?.message ?? matchResult.error?.message ?? 'Chargement impossible.');
+    const failed = deckResult.error ?? entriesResult.error ?? cardsResult.error ?? definitionsResult.error ?? matchResult.error;
+    if (failed) {
+      setError(failed.message ?? 'Chargement impossible.');
       setLoading(false);
       return;
     }
 
-    const loadedDecks = (deckResult.data ?? []) as Deck[];
+    const cardById = new Map((cardsResult.data ?? []).map((card) => [card.id, card]));
+    const configuredIds = new Set((definitionsResult.data ?? []).map((item) => item.card_id));
+    const deckRows = (entriesResult.data ?? []) as { deck_id: string; card_id: string; quantity: number }[];
+    const loadedDecks: Deck[] = ((deckResult.data ?? []) as Omit<Deck, 'totalCards' | 'characters' | 'unconfigured' | 'inactive' | 'ready'>[]).map((deck) => {
+      const rows = deckRows.filter((entry) => entry.deck_id === deck.id);
+      const totalCards = rows.reduce((sum, entry) => sum + entry.quantity, 0);
+      const characters = rows.reduce((sum, entry) => sum + (cardById.get(entry.card_id)?.genre === 'Personnage' ? entry.quantity : 0), 0);
+      const unconfigured = rows.reduce((sum, entry) => sum + (configuredIds.has(entry.card_id) ? 0 : entry.quantity), 0);
+      const inactive = rows.reduce((sum, entry) => sum + (cardById.get(entry.card_id)?.is_active === false ? entry.quantity : 0), 0);
+      return { ...deck, totalCards, characters, unconfigured, inactive, ready: totalCards === 20 && characters >= 6 && unconfigured === 0 && inactive === 0 };
+    });
     setDecks(loadedDecks);
     setDeckId((current) => loadedDecks.some((deck) => deck.id === current) ? current : loadedDecks[0]?.id ?? '');
     setMatches((matchResult.data ?? []) as unknown as Match[]);
@@ -102,7 +116,7 @@ export function CombatArena() {
           <label>
             Deck à utiliser
             <select value={deckId} onChange={(event) => setDeckId(event.target.value)} disabled={!decks.length}>
-              {decks.map((deck) => <option key={deck.id} value={deck.id}>Emplacement {deck.slot} — {deck.name}</option>)}
+              {decks.map((deck) => <option key={deck.id} value={deck.id}>Emplacement {deck.slot} — {deck.name} ({deck.totalCards}/20)</option>)}
             </select>
           </label>
           <label>
@@ -112,9 +126,10 @@ export function CombatArena() {
               <option value="pvp">Joueur contre joueur</option>
             </select>
           </label>
-          <button type="button" className="button-primary" onClick={() => void createMatch()} disabled={!deckId || creating || loading}>
+          <button type="button" className="button-primary" onClick={() => void createMatch()} disabled={!decks.find((deck) => deck.id === deckId)?.ready || creating || loading}>
             {creating ? 'Préparation...' : 'Créer la partie'}
           </button>
+          {deckId && !decks.find((deck) => deck.id === deckId)?.ready && <p className="combat-arena-validation">Deck non prêt : il faut 20 cartes, au moins 6 personnages, aucune carte inactive et toutes les cartes configurées.</p>}
         </div>
       </div>
 
