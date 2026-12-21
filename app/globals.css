@@ -11104,3 +11104,5 @@ h1 span {
 .combat-arena-match-stats span{padding:6px 9px;border-radius:8px;background:var(--paper-soft);color:var(--ink-soft);font-size:10px;font-weight:700}
 .combat-arena>.combat-info-note{margin:0;color:var(--muted);font-size:11px;line-height:1.7}
 @media(max-width:760px){.combat-arena-controls{grid-template-columns:1fr}.combat-arena-controls .button-primary{width:100%;justify-content:center}.combat-arena-create{padding:17px}.combat-arena-list-head{align-items:center}}
+
+.combat-arena-validation{grid-column:1/-1;margin:0;color:var(--warning);font-size:11px;line-height:1.6}
