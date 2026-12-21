@@ -20,6 +20,7 @@ import {
   Shield,
   Newspaper,
   Snowflake,
+  Swords,
 } from 'lucide-react';
 
 import { createClient } from '@/lib/supabase/client';
@@ -121,18 +122,18 @@ export function Sidebar() {
         pathname === '/login' ? 'sidebar-login-hidden' : ''
       }`}
     >
-      <Link href="/" className="brand">
-        <span className="brand-mark">
+      <Link href='/' className='brand'>
+        <span className='brand-mark'>
           <Aperture size={22} />
         </span>
 
         <span>
-          MMI<span className="brand-light">Pocket</span>
+          MMI<span className='brand-light'>Pocket</span>
           <small>PROMO 2026 — 2029</small>
         </span>
       </Link>
 
-      <div className="nav-caption">JOUER</div>
+      <div className='nav-caption'>JOUER</div>
 
       <nav>
         {links.map(({ href, label, icon: Icon }) => (
@@ -147,39 +148,54 @@ export function Sidebar() {
             {label}
 
             {href === '/boosters' && (
-              <span className="nav-dot" />
+              <span className='nav-dot' />
             )}
           </Link>
         ))}
 
-        <div className="nav-caption">NOËL 2026</div>
-        
-          <Link
-            href="/christmas/quetes"
-            className={`nav-link ${
-              pathname === '/christmas/quetes' ? 'active' : ''
-            }`}
-          >
-            <Sparkles size={18} />
-            Quêtes de Noël
-          </Link>
-          
-          <Link
-            href="/christmas/classement"
-            className={`nav-link ${
-              pathname === '/christmas/classement' ? 'active' : ''
-            }`}
-          >
-            <Snowflake size={18} />
-            Classement Flocon
-          </Link>
-        
         {isAdmin && (
           <>
-            <div className="nav-caption">ADMINISTRATION</div>
+            <div className='nav-caption'>COMBAT</div>
+            <Link
+              href='/combat'
+              className={`nav-link ${
+                pathname.startsWith('/combat') ? 'active' : ''
+              }`}
+            >
+              <Swords size={18} />
+              Système de combat
+            </Link>
+          </>
+        )}
+
+        <div className='nav-caption'>NOËL 2026</div>
+
+        <Link
+          href='/christmas/quetes'
+          className={`nav-link ${
+            pathname === '/christmas/quetes' ? 'active' : ''
+          }`}
+        >
+          <Sparkles size={18} />
+          Quêtes de Noël
+        </Link>
+
+        <Link
+          href='/christmas/classement'
+          className={`nav-link ${
+            pathname === '/christmas/classement' ? 'active' : ''
+          }`}
+        >
+          <Snowflake size={18} />
+          Classement Flocon
+        </Link>
+
+        {isAdmin && (
+          <>
+            <div className='nav-caption'>ADMINISTRATION</div>
 
             <Link
-              href="/admin"
+              href='/admin'
               className={`nav-link ${
                 pathname.startsWith('/admin') ? 'active' : ''
               }`}
@@ -191,16 +207,16 @@ export function Sidebar() {
         )}
       </nav>
 
-      <div className="sidebar-bottom">
-        <Link href="/profil" className="profile-link">
-          <span className="avatar">
+      <div className='sidebar-bottom'>
+        <Link href='/profil' className='profile-link'>
+          <span className='avatar'>
             {loading ? (
               <UserRound size={17} />
             ) : profile?.avatar_url ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img
                 src={profile.avatar_url}
-                alt="Photo de profil"
+                alt='Photo de profil'
                 style={{
                   width: '100%',
                   height: '100%',
@@ -214,10 +230,7 @@ export function Sidebar() {
           </span>
 
           <span>
-            <b>
-              {loading ? 'Chargement...' : displayName}
-            </b>
-
+            <b>{loading ? 'Chargement...' : displayName}</b>
             <small>
               {loading
                 ? ' '
@@ -232,9 +245,9 @@ export function Sidebar() {
 
         {user && (
           <button
-            type="button"
+            type='button'
             onClick={logout}
-            className="logout-button"
+            className='logout-button'
           >
             <LogOut size={16} />
             Déconnexion
