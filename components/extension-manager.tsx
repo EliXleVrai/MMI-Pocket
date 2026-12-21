@@ -12,9 +12,6 @@ type Extension = {
   cover_url: string | null;
   is_active: boolean;
   created_at: string;
-  image_position_x: number;
-  image_position_y: number;
-  image_zoom: number;
 };
 
 export function ExtensionManager() {
@@ -27,10 +24,6 @@ export function ExtensionManager() {
   const [imageUrl, setImageUrl] = useState('');
   const [imageFile, setImageFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState('');
-
-  const [imagePositionX, setImagePositionX] = useState(50);
-  const [imagePositionY, setImagePositionY] = useState(50);
-  const [imageZoom, setImageZoom] = useState(1);
 
   const [editingId, setEditingId] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -57,7 +50,7 @@ export function ExtensionManager() {
     const { data, error: fetchError } = await supabase
       .from('extensions')
       .select(
-        'id, name, slug, description, cover_url, is_active, created_at, image_position_x, image_position_y, image_zoom'
+        'id, name, slug, description, cover_url, is_active, created_at'
       )
       .order('created_at', { ascending: false });
 
@@ -123,10 +116,6 @@ export function ExtensionManager() {
     setDescription(extension.description ?? '');
     setImageUrl(extension.cover_url ?? '');
     setImageFile(null);
-
-    setImagePositionX(extension.image_position_x ?? 50);
-    setImagePositionY(extension.image_position_y ?? 50);
-    setImageZoom(extension.image_zoom ?? 1);
 
     setError('');
     setMessage('');
@@ -227,9 +216,6 @@ export function ExtensionManager() {
         slug,
         description: description.trim() || null,
         cover_url: coverUrl,
-        image_position_x: imagePositionX,
-        image_position_y: imagePositionY,
-        image_zoom: imageZoom,
       };
 
       if (editingId) {
@@ -411,65 +397,6 @@ export function ExtensionManager() {
 
           {previewUrl && (
             <>
-              <div className="card-image-adjustments">
-                <h4>Réglage de l&apos;image</h4>
-
-                <label>
-                  Position horizontale : {imagePositionX} %
-                </label>
-
-                <input
-                  type="range"
-                  min="0"
-                  max="100"
-                  value={imagePositionX}
-                  onChange={(event) =>
-                    setImagePositionX(Number(event.target.value))
-                  }
-                />
-
-                <label>
-                  Position verticale : {imagePositionY} %
-                </label>
-
-                <input
-                  type="range"
-                  min="0"
-                  max="100"
-                  value={imagePositionY}
-                  onChange={(event) =>
-                    setImagePositionY(Number(event.target.value))
-                  }
-                />
-
-                <label>
-                  Zoom : {imageZoom.toFixed(2)}x
-                </label>
-
-                <input
-                  type="range"
-                  min="1"
-                  max="3"
-                  step="0.05"
-                  value={imageZoom}
-                  onChange={(event) =>
-                    setImageZoom(Number(event.target.value))
-                  }
-                />
-
-                <button
-                  type="button"
-                  className="secondary-button"
-                  onClick={() => {
-                    setImagePositionX(50);
-                    setImagePositionY(50);
-                    setImageZoom(1);
-                  }}
-                >
-                  Réinitialiser le cadrage
-                </button>
-              </div>
-
               <div className="card-image-preview">
                 <p>Aperçu de la couverture</p>
 
@@ -477,11 +404,7 @@ export function ExtensionManager() {
                 <img
                   src={previewUrl}
                   alt="Aperçu de la couverture"
-                  style={{
-                    objectFit: 'cover',
-                    objectPosition: `${imagePositionX}% ${imagePositionY}%`,
-                    transform: `scale(${imageZoom})`,
-                  }}
+                  style={{ objectFit: 'cover' }}
                 />
               </div>
             </>
@@ -531,10 +454,6 @@ export function ExtensionManager() {
                   src={extension.cover_url}
                   alt={extension.name}
                   className="admin-extension-thumbnail"
-                  style={{
-                    objectPosition: `${extension.image_position_x ?? 50}% ${extension.image_position_y ?? 50}%`,
-                    transform: `scale(${extension.image_zoom ?? 1})`,
-                  }}
                 />
               ) : (
                 <div className="admin-extension-placeholder">MMI</div>

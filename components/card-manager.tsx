@@ -28,9 +28,6 @@ type Card = {
   extension_id: string;
   is_active: boolean;
   buyback_price: number;
-  image_position_x: number;
-  image_position_y: number;
-  image_zoom: number;
 };
 
 type Extension = {
@@ -61,10 +58,6 @@ export function CardManager() {
   const [imageFile, setImageFile] = useState<File | null>(null);
   const [buybackPrice, setBuybackPrice] = useState('0');
 
-  const [imagePositionX, setImagePositionX] = useState(50);
-  const [imagePositionY, setImagePositionY] = useState(50);
-  const [imageZoom, setImageZoom] = useState(1);
-
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
 
@@ -76,7 +69,7 @@ export function CardManager() {
       supabase
         .from('cards')
         .select(
-          'id, name, description, image_url, rarity, genre, card_number, extension_id, is_active, buyback_price, image_position_x, image_position_y, image_zoom'
+          'id, name, description, image_url, rarity, genre, card_number, extension_id, is_active, buyback_price'
         )
         .order('created_at', { ascending: false }),
 
@@ -180,10 +173,6 @@ export function CardManager() {
     setImageUrl(card.image_url ?? '');
     setImageFile(null);
     setBuybackPrice(String(card.buyback_price ?? 0));
-
-    setImagePositionX(card.image_position_x ?? 50);
-    setImagePositionY(card.image_position_y ?? 50);
-    setImageZoom(card.image_zoom ?? 1);
 
     setError('');
     setMessage('');
@@ -343,9 +332,6 @@ export function CardManager() {
         card_number: parsedCardNumber,
         image_url: finalImageUrl,
         buyback_price: Math.floor(parsedBuybackPrice),
-        image_position_x: imagePositionX,
-        image_position_y: imagePositionY,
-        image_zoom: imageZoom,
       })
       .eq('id', editingCard.id);
 
@@ -638,65 +624,6 @@ export function CardManager() {
 
           {previewUrl && (
             <>
-              <div className="card-image-adjustments">
-                <h4>Réglage de l&apos;image</h4>
-
-                <label>
-                  Position horizontale : {imagePositionX} %
-                </label>
-
-                <input
-                  type="range"
-                  min="0"
-                  max="100"
-                  value={imagePositionX}
-                  onChange={(e) =>
-                    setImagePositionX(Number(e.target.value))
-                  }
-                />
-
-                <label>
-                  Position verticale : {imagePositionY} %
-                </label>
-
-                <input
-                  type="range"
-                  min="0"
-                  max="100"
-                  value={imagePositionY}
-                  onChange={(e) =>
-                    setImagePositionY(Number(e.target.value))
-                  }
-                />
-
-                <label>
-                  Zoom : {imageZoom.toFixed(2)}x
-                </label>
-
-                <input
-                  type="range"
-                  min="1"
-                  max="3"
-                  step="0.05"
-                  value={imageZoom}
-                  onChange={(e) =>
-                    setImageZoom(Number(e.target.value))
-                  }
-                />
-
-                <button
-                  type="button"
-                  className="secondary-button"
-                  onClick={() => {
-                    setImagePositionX(50);
-                    setImagePositionY(50);
-                    setImageZoom(1);
-                  }}
-                >
-                  Réinitialiser le cadrage
-                </button>
-              </div>
-
               <div className="card-image-preview">
                 <p>Aperçu de l&apos;image</p>
 
@@ -704,11 +631,7 @@ export function CardManager() {
                 <img
                   src={previewUrl}
                   alt="Aperçu de la carte"
-                  style={{
-                    objectFit: 'cover',
-                    objectPosition: `${imagePositionX}% ${imagePositionY}%`,
-                    transform: `scale(${imageZoom})`,
-                  }}
+                  style={{ objectFit: 'cover' }}
                 />
               </div>
             </>
@@ -768,10 +691,6 @@ export function CardManager() {
                       src={card.image_url}
                       alt={card.name}
                       className="admin-card-thumbnail"
-                      style={{
-                        objectPosition: `${card.image_position_x ?? 50}% ${card.image_position_y ?? 50}%`,
-                        transform: `scale(${card.image_zoom ?? 1})`,
-                      }}
                     />
                   ) : (
                     <div className="admin-card-placeholder">MMI</div>
