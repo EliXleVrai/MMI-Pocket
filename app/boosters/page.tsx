@@ -108,7 +108,7 @@ export default function BoostersPage() {
               energy_cost,
               cards_per_pack,
               extension_id,
-              image_url,
+              image_url
             `)
             .eq('is_active', true)
             .order('name'),
@@ -118,7 +118,7 @@ export default function BoostersPage() {
             .select(`
               id,
               name,
-              cover_url,
+              cover_url
             `)
             .eq('is_active', true),
 
