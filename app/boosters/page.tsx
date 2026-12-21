@@ -12,18 +12,12 @@ type Booster = {
   cards_per_pack: number;
   extension_id: string;
   image_url: string | null;
-  image_position_x: number;
-  image_position_y: number;
-  image_zoom: number;
 };
 
 type Extension = {
   id: string;
   name: string;
   cover_url: string | null;
-  image_position_x: number;
-  image_position_y: number;
-  image_zoom: number;
 };
 
 type WonCard = {
@@ -31,9 +25,6 @@ type WonCard = {
   name: string;
   description: string | null;
   image_url: string | null;
-  image_position_x: number;
-  image_position_y: number;
-  image_zoom: number;
   rarity:
     | 'common'
     | 'uncommon'
@@ -118,9 +109,6 @@ export default function BoostersPage() {
               cards_per_pack,
               extension_id,
               image_url,
-              image_position_x,
-              image_position_y,
-              image_zoom
             `)
             .eq('is_active', true)
             .order('name'),
@@ -131,9 +119,6 @@ export default function BoostersPage() {
               id,
               name,
               cover_url,
-              image_position_x,
-              image_position_y,
-              image_zoom
             `)
             .eq('is_active', true),
 
@@ -248,38 +233,6 @@ export default function BoostersPage() {
     }
 
     const opening = data as OpeningResult;
-
-    // Récupération du cadrage enregistré pour chaque carte
-    const cardIds = opening.cards.map((card) => card.id);
-
-    if (cardIds.length > 0) {
-      const { data: framingRows, error: framingError } = await supabase
-        .from('cards')
-        .select('id, image_position_x, image_position_y, image_zoom')
-        .in('id', cardIds);
-
-      if (framingError) {
-        console.error(
-          'Erreur récupération cadrage des cartes :',
-          framingError
-        );
-      }
-
-      const framingMap = new Map(
-        (framingRows ?? []).map((card) => [card.id, card])
-      );
-
-      opening.cards = opening.cards.map((card) => {
-        const framing = framingMap.get(card.id);
-
-        return {
-          ...card,
-          image_position_x: framing?.image_position_x ?? 50,
-          image_position_y: framing?.image_position_y ?? 50,
-          image_zoom: framing?.image_zoom ?? 1,
-        };
-      });
-    }
 
     // Les cartes les plus rares apparaissent en dernier
     opening.cards.sort(
@@ -460,18 +413,6 @@ export default function BoostersPage() {
                 const productImage =
                   booster.image_url || extension?.cover_url;
 
-                const positionX = booster.image_url
-                  ? booster.image_position_x
-                  : extension?.image_position_x ?? 50;
-
-                const positionY = booster.image_url
-                  ? booster.image_position_y
-                  : extension?.image_position_y ?? 50;
-
-                const zoom = booster.image_url
-                  ? booster.image_zoom
-                  : extension?.image_zoom ?? 1;
-
                 return (
                   <article className="booster-product" key={booster.id}>
                     <div className="booster-product-image">
@@ -484,10 +425,6 @@ export default function BoostersPage() {
                               : extension?.name ?? booster.name
                           }
                           draggable={false}
-                          style={{
-                            objectPosition: `${positionX ?? 50}% ${positionY ?? 50}%`,
-                            transform: `scale(${zoom ?? 1})`,
-                          }}
                         />
                       ) : (
                         <span>🎴</span>
@@ -619,10 +556,6 @@ export default function BoostersPage() {
                         src={currentCard.image_url}
                         alt={currentCard.name}
                         draggable={false}
-                        style={{
-                          objectPosition: `${currentCard.image_position_x ?? 50}% ${currentCard.image_position_y ?? 50}%`,
-                          transform: `scale(${currentCard.image_zoom ?? 1})`,
-                        }}
                       />
                     ) : (
                       <span>🃏</span>
@@ -715,10 +648,6 @@ export default function BoostersPage() {
                         src={card.image_url}
                         alt={card.name}
                         draggable={false}
-                        style={{
-                          objectPosition: `${card.image_position_x ?? 50}% ${card.image_position_y ?? 50}%`,
-                          transform: `scale(${card.image_zoom ?? 1})`,
-                        }}
                       />
                     ) : (
                       <span>🃏</span>
