@@ -372,6 +372,7 @@ export function CombatDeckBuilder() {
               <span>Terrains <b>{composition.Terrain}/3</b></span>
               <span>Objets <b>{composition.Objet}/9</b></span>
             </div>
+            <p className="combat-deck-rules-note">À 20 cartes, ces plafonds donnent forcément 8–9 personnages, 2–3 terrains et 8–9 objets. Les doublons d’objets et de terrains restent autorisés en amical / IA selon ta collection.</p>
           </div>
 
           <div className="combat-deck-columns">
@@ -443,6 +444,7 @@ export function CombatDeckBuilder() {
 
               <div className="combat-deck-validation">
                 <h4>Validation</h4>
+                <small className="combat-deck-ultimate-note">La carte ultime est équipée séparément du deck de 20 cartes ; son type devra être identifié dans les données de cartes avant de l’ajouter ici.</small>
                 <p className={isComplete ? 'valid' : ''}>{isComplete ? '✓' : '○'} 20 cartes dans le deck</p>
                 <p className={composition.Personnage <= 9 ? 'valid' : 'invalid'}> {composition.Personnage <= 9 ? '✓' : '✕'} Maximum 9 personnages, sans doublons</p>
                 <p className={composition.Terrain <= 3 ? 'valid' : 'invalid'}>{composition.Terrain <= 3 ? '✓' : '✕'} Maximum 3 terrains</p>
