@@ -19,6 +19,7 @@ type Definition = {
   defense: number | null;
   energy_cost: number;
   move_cost: number | null;
+  effect_data: Record<string, unknown>;
 };
 
 type Skill = {
@@ -97,6 +98,7 @@ export function CombatAdmin() {
   const [defense, setDefense] = useState('1');
   const [energyCost, setEnergyCost] = useState('2');
   const [moveCost, setMoveCost] = useState('1');
+  const [effectData, setEffectData] = useState('{}');
   const [skillSlotOne, setSkillSlotOne] = useState('');
   const [skillSlotTwo, setSkillSlotTwo] = useState('');
 
@@ -125,7 +127,7 @@ export function CombatAdmin() {
           .order('name'),
         supabase
           .from('battle_card_definitions')
-          .select('card_id, max_hp, attack, defense, energy_cost, move_cost'),
+          .select('card_id, max_hp, attack, defense, energy_cost, move_cost, effect_data'),
         supabase
           .from('battle_skills')
           .select('id, name, description, category, energy_cost, cooldown_turns, target_config, effects, activation_conditions, is_active')
@@ -182,6 +184,7 @@ export function CombatAdmin() {
     setDefense(String(definition?.defense ?? 1));
     setEnergyCost(String(definition?.energy_cost ?? 2));
     setMoveCost(String(definition?.move_cost ?? 1));
+    setEffectData(JSON.stringify(definition?.effect_data ?? {}, null, 2));
 
     const links = cardSkills
       .filter((link) => link.card_id === selectedCard.id)
@@ -214,8 +217,13 @@ export function CombatAdmin() {
         defense: isCharacter ? toInteger(defense, 'La défense') : null,
         energy_cost: toInteger(energyCost, 'Le coût énergétique'),
         move_cost: isCharacter ? toInteger(moveCost, 'Le coût de déplacement') : null,
+        effect_data: parseJson(effectData, 'Données d’effet'),
         updated_at: new Date().toISOString(),
       };
+
+      if (!definition.effect_data || typeof definition.effect_data !== 'object' || Array.isArray(definition.effect_data)) {
+        throw new Error('Les données d’effet doivent être un objet JSON.');
+      }
 
       const { error: saveError } = await supabase
         .from('battle_card_definitions')
@@ -230,10 +238,9 @@ export function CombatAdmin() {
 
       if (deleteError) throw deleteError;
 
-      const associations = [
-        skillSlotOne ? { card_id: selectedCard.id, skill_id: skillSlotOne, slot: 1 } : null,
-        skillSlotTwo ? { card_id: selectedCard.id, skill_id: skillSlotTwo, slot: 2 } : null,
-      ].filter(Boolean);
+      const associations: CardSkill[] = [];
+      if (skillSlotOne) associations.push({ card_id: selectedCard.id, skill_id: skillSlotOne, slot: 1 });
+      if (skillSlotTwo) associations.push({ card_id: selectedCard.id, skill_id: skillSlotTwo, slot: 2 });
 
       if (associations.length) {
         const { error: linkError } = await supabase
@@ -298,12 +305,18 @@ export function CombatAdmin() {
         throw new Error('Les conditions doivent être un tableau JSON.');
       }
 
-      const query = editingSkillId
-        ? supabase.from('battle_skills').update(payload).eq('id', editingSkillId)
-        : supabase.from('battle_skills').insert(payload);
-
-      const { error: saveError } = await query;
-      if (saveError) throw saveError;
+      if (editingSkillId) {
+        const { error: saveError } = await supabase
+          .from('battle_skills')
+          .update(payload)
+          .eq('id', editingSkillId);
+        if (saveError) throw saveError;
+      } else {
+        const { error: saveError } = await supabase
+          .from('battle_skills')
+          .insert(payload);
+        if (saveError) throw saveError;
+      }
 
       setMessage(editingSkillId ? 'Compétence modifiée.' : 'Compétence créée.');
       resetSkillForm();
@@ -429,6 +442,16 @@ export function CombatAdmin() {
 
               <label className="combat-single-field">Coût énergétique
                 <input type="number" min="0" step="1" value={energyCost} onChange={(e) => setEnergyCost(e.target.value)} required />
+              </label>
+
+              <label>Données d’effet complémentaires (JSON)
+                <textarea
+                  className="combat-json-input"
+                  rows={5}
+                  spellCheck={false}
+                  value={effectData}
+                  onChange={(e) => setEffectData(e.target.value)}
+                />
               </label>
 
               <div className="combat-skill-assignment">
