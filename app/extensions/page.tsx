@@ -10,9 +10,6 @@ type Extension = {
   slug: string;
   description: string | null;
   cover_url: string | null;
-  image_position_x: number;
-  image_position_y: number;
-  image_zoom: number;
 };
 
 export default async function ExtensionsPage() {
@@ -43,10 +40,7 @@ export default async function ExtensionsPage() {
         name,
         slug,
         description,
-        cover_url,
-        image_position_x,
-        image_position_y,
-        image_zoom
+        cover_url
       `)
       .eq('is_active', true)
       .order('created_at', { ascending: true }),
@@ -236,10 +230,6 @@ export default async function ExtensionsPage() {
                   <img
                     src={extension.cover_url}
                     alt={extension.name}
-                    style={{
-                      objectPosition: `${extension.image_position_x ?? 50}% ${extension.image_position_y ?? 50}%`,
-                      transform: `scale(${extension.image_zoom ?? 1})`,
-                    }}
                   />
                 ) : (
                   <div className="extension-cover-placeholder">
