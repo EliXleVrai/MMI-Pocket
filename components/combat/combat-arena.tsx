@@ -84,7 +84,7 @@ export function CombatArena() {
     setBusy(true);setError('');setMessage('');
     const {error:actionError}=await supabase.rpc('perform_battle_action',{p_match_id:selectedMatchId,p_action:action,p_payload:payload});
     if(actionError)setError(actionError.message);
-    else {setMessage('Action effectuée.');await loadMatch(selectedMatchId);await loadData(true);}
+    else {setMessage(action==='end_turn' && selectedMatch?.mode==='ai' ? 'Tour terminé : l’IA a invoqué et attaqué selon les possibilités de son deck.' : 'Action effectuée.');await loadMatch(selectedMatchId);await loadData(true);}
     setBusy(false);
   }
 
@@ -162,7 +162,7 @@ export function CombatArena() {
       <div className="combat-hand"><h3>Ta main</h3><div className="combat-hand-cards">{handCards.map(c=><button type="button" key={c.id} className={`combat-hand-card ${selectedCardId===c.id?'selected':''}`} onClick={()=>setSelectedCardId(c.id)} disabled={busy||selectedMatch.status!=='active'||selectedMatch.active_seat!==1}><b>{c.snapshot.name}</b><span>{c.snapshot.genre} · {c.snapshot.energy_cost} énergie</span></button>)}</div>
         {selectedCardId&&<div className="combat-summon-controls"><span>Placer {cardMap.get(selectedCardId)?.snapshot.name} :</span>{(['front','back'] as const).map(row=>[1,2,3].map(col=><button type="button" className="button-secondary" key={row+col} disabled={busy||units.some(u=>u.owner_seat===1&&u.row_position===row&&u.column_position===col)} onClick={()=>void summon(selectedCardId,row,col)}>{row==='front'?'Avant':'Arrière'} {col}</button>))}</div>}
       </div>
-      <p className="combat-info-note">Sélectionne un personnage allié puis une case vide pour le déplacer, ou un ennemi pour l’attaquer. La deuxième ligne ennemie reste protégée tant que sa première ligne contient un personnage.</p>
+      <p className="combat-info-note">Sélectionne un personnage allié puis une case vide pour le déplacer, ou un ennemi pour l’attaquer. La deuxième ligne ennemie reste protégée tant que sa première ligne contient un personnage. En mode IA, l’adversaire joue automatiquement après ton tour.</p>
     </div>}
   </section>;
 }
