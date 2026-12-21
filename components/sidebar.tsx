@@ -154,10 +154,13 @@ export function Sidebar() {
         ))}
 
         {isAdmin && (
-          <Link href='/deck' className={`nav-link ${pathname === '/deck' ? 'active' : ''}`}>
-            <Swords size={18} />
-            Deck
-          </Link>
+          <>
+            <div className='nav-caption'>COMBAT</div>
+            <Link href='/deck' className={`nav-link ${pathname === '/deck' ? 'active' : ''}`}>
+              <Swords size={18} />
+              Deck
+            </Link>
+          </>
         )}
 
         <div className='nav-caption'>NOËL 2026</div>

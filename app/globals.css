@@ -11065,7 +11065,10 @@ h1 span {
 .deck-category-tabs button span{display:grid;place-items:center;min-width:18px;height:18px;padding:0 4px;border-radius:20px;background:#e9eee2;color:var(--muted);font-size:8px}
 .deck-card-search{width:100%;min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:10px;outline:none;background:var(--bg);color:var(--ink);font-size:11px}
 .deck-card-search:focus{border-color:#9cbd6c;box-shadow:0 0 0 3px #a8cc7022}
-.deck-card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(142px,1fr));gap:10px}
+.deck-card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(142px,1fr));gap:10px;max-height:460px;overflow-y:auto;overscroll-behavior:contain;padding:2px 6px 8px 2px;scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:#a9bd91 #edf1e8}
+.deck-card-grid::-webkit-scrollbar{width:8px}
+.deck-card-grid::-webkit-scrollbar-track{border-radius:8px;background:#edf1e8}
+.deck-card-grid::-webkit-scrollbar-thumb{border:2px solid #edf1e8;border-radius:8px;background:#a9bd91}
 .deck-card-tile{min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:12px;background:#fafbf8}
 .deck-card-tile.in-deck{border-color:#a9c77f;box-shadow:0 0 0 1px #a9c77f55}
 .deck-card-art{position:relative;display:grid;place-items:center;height:132px;overflow:hidden;background:linear-gradient(145deg,#edf1e8,#e1e8d8);color:#82966a}
@@ -11080,4 +11083,4 @@ h1 span {
 .deck-card-tile-actions button{display:grid;place-items:center;width:27px;height:27px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);font-size:16px}
 .deck-card-tile-actions button:disabled{opacity:.3;cursor:not-allowed}
 .deck-card-tile-actions b{color:var(--ink);font-size:10px;font-variant-numeric:tabular-nums}
-@media(max-width:480px){.deck-card-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.deck-card-art{height:112px}.deck-category-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.deck-card-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;max-height:430px}.deck-card-art{height:112px}.deck-category-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
