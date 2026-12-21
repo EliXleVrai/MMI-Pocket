@@ -11056,3 +11056,28 @@ h1 span {
   border-radius: 8px;
   background: #f7f8f4;
 }
+
+/* DECKS — SÉLECTEUR DE CARTES */
+.deck-card-toolbar{display:grid;gap:12px;margin:12px 0 15px}
+.deck-category-tabs{display:flex;flex-wrap:wrap;gap:6px;padding:4px;border:1px solid var(--line);border-radius:12px;background:#f5f7f1}
+.deck-category-tabs button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:34px;padding:0 10px;border:0;border-radius:8px;background:transparent;color:var(--muted);font-size:10px;font-weight:800}
+.deck-category-tabs button.active{background:var(--paper);color:var(--ink);box-shadow:var(--shadow-sm)}
+.deck-category-tabs button span{display:grid;place-items:center;min-width:18px;height:18px;padding:0 4px;border-radius:20px;background:#e9eee2;color:var(--muted);font-size:8px}
+.deck-card-search{width:100%;min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:10px;outline:none;background:var(--bg);color:var(--ink);font-size:11px}
+.deck-card-search:focus{border-color:#9cbd6c;box-shadow:0 0 0 3px #a8cc7022}
+.deck-card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(142px,1fr));gap:10px}
+.deck-card-tile{min-width:0;overflow:hidden;border:1px solid var(--line);border-radius:12px;background:#fafbf8}
+.deck-card-tile.in-deck{border-color:#a9c77f;box-shadow:0 0 0 1px #a9c77f55}
+.deck-card-art{position:relative;display:grid;place-items:center;height:132px;overflow:hidden;background:linear-gradient(145deg,#edf1e8,#e1e8d8);color:#82966a}
+.deck-card-art img{width:100%;height:100%;object-fit:cover}
+.deck-card-art>span{font-size:38px}
+.deck-card-quantity-badge{position:absolute;top:7px;right:7px;display:grid;place-items:center;min-width:27px;height:25px;padding:0 6px;border:1px solid #fff;border-radius:20px;background:#536d3c;color:#fff;font-size:10px}
+.deck-card-tile-info{display:grid;gap:4px;padding:9px 9px 7px}
+.deck-card-tile-info strong{overflow:hidden;color:var(--ink);font-size:10px;text-overflow:ellipsis;white-space:nowrap}
+.deck-card-tile-info small{color:var(--muted-light);font-size:8px}
+.deck-card-tile-info em{color:#a17b36;font-size:8px;font-style:normal}
+.deck-card-tile-actions{display:flex;align-items:center;justify-content:space-between;padding:7px 9px 9px;border-top:1px solid #edf0e9}
+.deck-card-tile-actions button{display:grid;place-items:center;width:27px;height:27px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);font-size:16px}
+.deck-card-tile-actions button:disabled{opacity:.3;cursor:not-allowed}
+.deck-card-tile-actions b{color:var(--ink);font-size:10px;font-variant-numeric:tabular-nums}
+@media(max-width:480px){.deck-card-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.deck-card-art{height:112px}.deck-category-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}

@@ -154,18 +154,10 @@ export function Sidebar() {
         ))}
 
         {isAdmin && (
-          <>
-            <div className='nav-caption'>COMBAT</div>
-            <Link
-              href='/combat'
-              className={`nav-link ${
-                pathname.startsWith('/combat') ? 'active' : ''
-              }`}
-            >
-              <Swords size={18} />
-              Système de combat
-            </Link>
-          </>
+          <Link href='/deck' className={`nav-link ${pathname === '/deck' ? 'active' : ''}`}>
+            <Swords size={18} />
+            Decks
+          </Link>
         )}
 
         <div className='nav-caption'>NOËL 2026</div>
@@ -194,14 +186,13 @@ export function Sidebar() {
           <>
             <div className='nav-caption'>ADMINISTRATION</div>
 
-            <Link
-              href='/admin'
-              className={`nav-link ${
-                pathname.startsWith('/admin') ? 'active' : ''
-              }`}
-            >
+            <Link href='/admin' className={`nav-link ${pathname.startsWith('/admin') ? 'active' : ''}`}>
               <Shield size={18} />
               Administration
+            </Link>
+            <Link href='/combat' className={`nav-link ${pathname.startsWith('/combat') ? 'active' : ''}`}>
+              <Swords size={18} />
+              Système de combat
             </Link>
           </>
         )}
