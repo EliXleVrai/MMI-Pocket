@@ -156,7 +156,7 @@ export function Sidebar() {
         {isAdmin && (
           <Link href='/deck' className={`nav-link ${pathname === '/deck' ? 'active' : ''}`}>
             <Swords size={18} />
-            Decks
+            Deck
           </Link>
         )}
 

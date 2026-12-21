@@ -85,7 +85,7 @@ export function CombatDeckBuilder() {
   const hasValidCharacterCount = hasMinimumCharacters && composition.Personnage <= 9;
   const isConfigured = deckCards.length > 0 && deckCards.length === activeEntries.length && deckCards.every((card) => card.configured);
   const isRankedCopyValid = activeEntries.every((entry) => entry.quantity === 1);
-  const isReady = isComplete && isConfigured && hasValidCharacterCount;
+  const isReady = isComplete && isConfigured && hasValidCharacterCount && composition.Terrain <= 3;
 
   async function loadData() {
     setLoading(true);
