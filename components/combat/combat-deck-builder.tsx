@@ -80,7 +80,7 @@ export function CombatDeckBuilder() {
   }, [activeEntries, cards, deckCards]);
 
   const isComplete = composition.total === 20;
-  const isConfigured = deckCards.every((card) => card.configured);
+  const isConfigured = deckCards.length > 0 && deckCards.length === activeEntries.length && deckCards.every((card) => card.configured);
   const isRankedCopyValid = activeEntries.every((entry) => entry.quantity === 1);
   const isReady = isComplete && isConfigured;
 
