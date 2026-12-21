@@ -10663,3 +10663,382 @@ h1 span {
     flex: 1;
   }
 }
+
+/* =========================================
+   COMBAT — CONSTRUCTEUR DE DECKS
+========================================= */
+.combat-deck-builder {
+  display: grid;
+  gap: 18px;
+  margin-top: 44px;
+  padding-top: 30px;
+  border-top: 1px solid var(--line);
+}
+.combat-deck-heading,
+.combat-deck-editor-head,
+.combat-deck-section-title,
+.combat-deck-progress-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+.combat-deck-heading h2 {
+  margin: 7px 0;
+  font: 800 25px var(--font-display);
+  letter-spacing: -.8px;
+}
+.combat-deck-heading p,
+.combat-deck-section-title p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.65;
+}
+.combat-deck-total {
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 30px;
+  background: var(--paper);
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.combat-deck-slots {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.combat-deck-slots button {
+  display: grid;
+  gap: 6px;
+  min-height: 82px;
+  padding: 13px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: var(--paper);
+  color: var(--ink);
+  text-align: left;
+}
+.combat-deck-slots button.active {
+  border-color: #a9c77f;
+  background: #f2f7eb;
+}
+.combat-deck-slots button:disabled {
+  opacity: .6;
+}
+.combat-deck-slots small {
+  color: var(--muted-light);
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+.combat-deck-slots strong {
+  font-size: 12px;
+}
+.combat-deck-slots span {
+  color: var(--muted);
+  font-size: 9px;
+}
+.combat-deck-empty {
+  padding: 28px;
+  border: 1px dashed var(--line);
+  border-radius: 14px;
+  text-align: center;
+}
+.combat-deck-empty h3 {
+  margin: 0 0 7px;
+  font: 800 18px var(--font-display);
+}
+.combat-deck-empty p,
+.combat-deck-empty small {
+  color: var(--muted);
+  font-size: 11px;
+}
+.combat-deck-editor-head {
+  align-items: end;
+  padding: 15px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: var(--paper);
+}
+.combat-deck-editor-head label {
+  display: grid;
+  gap: 7px;
+  width: min(100%, 360px);
+  color: var(--ink-soft);
+  font-size: 10px;
+  font-weight: 800;
+}
+.combat-deck-editor-head input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 12px;
+}
+.combat-deck-actions button {
+  min-height: 38px;
+  padding: 0 15px;
+  font-size: 11px;
+}
+.combat-deck-progress {
+  display: grid;
+  gap: 10px;
+  padding: 15px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: var(--paper);
+}
+.combat-deck-progress-top {
+  align-items: center;
+  font-size: 11px;
+}
+.combat-deck-progress-top span {
+  color: var(--muted);
+  font-size: 10px;
+}
+.combat-deck-progress-track {
+  height: 7px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #e9ede4;
+}
+.combat-deck-progress-track span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #91b765;
+  transition: width .2s ease;
+}
+.combat-deck-counters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.combat-deck-counters span {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #f5f7f1;
+  color: var(--muted);
+  font-size: 9px;
+}
+.combat-deck-counters b {
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.combat-deck-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(280px, .8fr);
+  align-items: start;
+  gap: 16px;
+}
+.combat-deck-owned,
+.combat-deck-summary {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--paper);
+  box-shadow: var(--shadow-sm);
+}
+.combat-deck-section-title {
+  margin-bottom: 15px;
+}
+.combat-deck-section-title h3,
+.combat-deck-summary h3 {
+  margin: 0 0 5px;
+  font: 800 16px var(--font-display);
+}
+.combat-deck-card-group {
+  display: grid;
+  gap: 7px;
+  margin-top: 16px;
+}
+.combat-deck-card-group h4 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: .7px;
+}
+.combat-deck-card-group h4 span {
+  display: inline-grid;
+  place-items: center;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: #f0f3eb;
+  color: var(--muted);
+  font-size: 9px;
+}
+.combat-deck-available-list,
+.combat-deck-selected-list {
+  display: grid;
+  gap: 6px;
+}
+.combat-deck-available-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px;
+  border: 1px solid #edf0e9;
+  border-radius: 10px;
+  background: #fafbf8;
+}
+.combat-deck-available-card > div:first-child,
+.combat-deck-selected-list article > div {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+.combat-deck-available-card strong,
+.combat-deck-selected-list strong {
+  overflow: hidden;
+  color: var(--ink);
+  font-size: 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.combat-deck-available-card small,
+.combat-deck-selected-list small {
+  color: var(--muted-light);
+  font-size: 9px;
+}
+.combat-deck-available-card em {
+  color: #a17b36;
+  font-size: 8px;
+  font-style: normal;
+}
+.combat-quantity-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.combat-quantity-control button {
+  display: grid;
+  place-items: center;
+  width: 27px;
+  height: 27px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 15px;
+}
+.combat-quantity-control button:disabled {
+  opacity: .35;
+  cursor: not-allowed;
+}
+.combat-quantity-control b {
+  min-width: 12px;
+  color: var(--ink);
+  font-size: 10px;
+  text-align: center;
+}
+.combat-deck-summary {
+  display: grid;
+  gap: 12px;
+}
+.combat-deck-selected-list article {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 0;
+  border-bottom: 1px solid #edf0e9;
+}
+.combat-deck-selected-list article > span {
+  color: var(--ink);
+  font-size: 10px;
+  font-weight: 800;
+}
+.combat-deck-selected-list article button {
+  padding: 5px 7px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--paper);
+  color: var(--muted);
+  font-size: 9px;
+}
+.combat-deck-empty-note {
+  margin: 4px 0;
+  color: var(--muted-light);
+  font-size: 10px;
+}
+.combat-deck-validation {
+  display: grid;
+  gap: 7px;
+  margin-top: 5px;
+  padding-top: 13px;
+  border-top: 1px solid var(--line);
+}
+.combat-deck-validation h4 {
+  margin: 0 0 3px;
+  font-size: 11px;
+}
+.combat-deck-validation p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 9px;
+}
+.combat-deck-validation p.valid {
+  color: #60873a;
+}
+.combat-deck-validation p.invalid {
+  color: #b34d43;
+}
+.combat-deck-ready,
+.combat-deck-draft {
+  margin-top: 5px;
+  padding: 10px;
+  border-radius: 9px;
+  background: #f2f7eb;
+  color: #60873a;
+  font-size: 10px;
+  font-weight: 800;
+  text-align: center;
+}
+.combat-deck-draft {
+  background: #f6f3eb;
+  color: #987638;
+}
+@media (max-width: 900px) {
+  .combat-deck-columns {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 600px) {
+  .combat-deck-heading,
+  .combat-deck-editor-head {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .combat-deck-slots {
+    gap: 6px;
+  }
+  .combat-deck-slots button {
+    min-height: 75px;
+    padding: 9px;
+  }
+  .combat-deck-slots strong {
+    font-size: 10px;
+  }
+  .combat-deck-counters {
+    grid-template-columns: 1fr;
+  }
+  .combat-deck-available-card {
+    align-items: flex-start;
+  }
+}
