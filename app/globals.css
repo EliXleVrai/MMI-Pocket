@@ -11133,3 +11133,16 @@ h1 span {
 .combat-arena-matches .combat-arena-match{width:100%;color:inherit;text-align:left;cursor:pointer}
 .combat-arena-matches button.combat-arena-match{font:inherit}
 @media(max-width:600px){.combat-board-slots{gap:5px}.combat-board-slot{min-height:88px;padding:8px 4px}.combat-board-slot b{font-size:10px}.combat-live-match{padding:13px}}
+
+/* CONFIGURATION COMBAT — sélecteur visuel de cartes */
+.combat-card-picker{min-width:0}
+.combat-card-picker-heading h3{margin:0 0 5px;font:800 16px var(--font-display)}
+.combat-card-picker-heading p{margin:0;color:var(--muted);font-size:10px}
+.combat-card-picker-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(125px,1fr));gap:9px;max-height:560px;overflow-y:auto;overscroll-behavior:contain;padding:2px 6px 8px 2px;scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:#a9bd91 #edf1e8}
+.combat-config-card{display:block;width:100%;padding:0;color:var(--ink);text-align:left;cursor:pointer}
+.combat-config-card.selected{border-color:#91b765;box-shadow:0 0 0 2px #91b76555}
+.combat-config-card.configured .deck-card-quantity-badge{background:#536d3c}
+.combat-config-card:not(.configured) .deck-card-quantity-badge{background:#987638}
+.combat-config-card .deck-card-art{display:grid;width:100%;border:0;padding:0}
+.combat-config-card .deck-card-tile-info{display:grid;text-align:left}
+@media(max-width:900px){.combat-card-picker-grid{max-height:330px}}
