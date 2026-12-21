@@ -11042,3 +11042,17 @@ h1 span {
     align-items: flex-start;
   }
 }
+
+.combat-deck-rules-note,
+.combat-deck-ultimate-note {
+  margin: 0;
+  color: var(--muted-light);
+  font-size: 9px;
+  line-height: 1.6;
+}
+.combat-deck-ultimate-note {
+  display: block;
+  padding: 8px 9px;
+  border-radius: 8px;
+  background: #f7f8f4;
+}
