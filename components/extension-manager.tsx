@@ -78,9 +78,6 @@ export function ExtensionManager() {
     setImageUrl('');
     setImageFile(null);
 
-    setImagePositionX(50);
-    setImagePositionY(50);
-    setImageZoom(1);
 
     setEditingId(null);
     setError('');
