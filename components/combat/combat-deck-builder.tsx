@@ -22,6 +22,7 @@ type OwnedCard = {
   genre: 'Personnage' | 'Terrain' | 'Objet';
   rarity: string;
   image_url: string | null;
+  is_active: boolean;
   owned_quantity: number;
   configured: boolean;
 };
@@ -124,16 +125,33 @@ export function CombatDeckBuilder() {
       ownedQuantities.set(row.card_id, (ownedQuantities.get(row.card_id) ?? 0) + row.quantity);
     }
 
-    const ownedIds = [...ownedQuantities.keys()];
+    let loadedEntries: DeckEntry[] = [];
+    if (loadedDecks.length > 0) {
+      const entriesResult = await supabase
+        .from('battle_deck_cards')
+        .select('deck_id, card_id, quantity')
+        .in('deck_id', loadedDecks.map((deck) => deck.id));
+
+      if (entriesResult.error) {
+        setError(entriesResult.error.message);
+        setLoading(false);
+        return;
+      }
+      loadedEntries = (entriesResult.data ?? []) as DeckEntry[];
+    }
+
+    const cardIds = [...new Set([
+      ...ownedQuantities.keys(),
+      ...loadedEntries.map((entry) => entry.card_id),
+    ])];
     let loadedCards: OwnedCard[] = [];
 
-    if (ownedIds.length > 0) {
+    if (cardIds.length > 0) {
       const [cardsResult, definitionsResult] = await Promise.all([
         supabase
           .from('cards')
-          .select('id, name, genre, rarity, image_url')
-          .in('id', ownedIds)
-          .eq('is_active', true)
+          .select('id, name, genre, rarity, image_url, is_active')
+          .in('id', cardIds)
           .order('name'),
         supabase
           .from('battle_card_definitions')
@@ -153,21 +171,6 @@ export function CombatDeckBuilder() {
         owned_quantity: ownedQuantities.get(card.id) ?? 0,
         configured: configuredIds.has(card.id),
       }));
-    }
-
-    let loadedEntries: DeckEntry[] = [];
-    if (loadedDecks.length > 0) {
-      const entriesResult = await supabase
-        .from('battle_deck_cards')
-        .select('deck_id, card_id, quantity')
-        .in('deck_id', loadedDecks.map((deck) => deck.id));
-
-      if (entriesResult.error) {
-        setError(entriesResult.error.message);
-        setLoading(false);
-        return;
-      }
-      loadedEntries = (entriesResult.data ?? []) as DeckEntry[];
     }
 
     setDecks(loadedDecks);
@@ -383,7 +386,7 @@ export function CombatDeckBuilder() {
               {cards.length === 0 ? (
                 <p className="combat-deck-empty-note">Aucune carte disponible dans ta collection.</p>
               ) : (['Personnage', 'Terrain', 'Objet'] as const).map((genre) => {
-                const group = cards.filter((card) => card.genre === genre);
+                const group = cards.filter((card) => card.genre === genre && card.owned_quantity > 0 && card.is_active);
                 return (
                   <div className="combat-deck-card-group" key={genre}>
                     <h4>{genre}s <span>{group.length}</span></h4>
@@ -396,7 +399,7 @@ export function CombatDeckBuilder() {
                             composition.total >= 20 ||
                             quantity >= card.owned_quantity ||
                             (genre === 'Personnage' && quantity >= 1) ||
-                            composition[genre] >= CATEGORY_LIMITS[genre];
+                            composition[genre] >= CATEGORY_LIMITS[genre] || !card.is_active;
                           return (
                             <article className="combat-deck-available-card" key={card.id}>
                               <div>
@@ -429,7 +432,7 @@ export function CombatDeckBuilder() {
                     <article key={card.id}>
                       <div>
                         <strong>{card.name}</strong>
-                        <small>{card.genre} · {card.rarity}</small>
+                        <small>{card.genre} · {card.rarity}{!card.is_active ? ' · inactive' : card.owned_quantity < card.quantity ? ' · quantité manquante' : ''}</small>
                       </div>
                       <span>×{card.quantity}</span>
                       <button type="button" aria-label={`Retirer ${card.name}`} onClick={() => changeQuantity(card, -1)}>Retirer</button>
