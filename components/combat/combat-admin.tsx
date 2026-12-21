@@ -87,6 +87,8 @@ export function CombatAdmin() {
   const [skills, setSkills] = useState<Skill[]>([]);
   const [cardSkills, setCardSkills] = useState<CardSkill[]>([]);
   const [selectedCardId, setSelectedCardId] = useState('');
+  const [cardCategory, setCardCategory] = useState<'Tous' | 'Personnage' | 'Terrain' | 'Objet'>('Tous');
+  const [cardSearch, setCardSearch] = useState('');
   const [tab, setTab] = useState<'cards' | 'skills'>('cards');
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -376,32 +378,71 @@ export function CombatAdmin() {
       ) : tab === 'cards' ? (
         <div className="combat-card-workspace">
           <aside className="combat-card-picker">
-            <label htmlFor="combat-card-select">Carte à configurer</label>
-            <select
-              id="combat-card-select"
-              value={selectedCardId}
-              onChange={(event) => setSelectedCardId(event.target.value)}
-            >
-              {cards.map((card) => (
-                <option key={card.id} value={card.id}>
-                  {card.name} — {card.genre} — {card.rarity}
-                </option>
-              ))}
-            </select>
-            <p>{cards.filter((card) => Boolean(definitions[card.id])).length} / {cards.length} cartes configurées</p>
-            <div className="combat-card-list">
-              {cards.map((card) => (
-                <button
-                  type="button"
-                  key={card.id}
-                  className={selectedCardId === card.id ? 'selected' : ''}
-                  onClick={() => setSelectedCardId(card.id)}
-                >
-                  <span>{card.name}</span>
-                  <small>{card.genre} · {card.rarity}</small>
-                  {definitions[card.id] ? <i>Configurée</i> : <em>À configurer</em>}
-                </button>
-              ))}
+            <div className="combat-card-picker-heading">
+              <div>
+                <h3>Cartes à configurer</h3>
+                <p>{cards.filter((card) => Boolean(definitions[card.id])).length} / {cards.length} cartes configurées</p>
+              </div>
+            </div>
+            <div className="deck-card-toolbar">
+              <div className="deck-category-tabs" role="tablist" aria-label="Catégorie de cartes à configurer">
+                {(['Tous', 'Personnage', 'Terrain', 'Objet'] as const).map((category) => (
+                  <button
+                    type="button"
+                    role="tab"
+                    aria-selected={cardCategory === category}
+                    className={cardCategory === category ? 'active' : ''}
+                    key={category}
+                    onClick={() => setCardCategory(category)}
+                  >
+                    {category === 'Tous' ? 'Toutes' : category === 'Objet' ? 'Objets' : category === 'Terrain' ? 'Terrains' : 'Personnages'}
+                    <span>{cards.filter((card) => category === 'Tous' || card.genre === category).length}</span>
+                  </button>
+                ))}
+              </div>
+              <input
+                className="deck-card-search"
+                type="search"
+                value={cardSearch}
+                onChange={(event) => setCardSearch(event.target.value)}
+                placeholder="Rechercher une carte..."
+                aria-label="Rechercher une carte à configurer"
+              />
+            </div>
+            <div className="combat-card-picker-grid">
+              {cards
+                .filter((card) => cardCategory === 'Tous' || card.genre === cardCategory)
+                .filter((card) => card.name.toLocaleLowerCase('fr').includes(cardSearch.trim().toLocaleLowerCase('fr')))
+                .map((card) => {
+                  const configured = Boolean(definitions[card.id]);
+                  return (
+                    <button
+                      type="button"
+                      key={card.id}
+                      className={`deck-card-tile combat-config-card ${selectedCardId === card.id ? 'selected' : ''} ${configured ? 'configured' : ''}`}
+                      onClick={() => setSelectedCardId(card.id)}
+                      aria-pressed={selectedCardId === card.id}
+                    >
+                      <span className="deck-card-art">
+                        {card.image_url ? (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img src={card.image_url} alt="" loading="lazy" />
+                        ) : (
+                          <span>{card.genre === 'Personnage' ? '♟' : card.genre === 'Terrain' ? '⌂' : '✦'}</span>
+                        )}
+                        <b className="deck-card-quantity-badge">{configured ? 'OK' : 'À faire'}</b>
+                      </span>
+                      <span className="deck-card-tile-info">
+                        <strong title={card.name}>{card.name}</strong>
+                        <small>{card.genre} · {card.rarity}</small>
+                        <small>{card.is_active ? 'Carte active' : 'Carte inactive'}</small>
+                      </span>
+                    </button>
+                  );
+                })}
+              {cards.filter((card) => (cardCategory === 'Tous' || card.genre === cardCategory) && card.name.toLocaleLowerCase('fr').includes(cardSearch.trim().toLocaleLowerCase('fr'))).length === 0 && (
+                <p className="combat-deck-empty-note">Aucune carte ne correspond à cette recherche.</p>
+              )}
             </div>
           </aside>
 
