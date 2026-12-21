@@ -1,6 +1,7 @@
 import { redirect } from 'next/navigation';
 import { createClient } from '@/lib/supabase/server';
 import { CombatAdmin } from '@/components/combat/combat-admin';
+import { CombatDeckBuilder } from '@/components/combat/combat-deck-builder';
 
 export const dynamic = 'force-dynamic';
 
@@ -32,6 +33,7 @@ export default async function CombatPage() {
       </p>
 
       <CombatAdmin />
+      <CombatDeckBuilder />
     </main>
   );
 }
