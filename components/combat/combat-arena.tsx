@@ -146,7 +146,7 @@ export function CombatArena() {
       <div><span className="combat-eyebrow">NOUVELLE PARTIE</span><h2>Préparer un combat</h2><p>Les decks et statistiques sont copiés dans la partie. Main initiale : 4 cartes.</p></div>
       <div className="combat-arena-controls">
         <label>Deck à utiliser<select value={deckId} onChange={e=>setDeckId(e.target.value)} disabled={!decks.length}>{decks.map(d=><option key={d.id} value={d.id}>Emplacement {d.slot} — {d.name} ({d.totalCards}/20)</option>)}</select></label>
-        <label>Mode<select value={mode} onChange={e=>setMode(e.target.value as 'ai'|'pvp')}><option value="ai">Contre l'IA</option><option value="pvp">Joueur contre joueur</option></select></label>
+        <label>Mode<select value={mode} onChange={e=>setMode(e.target.value as 'ai'|'pvp')}><option value="ai">Contre l&aposIA</option><option value="pvp">Joueur contre joueur</option></select></label>
         <button type="button" className="button-primary" onClick={()=>void createMatch()} disabled={!decks.find(d=>d.id===deckId)?.ready||busy||loading}>{busy?'Préparation…':'Créer la partie'}</button>
         {deckId&&!decks.find(d=>d.id===deckId)?.ready&&<p className="combat-arena-validation">Deck non prêt : 20 cartes, au moins 6 personnages, aucune carte inactive et toutes configurées.</p>}
       </div>
