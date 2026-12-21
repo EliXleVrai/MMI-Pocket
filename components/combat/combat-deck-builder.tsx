@@ -301,10 +301,6 @@ export function CombatDeckBuilder() {
     setSaving(false);
   }
 
-  const missingSlots = [1, 2, 3].filter(
-    (slot) => !decks.some((deck) => deck.slot === slot)
-  );
-
   return (
     <section className="combat-deck-builder">
       <div className="combat-deck-heading">
