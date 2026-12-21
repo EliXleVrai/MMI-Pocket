@@ -160,6 +160,10 @@ export function Sidebar() {
               <Swords size={18} />
               Deck
             </Link>
+            <Link href='/combat/arena' className={`nav-link ${pathname.startsWith('/combat/arena') ? 'active' : ''}`}>
+              <Swords size={18} />
+              Arène
+            </Link>
           </>
         )}
 
