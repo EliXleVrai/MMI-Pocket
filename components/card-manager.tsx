@@ -15,7 +15,7 @@ type Rarity =
   | 'festive'
   | 'spooky';
 
-type Genre = 'Terrain' | 'Personnage' | 'Objet';
+type Genre = 'Terrain' | 'Personnage' | 'Objet' | 'Ultime';
 
 type Card = {
   id: string;
@@ -569,6 +569,7 @@ export function CardManager() {
             <option value="Terrain">Terrain</option>
             <option value="Personnage">Personnage</option>
             <option value="Objet">Objet</option>
+            <option value="Ultime">Ultime</option>
           </select>
 
           <div className="buyback-price-field">
