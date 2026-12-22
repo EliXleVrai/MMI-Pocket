@@ -11240,3 +11240,45 @@ h1 span {
 .arena-mulligan:focus-visible{outline:3px solid #a9ce70;outline-offset:3px}
 .arena-mulligan:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
 @media(max-width:560px){.arena-hand-tools{width:100%;justify-content:space-between}.arena-mulligan{min-height:35px;padding:0 11px;font-size:9px}}
+
+
+/* Terrain : emplacement fixe à droite, entre les deux lignes avant */
+.arena-midline {
+  position: relative;
+  min-height: 132px;
+  padding-right: 248px;
+}
+.arena-midline > .arena-terrain-slot {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  right: 12px;
+  width: 218px;
+  min-width: 0;
+  max-width: 218px;
+  min-height: 108px;
+  transform: translateY(-50%);
+}
+@media (max-width: 850px) {
+  .arena-midline {
+    min-height: 112px;
+    padding: 10px 0 112px;
+  }
+  .arena-midline > .arena-terrain-slot {
+    top: auto;
+    right: 0;
+    bottom: 0;
+    width: min(100%, 230px);
+    min-height: 94px;
+    transform: none;
+  }
+}
+@media (max-width: 560px) {
+  .arena-midline {
+    min-height: 96px;
+    padding-bottom: 86px;
+  }
+  .arena-midline > .arena-terrain-slot {
+    min-height: 76px;
+  }
+}
