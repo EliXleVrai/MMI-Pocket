@@ -6,7 +6,7 @@ import { createClient } from '@/lib/supabase/client';
 type Card = {
   id: string;
   name: string;
-  genre: 'Personnage' | 'Objet' | 'Terrain';
+  genre: 'Personnage' | 'Objet' | 'Terrain' | 'Ultime';
   rarity: string;
   image_url: string | null;
   is_active: boolean;
@@ -87,7 +87,7 @@ export function CombatAdmin() {
   const [skills, setSkills] = useState<Skill[]>([]);
   const [cardSkills, setCardSkills] = useState<CardSkill[]>([]);
   const [selectedCardId, setSelectedCardId] = useState('');
-  const [cardCategory, setCardCategory] = useState<'Tous' | 'Personnage' | 'Terrain' | 'Objet'>('Tous');
+  const [cardCategory, setCardCategory] = useState<'Tous' | 'Personnage' | 'Terrain' | 'Objet' | 'Ultime'>('Tous');
   const [cardSearch, setCardSearch] = useState('');
   const [tab, setTab] = useState<'cards' | 'skills'>('cards');
   const [loading, setLoading] = useState(true);
@@ -386,7 +386,7 @@ export function CombatAdmin() {
             </div>
             <div className="deck-card-toolbar">
               <div className="deck-category-tabs" role="tablist" aria-label="Catégorie de cartes à configurer">
-                {(['Tous', 'Personnage', 'Terrain', 'Objet'] as const).map((category) => (
+                {(['Tous', 'Personnage', 'Terrain', 'Objet', 'Ultime'] as const).map((category) => (
                   <button
                     type="button"
                     role="tab"
@@ -395,7 +395,7 @@ export function CombatAdmin() {
                     key={category}
                     onClick={() => setCardCategory(category)}
                   >
-                    {category === 'Tous' ? 'Toutes' : category === 'Objet' ? 'Objets' : category === 'Terrain' ? 'Terrains' : 'Personnages'}
+                    {category === 'Tous' ? 'Toutes' : category === 'Objet' ? 'Objets' : category === 'Terrain' ? 'Terrains' : category === 'Ultime' ? 'Ultimes' : 'Personnages'}
                     <span>{cards.filter((card) => category === 'Tous' || card.genre === category).length}</span>
                   </button>
                 ))}
@@ -428,7 +428,7 @@ export function CombatAdmin() {
                           // eslint-disable-next-line @next/next/no-img-element
                           <img src={card.image_url} alt="" loading="lazy" />
                         ) : (
-                          <span>{card.genre === 'Personnage' ? '♟' : card.genre === 'Terrain' ? '⌂' : '✦'}</span>
+                          <span>{card.genre === 'Personnage' ? '♟' : card.genre === 'Terrain' ? '⌂' : card.genre === 'Ultime' ? '★' : '✦'}</span>
                         )}
                         <b className="deck-card-quantity-badge">{configured ? 'OK' : 'À faire'}</b>
                       </span>
@@ -477,7 +477,7 @@ export function CombatAdmin() {
                 <p className="combat-info-note">
                   {selectedCard.genre === 'Objet'
                     ? 'Les objets n’ont pas de statistiques de personnage. Leurs effets seront définis dans leurs données d’effet.'
-                    : 'Les terrains n’ont pas de statistiques de personnage. Leurs effets et leur durée seront définis dans leurs données d’effet.'}
+                    : selectedCard.genre === 'Ultime' ? 'Les cartes Ultime sont configurées séparément des personnages, objets et terrains. Leur activation sera gérée par la jauge ultime du joueur.' : 'Les terrains n’ont pas de statistiques de personnage. Leurs effets et leur durée seront définis dans leurs données d’effet.'}
                 </p>
               )}
 
@@ -498,7 +498,7 @@ export function CombatAdmin() {
               <div className="combat-skill-assignment">
                 <div>
                   <h4>Compétences associées</h4>
-                  <p>Un personnage peut posséder deux compétences. Les objets et terrains n’en utilisent pas pour le moment.</p>
+                  <p>Un personnage peut posséder deux compétences. Les objets, terrains et cartes Ultime n’en utilisent pas pour le moment.</p>
                 </div>
                 {selectedCard.genre === 'Personnage' ? (
                   <div className="combat-fields-grid">
