@@ -22,6 +22,7 @@ export function CombatArena() {
   const [mode, setMode] = useState<'ai'|'pvp'>('ai');
   const [selectedMatchId, setSelectedMatchId] = useState('');
   const [selectedCardId, setSelectedCardId] = useState('');
+  const [draggedCardId, setDraggedCardId] = useState('');
   const [selectedUnitId, setSelectedUnitId] = useState('');
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
@@ -159,56 +160,63 @@ export function CombatArena() {
   const ownUnits=units.filter(u=>u.owner_seat===1);
   const enemyUnits=units.filter(u=>u.owner_seat===2);
   const renderBoardRow=(row:'front'|'back',seat:1|2)=>(
-    <div className="combat-board-row" key={seat+'-'+row}>
-      <strong>{seat===1?'Toi':'Adversaire'} · {row==='front'?'Première ligne':'Deuxième ligne'}</strong>
-      <div className="combat-board-slots">
+    <div className={`arena-lane ${seat===1?'arena-friendly-lane':'arena-enemy-lane'}`} key={seat+'-'+row}>
+      <div className="arena-lane-label">{row==='front'?'Ligne avant':'Ligne arrière'} <span>{seat===1?'TON CAMP':'CAMP ADVERSE'}</span></div>
+      <div className="arena-slots">
         {[1,2,3].map(col=>{
           const unit=units.find(u=>u.owner_seat===seat&&u.row_position===row&&u.column_position===col);
           const card=unit?cardMap.get(unit.match_card_id):null;
-          return <button type="button" key={col} className={`combat-board-slot ${unit?(seat===1?'friendly':'enemy'):''} ${selectedUnitId===unit?.id?'selected':''}`} disabled={busy||!selectedMatch||selectedMatch.status!=='active'} onClick={()=>{
-            if(unit&&seat===1)setSelectedUnitId(unit.id);
-            else if(unit&&seat===2)void attack(unit);
-            else if(seat===1&&selectedUnitId)void move(row,col);
-          }}>
-            {unit&&card?<><b>{card.snapshot.name}</b><span>PV {unit.current_hp}/{card.snapshot.max_hp}</span><span>ATQ {card.snapshot.attack} · DEF {card.snapshot.defense}</span>{unit.shield>0&&<span>Bouclier {unit.shield}</span>}{unit.has_acted&&<small>A déjà attaqué</small>}</>:<span>Case {col} · vide</span>}
+          const canDrop=seat===1&&selectedMatch?.status==='active'&&selectedMatch.active_seat===1&&!unit;
+          return <button type="button" key={col} className={`arena-slot ${unit?(seat===1?'is-friendly':'is-enemy'):'is-empty'} ${selectedUnitId===unit?.id?'is-selected':''} ${draggedCardId&&canDrop?'drop-ready':''}`}
+            disabled={busy||!selectedMatch||selectedMatch.status!=='active'}
+            onDragOver={e=>{if(canDrop&&draggedCardId){e.preventDefault();e.dataTransfer.dropEffect='move';}}}
+            onDrop={e=>{e.preventDefault();const id=e.dataTransfer.getData('text/plain')||draggedCardId;if(canDrop&&id)void summon(id,row,col);setDraggedCardId('');}}
+            onClick={()=>{if(unit&&seat===1)setSelectedUnitId(unit.id);else if(unit&&seat===2)void attack(unit);else if(seat===1&&selectedCardId)void summon(selectedCardId,row,col);else if(seat===1&&selectedUnitId)void move(row,col);}}>
+            {unit&&card?<div className="arena-unit-card">
+              <div className="arena-unit-art">{card.snapshot.image_url?<img src={card.snapshot.image_url} alt=""/>:<span>✦</span>}</div>
+              <div className="arena-unit-info"><b>{card.snapshot.name}</b><small>PV {unit.current_hp}/{card.snapshot.max_hp??'—'}</small><div className="arena-unit-bars"><i style={{width:`${Math.max(0,Math.min(100,unit.current_hp/Math.max(1,card.snapshot.max_hp??unit.current_hp)*100))}%`}}/></div><small>⚔ {card.snapshot.attack??0}　🛡 {card.snapshot.defense??0}</small>{unit.shield>0&&<em>✧ Bouclier {unit.shield}</em>}{unit.has_acted&&<small className="arena-used">Action utilisée</small>}</div>
+            </div>:<div className="arena-empty-slot"><span>{col}</span><b>{seat===1&&draggedCardId?'Déposer ici':'Emplacement libre'}</b><small>{row==='front'?'Avant':'Arrière'}</small></div>}
           </button>;
         })}
       </div>
     </div>
   );
 
-  return <section className="combat-arena">
-    <div className="combat-arena-create">
-      <div><span className="combat-eyebrow">NOUVELLE PARTIE</span><h2>Préparer un combat</h2><p>Les decks et statistiques sont copiés dans la partie. Main initiale : 4 cartes.</p></div>
-      <div className="combat-arena-controls">
-        <label>Deck à utiliser<select value={deckId} onChange={e=>setDeckId(e.target.value)} disabled={!decks.length}>{decks.map(d=><option key={d.id} value={d.id}>Emplacement {d.slot} — {d.name} ({d.totalCards}/20)</option>)}</select></label>
-        <label>Mode<select value={mode} onChange={e=>setMode(e.target.value as 'ai'|'pvp')}><option value="ai">Contre l’IA</option><option value="pvp">Joueur contre joueur</option></select></label>
-        <button type="button" className="button-primary" onClick={()=>void createMatch()} disabled={!decks.find(d=>d.id===deckId)?.ready||busy||loading}>{busy?'Préparation…':'Créer la partie'}</button>
-        {deckId && !decks.find(d => d.id === deckId)?.ready && (() => {
-          const selectedDeck = decks.find(d => d.id === deckId);
-          if (!selectedDeck) return null;
-          const reasons = [
-            selectedDeck.totalCards !== 20 ? `${selectedDeck.totalCards}/20 cartes` : null,
-            selectedDeck.characters < 6 ? `${selectedDeck.characters}/6 personnages minimum` : null,
-            selectedDeck.unconfigured > 0 ? `${selectedDeck.unconfigured} carte(s) sans configuration de combat` : null,
-            selectedDeck.inactive > 0 ? `${selectedDeck.inactive} carte(s) désactivée(s)` : null,
-          ].filter(Boolean);
-          return <p className="combat-arena-validation">Deck non prêt : {reasons.join(' · ')}.</p>;
-        })()}
-      </div>
+  return <section className="combat-arena arena-fullscreen">
+    <header className="arena-topbar">
+      <a href="/deck" className="arena-back">← <span>Retour aux decks</span></a>
+      <div className="arena-brand"><span className="arena-brand-mark">✦</span><div><b>MMI POCKET</b><small>ARÈNE TCG</small></div></div>
+      <div className="arena-top-actions"><span className={`arena-status ${selectedMatch?.status==='active'?'live':''}`}>{selectedMatch?statusLabels[selectedMatch.status]:'PRÉPARATION'}</span><button type="button" onClick={()=>void loadData()} disabled={loading}>↻</button></div>
+    </header>
+    <div className="arena-content">
+      {!selectedMatch||selectedMatch.status==='waiting'?<div className="arena-lobby">
+        <div className="arena-lobby-hero"><span className="combat-eyebrow">MMI POCKET / MODE COMBAT</span><h1>Prépare-toi<br/><i>à combattre.</i></h1><p>Choisis ton deck, entre dans l’arène et fais les bons choix pour prendre l’avantage.</p></div>
+        <div className="arena-setup-panel"><h2>Nouvelle bataille</h2><label>Ton deck<select value={deckId} onChange={e=>setDeckId(e.target.value)} disabled={!decks.length}>{decks.map(d=><option key={d.id} value={d.id}>Deck {d.slot} — {d.name} ({d.totalCards}/20)</option>)}</select></label><label>Mode de jeu<select value={mode} onChange={e=>setMode(e.target.value as 'ai'|'pvp')}><option value="ai">⚔ Contre l’IA</option><option value="pvp">♟ Joueur contre joueur</option></select></label><button type="button" className="arena-primary" onClick={()=>void createMatch()} disabled={!decks.find(d=>d.id===deckId)?.ready||busy||loading}>{busy?'Préparation…':'Créer une partie →'}</button>
+          {deckId&&!decks.find(d=>d.id===deckId)?.ready&&(()=>{const d=decks.find(x=>x.id===deckId);if(!d)return null;const reasons=[d.totalCards!==20?`${d.totalCards}/20 cartes`:null,d.characters<6?`${d.characters}/6 personnages`:null,d.unconfigured?`${d.unconfigured} carte(s) non configurée(s)`:null,d.inactive?`${d.inactive} carte(s) inactive(s)`:null].filter(Boolean);return <p className="arena-validation">Deck non prêt : {reasons.join(' · ')}</p>;})()}
+        </div>
+        {matches.length>0&&<div className="arena-recent"><h3>Parties récentes</h3>{matches.slice(0,5).map(m=><button key={m.id} type="button" onClick={()=>setSelectedMatchId(m.id)}><span>{m.mode==='ai'?'Combat contre l’IA':'Combat PvP'} · Tour {m.turn_number}</span><b>{statusLabels[m.status]} →</b></button>)}</div>}
+      </div>:<>
+        <div className="arena-match-head"><div><span className="combat-eyebrow">BATAILLE EN COURS · {selectedMatch.mode==='ai'?'VS IA':'PVP'}</span><h1>Tour {selectedMatch.turn_number}</h1></div><div className="arena-turn-pill">{selectedMatch.active_seat===1?'TON TOUR':'TOUR ADVERSE'} <span>●</span></div></div>
+        <div className="arena-hud"><div className="arena-player"><div className="arena-avatar">YOU</div><div><b>Toi</b><small>{ownUnits.length} combattant(s)</small></div><strong>⚡ {ownPlayer?.energy??0}</strong></div><div className="arena-hud-center"><span>TOUR {selectedMatch.turn_number}</span><i/></div><div className="arena-player opponent"><div className="arena-avatar">CPU</div><div><b>{selectedMatch.mode==='ai'?'Adversaire IA':'Adversaire'}</b><small>{enemyUnits.length} combattant(s)</small></div><strong>⚡ {opponent?.energy??0}</strong></div></div>
+        <div className="arena-battlefield">
+          <div className="arena-side-label enemy-label">ADVERSAIRE <span>{opponent?.hand.length??0} cartes en main</span></div>
+          {renderBoardRow('back',2)}{renderBoardRow('front',2)}
+          <div className="arena-midline"><span>✦</span><b>ZONE DE COMBAT</b><span>✦</span></div>
+          {renderBoardRow('front',1)}{renderBoardRow('back',1)}
+          <div className="arena-side-label friendly-label">TON TERRAIN <span>{ownPlayer?.draw_pile.length??0} cartes à piocher</span></div>
+        </div>
+        <div className="arena-hand-area"><div className="arena-hand-heading"><div><span className="combat-eyebrow">TES CARTES</span><h2>Main de combat <small>{handCards.length}</small></h2></div><div className="arena-energy">⚡ {ownPlayer?.energy??0} <small>ÉNERGIE</small></div></div>
+          <div className="arena-hand-scroll">{handCards.map(c=><button type="button" key={c.id} draggable={c.snapshot.genre==='Personnage'&&selectedMatch.active_seat===1&&!busy} onDragStart={e=>{setDraggedCardId(c.id);e.dataTransfer.setData('text/plain',c.id);e.dataTransfer.effectAllowed='move';}} onDragEnd={()=>setDraggedCardId('')} onClick={()=>setSelectedCardId(selectedCardId===c.id?'':c.id)} className={`arena-card ${selectedCardId===c.id?'chosen':''} ${draggedCardId===c.id?'dragging':''}`} disabled={busy||selectedMatch.active_seat!==1}>
+            <div className="arena-card-cost">{c.snapshot.energy_cost}</div><div className="arena-card-art">{c.snapshot.image_url?<img src={c.snapshot.image_url} alt=""/>:<span>✦</span>}</div><div className="arena-card-meta"><small>{c.snapshot.genre}</small><b>{c.snapshot.name}</b><div><span>⚔ {c.snapshot.attack??'—'}</span><span>♥ {c.snapshot.max_hp??'—'}</span></div></div><div className="arena-card-foot">GLISSER POUR JOUER</div>
+          </button>)}</div>
+          {selectedCardId&&<p className="arena-hint">Carte sélectionnée : {cardMap.get(selectedCardId)?.snapshot.name}. Clique sur une case libre ou glisse directement la carte sur le plateau.</p>}
+        </div>
+        <div className="arena-actions"><div className="arena-feedback">{error&&<p className="form-error">{error}</p>}{message&&<p className="form-success">{message}</p>}{!error&&!message&&<span>Choisis une carte ou sélectionne un combattant pour agir.</span>}</div><button type="button" className="arena-end-turn" disabled={busy||selectedMatch.active_seat!==1||selectedMatch.status!=='active'} onClick={()=>void runAction('end_turn')}>{busy?'Action…':'Terminer mon tour →'}</button></div>
+        <div className="arena-quick-info"><span>Pioche : {ownPlayer?.draw_pile.length??0}</span><span>Défausse : {ownPlayer?.discard_pile.length??0}</span><span>Adversaire : {opponent?.draw_pile.length??0} cartes restantes</span></div>
+      </>}
+      {error&&(!selectedMatch||selectedMatch.status==='waiting')&&<p className="form-error">{error}</p>}
+      {selectedMatch?.status==='finished'&&<div className="arena-finished"><h2>Combat terminé</h2><p>Cette partie est terminée.</p><button className="arena-primary" onClick={()=>setSelectedMatchId('')} type="button">Retour à l’accueil de l’arène</button></div>}
     </div>
-    {error&&<p className="form-error">{error}</p>}{message&&<p className="form-success">{message}</p>}
-    <div className="combat-arena-list-head"><div><span className="combat-eyebrow">PARTIES</span><h2>Parties récentes</h2></div><button type="button" className="button-secondary" onClick={()=>void loadData()} disabled={loading}>Actualiser</button></div>
-    {loading?<p>Chargement…</p>:matches.length===0?<div className="combat-deck-empty"><h3>Aucune partie</h3><p>Crée une partie avec un deck complet et configuré.</p></div>:<div className="combat-arena-matches">{matches.map(m=><button type="button" className={`combat-arena-match ${selectedMatchId===m.id?'selected':''}`} key={m.id} onClick={()=>setSelectedMatchId(m.id)}><div className="combat-arena-match-main"><strong>{m.mode==='ai'?'Combat contre l’IA':'Combat PvP'}</strong><small>Partie {m.id.slice(0,8)} · {new Date(m.created_at).toLocaleString('fr-FR')}</small></div><div className="combat-arena-match-stats"><span>{statusLabels[m.status]}</span><span>Tour {m.turn_number}</span></div></button>)}</div>}
-    {selectedMatch&&<div className="combat-live-match">
-      <div className="combat-arena-list-head"><div><span className="combat-eyebrow">COMBAT SÉLECTIONNÉ</span><h2>Tour {selectedMatch.turn_number} · {selectedMatch.active_seat===1?'À toi de jouer':'Tour adverse'}</h2></div>
-      {selectedMatch.status==='waiting'?<button className="button-primary" type="button" disabled={busy} onClick={()=>void startMatch()}>{busy?'Lancement…':'Lancer le combat'}</button>:selectedMatch.status==='active'?<button className="button-primary" type="button" disabled={busy||selectedMatch.active_seat!==1} onClick={()=>void runAction('end_turn')}>Terminer mon tour</button>:<span>{statusLabels[selectedMatch.status]}</span>}</div>
-      <div className="combat-live-stats"><span>Ton énergie : <b>{ownPlayer?.energy??0}</b></span><span>Pioche : <b>{ownPlayer?.draw_pile.length??0}</b></span><span>Main : <b>{ownPlayer?.hand.length??0}</b></span><span>Énergie adverse : <b>{opponent?.energy??0}</b></span></div>
-      {renderBoardRow('back',2)}{renderBoardRow('front',2)}{renderBoardRow('front',1)}{renderBoardRow('back',1)}
-      <div className="combat-hand"><h3>Ta main</h3><div className="combat-hand-cards">{handCards.map(c=><button type="button" key={c.id} className={`combat-hand-card ${selectedCardId===c.id?'selected':''}`} onClick={()=>setSelectedCardId(c.id)} disabled={busy||selectedMatch.status!=='active'||selectedMatch.active_seat!==1}><b>{c.snapshot.name}</b><span>{c.snapshot.genre} · {c.snapshot.energy_cost} énergie</span></button>)}</div>
-        {selectedCardId&&<div className="combat-summon-controls"><span>Placer {cardMap.get(selectedCardId)?.snapshot.name} :</span>{(['front','back'] as const).map(row=>[1,2,3].map(col=><button type="button" className="button-secondary" key={row+col} disabled={busy||units.some(u=>u.owner_seat===1&&u.row_position===row&&u.column_position===col)} onClick={()=>void summon(selectedCardId,row,col)}>{row==='front'?'Avant':'Arrière'} {col}</button>))}</div>}
-      </div>
-      <p className="combat-info-note">Sélectionne un personnage allié puis une case vide pour le déplacer, ou un ennemi pour l’attaquer. La deuxième ligne ennemie reste protégée tant que sa première ligne contient un personnage. En mode IA, l’adversaire joue automatiquement après ton tour.</p>
-    </div>}
   </section>;
+}
 }
