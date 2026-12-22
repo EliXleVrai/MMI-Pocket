@@ -197,7 +197,7 @@ export function Sidebar() {
               <Shield size={18} />
               Administration
             </Link>
-            <Link href='/combat' className={`nav-link ${pathname.startsWith('/combat') ? 'active' : ''}`}>
+            <Link href='/combat' className={`nav-link ${pathname === '/combat' ? 'active' : ''}`}>
               <Swords size={18} />
               Système de combat
             </Link>
