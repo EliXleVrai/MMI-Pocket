@@ -26,6 +26,8 @@ export function CombatArena() {
   const [selectedCardId, setSelectedCardId] = useState('');
   const [draggedCardId, setDraggedCardId] = useState('');
   const [selectedUnitId, setSelectedUnitId] = useState('');
+  const [detailCardId, setDetailCardId] = useState('');
+  const [attackChoice, setAttackChoice] = useState<'normal'|'passive'>('normal');
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
@@ -62,7 +64,7 @@ export function CombatArena() {
     setDecks(loaded); setDeckId(v=>loaded.some(d=>d.id===v)?v:loaded[0]?.id??'');
     const list=(matchResult.data ?? []) as Match[];
     setMatches(list);
-    const nextId=keepMatch && list.some(m=>m.id===selectedMatchId)?selectedMatchId:list.find(m=>m.status==='active')?.id??list[0]?.id??'';
+    const nextId=keepMatch && list.some(m=>m.id===selectedMatchId && m.status!=='finished' && m.status!=='cancelled')?selectedMatchId:list.find(m=>m.status==='active')?.id??'';
     setSelectedMatchId(nextId);
     setLoading(false);
   }
@@ -88,7 +90,7 @@ export function CombatArena() {
     setBusy(true);setError('');setMessage('');
     const {error:actionError}=await supabase.rpc('perform_battle_action',{p_match_id:selectedMatchId,p_action:action,p_payload:payload});
     if(actionError)setError(actionError.message);
-    else {setMessage(action==='end_turn' && selectedMatch?.mode==='ai' ? 'Ton tour est terminé : l’IA a joué automatiquement.' : 'Action effectuée.');await loadMatch(selectedMatchId);await loadData(true);}
+    else {setMessage(action==='end_turn' && selectedMatch?.mode==='ai' ? 'Ton tour est terminé : l’IA a joué automatiquement.' : 'Action effectuée.');await loadMatch(selectedMatchId);await loadData(true);if(action==='attack'){const refreshed=await supabase.from('battle_matches').select('status').eq('id',selectedMatchId).maybeSingle();if(refreshed.data?.status==='finished')setSelectedMatchId('');}}
     setBusy(false);
   }
 
@@ -187,7 +189,7 @@ export function CombatArena() {
             disabled={busy||!selectedMatch||selectedMatch.status!=='active'}
             onDragOver={e=>{if(canDrop&&draggedCardId){e.preventDefault();e.dataTransfer.dropEffect='move';}}}
             onDrop={e=>{e.preventDefault();const id=e.dataTransfer.getData('text/plain')||draggedCardId;if(canDrop&&id)void summon(id,row,col);setDraggedCardId('');}}
-            onClick={()=>{if(unit&&seat===1)setSelectedUnitId(unit.id);else if(unit&&seat===2)void attack(unit);else if(seat===1&&selectedCardId)void summon(selectedCardId,row,col);else if(seat===1&&selectedUnitId)void move(row,col);}}>
+            onClick={()=>{if(unit){setDetailCardId(unit.match_card_id);if(seat===1)setSelectedUnitId(unit.id);else if(seat===2&&selectedUnitId)void attack(unit);}else if(seat===1&&selectedCardId)void summon(selectedCardId,row,col);else if(seat===1&&selectedUnitId)void move(row,col);}}>
             {unit&&card?<div className="arena-unit-card">
               <div className="arena-unit-art">{card.snapshot.image_url?<img src={card.snapshot.image_url} alt=""/>:<span>✦</span>}</div>
               <div className="arena-unit-info"><b>{card.snapshot.name}</b><small>PV {unit.current_hp}/{card.snapshot.max_hp??'—'}</small><div className="arena-unit-bars"><i style={{width:`${Math.max(0,Math.min(100,unit.current_hp/Math.max(1,card.snapshot.max_hp??unit.current_hp)*100))}%`}}/></div><small>⚔ {card.snapshot.attack??0}　🛡 {card.snapshot.defense??0}</small>{unit.shield>0&&<em>✧ Bouclier {unit.shield}</em>}{unit.has_acted&&<small className="arena-used">Action utilisée</small>}</div>
@@ -198,7 +200,7 @@ export function CombatArena() {
     </div>
   );
 
-  return <section className="combat-arena arena-fullscreen">
+  return <section className={`combat-arena ${selectedMatch?.status==='active'?'arena-fullscreen':''}`}>
     <header className="arena-topbar">
       <a href="/deck" className="arena-back">← <span>Retour aux decks</span></a>
       <div className="arena-brand"><span className="arena-brand-mark">✦</span><div><b>MMI POCKET</b><small>ARÈNE TCG</small></div></div>
@@ -224,7 +226,7 @@ export function CombatArena() {
           <div className="arena-side-label friendly-label">TON TERRAIN <span>{ownPlayer?.draw_pile.length??0} cartes à piocher</span></div>
         </div>
         <div className="arena-hand-area"><div className="arena-hand-heading"><div><span className="combat-eyebrow">TES CARTES</span><h2>Main de combat <small>{handCards.length}</small></h2></div><div className="arena-hand-tools">{selectedMatch.turn_number===1&&!ownPlayer?.mulligan_used&&<button type="button" className="arena-mulligan" disabled={busy} onClick={()=>void mulligan()}>↻ Relancer ma main</button>}<div className="arena-energy">⚡ {ownPlayer?.energy??0} <small>ÉNERGIE</small></div></div></div>
-          <div className="arena-hand-scroll">{handCards.map(c=><button type="button" key={c.id} draggable={selectedMatch.active_seat===1&&!busy} onDragStart={e=>{setDraggedCardId(c.id);e.dataTransfer.setData('text/plain',c.id);e.dataTransfer.effectAllowed='move';const ghost=e.currentTarget.cloneNode(true) as HTMLElement;ghost.style.position='fixed';ghost.style.top='-1000px';ghost.style.left='-1000px';ghost.style.width='185px';ghost.style.opacity='1';ghost.style.transform='none';document.body.appendChild(ghost);e.dataTransfer.setDragImage(ghost,92,115);requestAnimationFrame(()=>ghost.remove());}} onDragEnd={()=>setDraggedCardId('')} onClick={()=>setSelectedCardId(selectedCardId===c.id?'':c.id)} className={`arena-card ${selectedCardId===c.id?'chosen':''} ${draggedCardId===c.id?'dragging':''}`} disabled={busy||selectedMatch.active_seat!==1}>
+          <div className="arena-hand-scroll">{handCards.map(c=><button type="button" key={c.id} draggable={selectedMatch.active_seat===1&&!busy} onDragStart={e=>{setDraggedCardId(c.id);e.dataTransfer.setData('text/plain',c.id);e.dataTransfer.effectAllowed='move';const ghost=e.currentTarget.cloneNode(true) as HTMLElement;ghost.style.position='fixed';ghost.style.top='-1000px';ghost.style.left='-1000px';ghost.style.width='185px';ghost.style.opacity='1';ghost.style.transform='none';document.body.appendChild(ghost);e.dataTransfer.setDragImage(ghost,92,115);requestAnimationFrame(()=>ghost.remove());}} onDragEnd={()=>setDraggedCardId('')} onClick={()=>{setSelectedCardId(selectedCardId===c.id?'':c.id);setDetailCardId(c.id);}} className={`arena-card ${selectedCardId===c.id?'chosen':''} ${draggedCardId===c.id?'dragging':''}`} disabled={busy||selectedMatch.active_seat!==1}>
             <div className="arena-card-cost">{c.snapshot.genre==='Personnage'&&ownUnits.length===0?'0':c.snapshot.energy_cost}</div><div className="arena-card-art">{c.snapshot.image_url?<img src={c.snapshot.image_url} alt=""/>:<span>✦</span>}</div><div className="arena-card-meta"><small>{c.snapshot.genre}</small><b>{c.snapshot.name}</b><div><span>⚔ {c.snapshot.attack??'—'}</span><span>♥ {c.snapshot.max_hp??'—'}</span></div></div><div className="arena-card-foot">GLISSER POUR JOUER</div>
           </button>)}</div>
           {selectedCardId&&<p className="arena-hint">Carte sélectionnée : {cardMap.get(selectedCardId)?.snapshot.name}. Clique sur une case libre ou glisse directement la carte sur le plateau.</p>}
@@ -233,6 +235,7 @@ export function CombatArena() {
         <div className="arena-quick-info"><span>Pioche : {ownPlayer?.draw_pile.length??0}</span><span>Défausse : {ownPlayer?.discard_pile.length??0}</span><span>Adversaire : {opponent?.draw_pile.length??0} cartes restantes</span></div>
       </>}
       {error&&!selectedMatch&&<p className="form-error">{error}</p>}
+      {detailCardId&&cardMap.get(detailCardId)&&(()=>{const card=cardMap.get(detailCardId)!;const unit=units.find(u=>u.match_card_id===detailCardId);const isOwnUnit=unit?.owner_seat===1;return <div className="arena-card-modal-backdrop" role="presentation" onClick={()=>setDetailCardId('')}><section className="arena-card-modal" role="dialog" aria-modal="true" aria-label={`Carte ${card.snapshot.name}`} onClick={e=>e.stopPropagation()}><button type="button" className="arena-modal-close" onClick={()=>setDetailCardId('')}>×</button><div className="arena-modal-art">{card.snapshot.image_url?<img src={card.snapshot.image_url} alt={card.snapshot.name}/>:<span>✦</span>}</div><div className="arena-modal-details"><span className="combat-eyebrow">{card.snapshot.genre} · CARTE DE COMBAT</span><h2>{card.snapshot.name}</h2><div className="arena-modal-stats"><span>⚡ Coût <b>{card.snapshot.energy_cost}</b></span><span>♥ PV <b>{card.snapshot.max_hp??'—'}</b></span><span>⚔ Attaque <b>{card.snapshot.attack??'—'}</b></span><span>🛡 Défense <b>{card.snapshot.defense??'—'}</b></span><span>↔ Déplacement <b>{card.snapshot.move_cost??'—'}</b></span>{unit&&<span>PV actuels <b>{unit.current_hp}</b></span>}</div><h3>Attaques et compétences</h3>{(card.snapshot.skills??[]).length?card.snapshot.skills.map(skill=><article className="arena-modal-skill" key={skill.id}><div><b>{skill.name}</b><small>{skill.description}</small></div><span>{skill.energy_cost} ⚡</span><small>Recharge : {skill.cooldown_turns} tour(s)</small><button type="button" disabled={!isOwnUnit||selectedMatch?.active_seat!==1||busy} onClick={()=>setAttackChoice('passive')} className={attackChoice==='passive'?'active':''}>Passif / compétence</button></article>):<p className="arena-modal-muted">Aucune compétence configurée pour cette carte.</p>}{unit&&isOwnUnit&&<div className="arena-modal-actions"><button type="button" className={attackChoice==='normal'?'active':''} onClick={()=>setAttackChoice('normal')}>Attaque normale</button><span>{attackChoice==='normal'?'Sélectionnée : attaque normale. Choisis ensuite une cible adverse.':'Les passifs configurés sont indiqués ci-dessus ; leur activation en combat nécessite encore une action dédiée côté serveur.'}</span></div>}<button type="button" className="arena-primary" onClick={()=>setDetailCardId('')}>Fermer</button></div></section></div>;})()}
       {selectedMatch?.status==='finished'&&<div className="arena-finished"><h2>Combat terminé</h2><p>Cette partie est terminée.</p><button className="arena-primary" onClick={()=>setSelectedMatchId('')} type="button">Retour à l’accueil de l’arène</button></div>}
     </div>
   </section>;
