@@ -4,9 +4,10 @@ import { useEffect, useMemo, useState } from 'react';
 import { createClient } from '@/lib/supabase/client';
 
 type Deck = { id: string; name: string; slot: number; totalCards: number; characters: number; unconfigured: number; inactive: number; ready: boolean };
-type Player = { id: string; seat: number; user_id: string | null; is_ai: boolean; energy: number; hand: string[]; draw_pile: string[]; discard_pile: string[]; turn_count: number };
+type Player = { id: string; seat: number; user_id: string | null; is_ai: boolean; energy: number; hand: string[]; draw_pile: string[]; discard_pile: string[]; turn_count: number; mulligan_used: boolean };
 type Match = { id: string; mode: 'ai' | 'pvp'; status: 'waiting' | 'active' | 'finished' | 'cancelled'; turn_number: number; active_seat: number; created_at: string };
 type MatchCard = { id: string; owner_seat: number; snapshot: { name: string; genre: string; image_url: string | null; max_hp: number | null; attack: number | null; defense: number | null; energy_cost: number; move_cost: number | null; skills: {id:string;name:string;description:string;energy_cost:number;cooldown_turns:number;effects:unknown[]}[] } };
+type Terrain = { match_id:string; owner_seat:number; match_card_id:string; remaining_turns:number };
 type Unit = { id: string; owner_seat: number; match_card_id: string; row_position: 'front'|'back'; column_position: number; current_hp: number; shield: number; has_acted: boolean; has_moved: boolean };
 
 const statusLabels: Record<Match['status'], string> = { waiting: 'En attente', active: 'En cours', finished: 'Terminée', cancelled: 'Annulée' };
@@ -18,6 +19,7 @@ export function CombatArena() {
   const [players, setPlayers] = useState<Player[]>([]);
   const [cards, setCards] = useState<MatchCard[]>([]);
   const [units, setUnits] = useState<Unit[]>([]);
+  const [terrain, setTerrain] = useState<Terrain|null>(null);
   const [deckId, setDeckId] = useState('');
   const [mode, setMode] = useState<'ai'|'pvp'>('ai');
   const [selectedMatchId, setSelectedMatchId] = useState('');
@@ -66,15 +68,16 @@ export function CombatArena() {
   }
 
   async function loadMatch(id: string) {
-    if (!id) { setPlayers([]);setCards([]);setUnits([]);return; }
-    const [p,c,u]=await Promise.all([
+    if (!id) { setPlayers([]);setCards([]);setUnits([]);setTerrain(null);return; }
+    const [p,c,u,t]=await Promise.all([
       supabase.from('battle_match_players').select('id,seat,user_id,is_ai,energy,hand,draw_pile,discard_pile,turn_count').eq('match_id',id).order('seat'),
       supabase.from('battle_match_cards').select('id,owner_seat,snapshot').eq('match_id',id),
       supabase.from('battle_match_units').select('id,owner_seat,match_card_id,row_position,column_position,current_hp,shield,has_acted,has_moved').eq('match_id',id),
+      supabase.from('battle_match_terrains').select('match_id,owner_seat,match_card_id,remaining_turns').eq('match_id',id).maybeSingle(),
     ]);
-    const failed=p.error??c.error??u.error;
+    const failed=p.error??c.error??u.error??t.error;
     if(failed){setError(failed.message);return;}
-    setPlayers((p.data??[]) as Player[]);setCards((c.data??[]) as MatchCard[]);setUnits((u.data??[]) as Unit[]);
+    setPlayers((p.data??[]) as Player[]);setCards((c.data??[]) as MatchCard[]);setUnits((u.data??[]) as Unit[]);setTerrain((t.data??null) as Terrain|null);
   }
 
   useEffect(()=>{void loadData(false);},[]);
@@ -145,6 +148,19 @@ export function CombatArena() {
     setSelectedCardId('');
   }
 
+  async function playTerrain(cardId:string) {
+    await runAction('play_terrain',{card_instance_id:cardId});
+    setSelectedCardId('');
+  }
+
+  async function mulligan() {
+    if(!selectedMatchId||busy||ownPlayer?.mulligan_used)return;
+    setBusy(true);setError('');setMessage('');
+    const {error:err}=await supabase.rpc('mulligan_battle_hand',{p_match_id:selectedMatchId});
+    if(err)setError(err.message);else{setMessage('Main renouvelée : un Personnage est garanti.');await loadMatch(selectedMatchId);}
+    setBusy(false);
+  }
+
   async function attack(target:Unit) {
     if(!selectedUnitId){setError('Sélectionne d’abord un de tes personnages.');return;}
     await runAction('attack',{unit_id:selectedUnitId,target_id:target.id});
@@ -203,13 +219,13 @@ export function CombatArena() {
         <div className="arena-battlefield">
           <div className="arena-side-label enemy-label">ADVERSAIRE <span>{opponent?.hand.length??0} cartes en main</span></div>
           {renderBoardRow('back',2)}{renderBoardRow('front',2)}
-          <div className="arena-midline"><span>✦</span><b>ZONE DE COMBAT</b><span>✦</span></div>
+          <div className="arena-midline"><span>✦</span><b>ZONE DE COMBAT</b><div className="arena-terrain-slot" onDragOver={e=>{if(draggedCardId&&cardMap.get(draggedCardId)?.snapshot.genre==='Terrain'){e.preventDefault();e.dataTransfer.dropEffect='move';}}} onDrop={e=>{e.preventDefault();const id=e.dataTransfer.getData('text/plain')||draggedCardId;if(id&&cardMap.get(id)?.snapshot.genre==='Terrain')void playTerrain(id);setDraggedCardId('');}}>{terrain&&cardMap.get(terrain.match_card_id)?<><b>{cardMap.get(terrain.match_card_id)?.snapshot.name}</b><small>{terrain.owner_seat===1?'Ton terrain':'Terrain adverse'} · {terrain.remaining_turns} tours</small></>:<><b>＋ TERRAIN</b><small>Glisse une carte Terrain ici</small></>}</div><span>✦</span></div>
           {renderBoardRow('front',1)}{renderBoardRow('back',1)}
           <div className="arena-side-label friendly-label">TON TERRAIN <span>{ownPlayer?.draw_pile.length??0} cartes à piocher</span></div>
         </div>
-        <div className="arena-hand-area"><div className="arena-hand-heading"><div><span className="combat-eyebrow">TES CARTES</span><h2>Main de combat <small>{handCards.length}</small></h2></div><div className="arena-energy">⚡ {ownPlayer?.energy??0} <small>ÉNERGIE</small></div></div>
-          <div className="arena-hand-scroll">{handCards.map(c=><button type="button" key={c.id} draggable={c.snapshot.genre==='Personnage'&&selectedMatch.active_seat===1&&!busy} onDragStart={e=>{setDraggedCardId(c.id);e.dataTransfer.setData('text/plain',c.id);e.dataTransfer.effectAllowed='move';}} onDragEnd={()=>setDraggedCardId('')} onClick={()=>setSelectedCardId(selectedCardId===c.id?'':c.id)} className={`arena-card ${selectedCardId===c.id?'chosen':''} ${draggedCardId===c.id?'dragging':''}`} disabled={busy||selectedMatch.active_seat!==1}>
-            <div className="arena-card-cost">{c.snapshot.energy_cost}</div><div className="arena-card-art">{c.snapshot.image_url?<img src={c.snapshot.image_url} alt=""/>:<span>✦</span>}</div><div className="arena-card-meta"><small>{c.snapshot.genre}</small><b>{c.snapshot.name}</b><div><span>⚔ {c.snapshot.attack??'—'}</span><span>♥ {c.snapshot.max_hp??'—'}</span></div></div><div className="arena-card-foot">GLISSER POUR JOUER</div>
+        <div className="arena-hand-area"><div className="arena-hand-heading"><div><span className="combat-eyebrow">TES CARTES</span><h2>Main de combat <small>{handCards.length}</small></h2></div><div className="arena-hand-tools">{selectedMatch.turn_number===1&&!ownPlayer?.mulligan_used&&<button type="button" className="arena-mulligan" disabled={busy} onClick={()=>void mulligan()}>↻ Relancer ma main</button>}<div className="arena-energy">⚡ {ownPlayer?.energy??0} <small>ÉNERGIE</small></div></div></div>
+          <div className="arena-hand-scroll">{handCards.map(c=><button type="button" key={c.id} draggable={c.snapshot.genre==='Personnage'&&selectedMatch.active_seat===1&&!busy} onDragStart={e=>{setDraggedCardId(c.id);e.dataTransfer.setData('text/plain',c.id);e.dataTransfer.effectAllowed='move';const ghost=e.currentTarget.cloneNode(true) as HTMLElement;ghost.style.position='fixed';ghost.style.top='-1000px';ghost.style.left='-1000px';ghost.style.width='185px';ghost.style.opacity='1';ghost.style.transform='none';document.body.appendChild(ghost);e.dataTransfer.setDragImage(ghost,92,115);requestAnimationFrame(()=>ghost.remove());}} onDragEnd={()=>setDraggedCardId('')} onClick={()=>setSelectedCardId(selectedCardId===c.id?'':c.id)} className={`arena-card ${selectedCardId===c.id?'chosen':''} ${draggedCardId===c.id?'dragging':''}`} disabled={busy||selectedMatch.active_seat!==1}>
+            <div className="arena-card-cost">{c.snapshot.genre==='Personnage'&&ownUnits.length===0?'0':c.snapshot.energy_cost}</div><div className="arena-card-art">{c.snapshot.image_url?<img src={c.snapshot.image_url} alt=""/>:<span>✦</span>}</div><div className="arena-card-meta"><small>{c.snapshot.genre}</small><b>{c.snapshot.name}</b><div><span>⚔ {c.snapshot.attack??'—'}</span><span>♥ {c.snapshot.max_hp??'—'}</span></div></div><div className="arena-card-foot">GLISSER POUR JOUER</div>
           </button>)}</div>
           {selectedCardId&&<p className="arena-hint">Carte sélectionnée : {cardMap.get(selectedCardId)?.snapshot.name}. Clique sur une case libre ou glisse directement la carte sur le plateau.</p>}
         </div>
