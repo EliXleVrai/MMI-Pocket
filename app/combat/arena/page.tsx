@@ -15,15 +15,5 @@ export default async function CombatArenaPage() {
   if (!profile?.username) redirect('/choisir-pseudo');
   if (profile.role !== 'admin') redirect('/');
 
-  return (
-    <main className="page-container">
-      <span className="home-kicker">MMI POCKET / COMBAT</span>
-      <h1>Arène de combat</h1>
-      <p className="page-description">
-        Initialise des parties de test à partir de tes decks. Chaque partie conserve
-        sa propre copie des cartes, statistiques et compétences.
-      </p>
-      <CombatArena />
-    </main>
-  );
+  return <CombatArena />;
 }
