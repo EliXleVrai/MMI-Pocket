@@ -90,7 +90,7 @@ export function CombatArena() {
     setBusy(true);setError('');setMessage('');
     const {error:actionError}=await supabase.rpc('perform_battle_action',{p_match_id:selectedMatchId,p_action:action,p_payload:payload});
     if(actionError)setError(actionError.message);
-    else {setMessage(action==='end_turn' && selectedMatch?.mode==='ai' ? 'Ton tour est terminé : l’IA a joué automatiquement.' : 'Action effectuée.');await loadMatch(selectedMatchId);await loadData(true);if(action==='attack'){const refreshed=await supabase.from('battle_matches').select('status').eq('id',selectedMatchId).maybeSingle();if(refreshed.data?.status==='finished')setSelectedMatchId('');}}
+    else {setMessage(action==='end_turn' && selectedMatch?.mode==='ai' ? 'Ton tour est terminé : l’IA a joué automatiquement.' : 'Action effectuée.');await loadMatch(selectedMatchId);await loadData(true);const refreshed=await supabase.from('battle_matches').select('status').eq('id',selectedMatchId).maybeSingle();if(refreshed.data?.status==='finished'||refreshed.data?.status==='cancelled')setSelectedMatchId('');}
     setBusy(false);
   }
 
