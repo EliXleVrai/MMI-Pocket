@@ -185,9 +185,9 @@ export function CombatArena() {
           const unit=units.find(u=>u.owner_seat===seat&&u.row_position===row&&u.column_position===col);
           const card=unit?cardMap.get(unit.match_card_id):null;
           const canDrop=seat===1&&selectedMatch?.status==='active'&&selectedMatch.active_seat===1&&!unit;
-          return <button type="button" key={col} className={`arena-slot ${unit?(seat===1?'is-friendly':'is-enemy'):'is-empty'} ${selectedUnitId===unit?.id?'is-selected':''} ${draggedCardId&&canDrop?'drop-ready':''}`}
+          return <button type="button" key={col} className={`arena-slot ${unit?(seat===1?'is-friendly':'is-enemy'):'is-empty'} ${selectedUnitId===unit?.id?'is-selected':''} ${draggedCardId&&canDrop?'drop-ready':''} ${draggedCardId&&unit&&seat===1&&cardMap.get(draggedCardId)?.snapshot.genre==='Objet'?'drop-object-ready':''}`}
             disabled={busy||!selectedMatch||selectedMatch.status!=='active'}
-            onDragOver={e=>{if(canDrop&&draggedCardId){e.preventDefault();e.dataTransfer.dropEffect='move';}}}
+            onDragOver={e=>{const dragged=cardMap.get(draggedCardId);if((canDrop&&dragged?.snapshot.genre==='Personnage')||(!!unit&&seat===1&&dragged?.snapshot.genre==='Objet')){e.preventDefault();e.dataTransfer.dropEffect='move';}}}
             onDrop={e=>{e.preventDefault();const id=e.dataTransfer.getData('text/plain')||draggedCardId;const dragged=cardMap.get(id);if(unit&&seat===1&&dragged?.snapshot.genre==='Objet')void equipObject(id,unit.id);else if(canDrop&&id&&dragged?.snapshot.genre==='Personnage')void summon(id,row,col);setDraggedCardId('');}}
             onClick={()=>{if(unit){const selected=cardMap.get(selectedCardId);if(seat===1&&selected?.snapshot.genre==='Objet')void equipObject(selectedCardId,unit.id);else{setDetailCardId(unit.match_card_id);if(seat===1)setSelectedUnitId(unit.id);else if(seat===2&&selectedUnitId)void attack(unit);}}else if(seat===1&&selectedCardId)void summon(selectedCardId,row,col);else if(seat===1&&selectedUnitId)void move(row,col);}}>
             {unit&&card?<div className="arena-unit-card">
