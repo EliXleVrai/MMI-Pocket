@@ -150,7 +150,15 @@ export function CombatArena() {
     setSelectedCardId('');
   }
 
-  async function equipObject(cardId:string,unitId:string) {\n    if(!selectedMatchId||busy)return;\n    setBusy(true);setError('');setMessage('');\n    const {error:err}=await supabase.rpc('equip_battle_object',{p_match_id:selectedMatchId,p_unit_id:unitId,p_card_instance_id:cardId});\n    if(err)setError(err.message);else{setMessage('Objet équipé sur le personnage.');await loadMatch(selectedMatchId);await loadData(true);setSelectedCardId('');}\n    setBusy(false);\n  }\n\n  async function playTerrain(cardId:string) {
+  async function equipObject(cardId:string,unitId:string) {
+    if(!selectedMatchId||busy)return;
+    setBusy(true);setError('');setMessage('');
+    const {error:err}=await supabase.rpc('equip_battle_object',{p_match_id:selectedMatchId,p_unit_id:unitId,p_card_instance_id:cardId});
+    if(err)setError(err.message);else{setMessage('Objet équipé sur le personnage.');await loadMatch(selectedMatchId);await loadData(true);setSelectedCardId('');}
+    setBusy(false);
+  }
+
+  async function playTerrain(cardId:string) {
     await runAction('play_terrain',{card_instance_id:cardId});
     setSelectedCardId('');
   }
