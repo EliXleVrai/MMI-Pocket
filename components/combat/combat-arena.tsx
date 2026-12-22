@@ -221,4 +221,3 @@ export function CombatArena() {
     </div>
   </section>;
 }
-}
