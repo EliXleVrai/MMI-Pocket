@@ -184,7 +184,17 @@ export function CombatArena() {
         <label>Deck à utiliser<select value={deckId} onChange={e=>setDeckId(e.target.value)} disabled={!decks.length}>{decks.map(d=><option key={d.id} value={d.id}>Emplacement {d.slot} — {d.name} ({d.totalCards}/20)</option>)}</select></label>
         <label>Mode<select value={mode} onChange={e=>setMode(e.target.value as 'ai'|'pvp')}><option value="ai">Contre l’IA</option><option value="pvp">Joueur contre joueur</option></select></label>
         <button type="button" className="button-primary" onClick={()=>void createMatch()} disabled={!decks.find(d=>d.id===deckId)?.ready||busy||loading}>{busy?'Préparation…':'Créer la partie'}</button>
-        {deckId&&!decks.find(d=>d.id===deckId)?.ready&&<p className="combat-arena-validation">Deck non prêt : 20 cartes, au moins 6 personnages, aucune carte inactive et toutes configurées.</p>}
+        {deckId && !decks.find(d => d.id === deckId)?.ready && (() => {
+          const selectedDeck = decks.find(d => d.id === deckId);
+          if (!selectedDeck) return null;
+          const reasons = [
+            selectedDeck.totalCards !== 20 ? `${selectedDeck.totalCards}/20 cartes` : null,
+            selectedDeck.characters < 6 ? `${selectedDeck.characters}/6 personnages minimum` : null,
+            selectedDeck.unconfigured > 0 ? `${selectedDeck.unconfigured} carte(s) sans configuration de combat` : null,
+            selectedDeck.inactive > 0 ? `${selectedDeck.inactive} carte(s) désactivée(s)` : null,
+          ].filter(Boolean);
+          return <p className="combat-arena-validation">Deck non prêt : {reasons.join(' · ')}.</p>;
+        })()}
       </div>
     </div>
     {error&&<p className="form-error">{error}</p>}{message&&<p className="form-success">{message}</p>}
