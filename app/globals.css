@@ -11174,3 +11174,41 @@ body:has(.arena-fullscreen){background:#0b1115}
 
 .arena-midline{gap:9px}.arena-terrain-slot{display:grid;justify-items:center;gap:3px;min-width:145px;max-width:230px;padding:8px 14px;border:1px dashed #c9f36b77;border-radius:10px;background:#0b1715;color:#d9efa8;letter-spacing:0}.arena-terrain-slot b{font-size:9px}.arena-terrain-slot small{color:#8fa18f;font-size:8px}.arena-terrain-slot.drop-ready{border-style:solid;background:#c9f36b20;box-shadow:0 0 18px #c9f36b33}.arena-hand-tools{display:flex;align-items:center;gap:14px}.arena-mulligan{padding:9px 12px;border:1px solid #c9f36b55;border-radius:9px;background:#c9f36b12;color:#d5eea1;font-size:10px;font-weight:800}.arena-mulligan:disabled{opacity:.5}.arena-card{cursor:grab}.arena-card:active{cursor:grabbing}.arena-card.dragging{opacity:.55}
 @media(max-width:560px){.arena-midline{flex-wrap:wrap}.arena-terrain-slot{order:0;min-width:120px}.arena-hand-tools{gap:8px}.arena-mulligan{font-size:9px;padding:8px}.arena-hand-heading h2{font-size:16px}}
+
+
+/* Arène : cartes détaillées, terrain latéral et feedback animé */
+.arena-battlefield{position:relative;padding-right:clamp(170px,20vw,270px)}
+.arena-midline{position:absolute;right:clamp(12px,2vw,24px);top:50%;bottom:auto;transform:translateY(-50%);width:clamp(145px,17vw,225px);min-height:180px;flex-direction:column;justify-content:center;gap:14px;padding:18px;border:1px solid #c9f36b55;border-radius:18px;background:linear-gradient(155deg,#162b20,#0c1715);box-shadow:0 12px 35px #0005}
+.arena-midline:before,.arena-midline:after{width:100%;height:1px;flex:none}
+.arena-midline:after{transform:none}
+.arena-terrain-slot{width:100%;min-width:0;max-width:none;min-height:118px;align-content:center;padding:15px 12px;border:2px dashed #c9f36b88;border-radius:14px;background:radial-gradient(circle at 50% 0,#c9f36b18,transparent 70%),#0b1715;transition:transform .2s,box-shadow .2s,border-color .2s}
+.arena-terrain-slot:hover{transform:translateY(-3px);box-shadow:0 0 25px #c9f36b22}
+.arena-terrain-slot b{font-size:12px;letter-spacing:1px}.arena-terrain-slot small{text-align:center;line-height:1.5}
+.arena-card-modal-backdrop{position:fixed;z-index:1000;inset:0;display:grid;place-items:center;padding:20px;background:#030807c9;backdrop-filter:blur(9px);animation:arena-fade-in .18s ease-out}
+.arena-card-modal{position:relative;display:grid;grid-template-columns:minmax(210px,.8fr) minmax(280px,1.2fr);gap:22px;width:min(760px,100%);max-height:min(86vh,760px);overflow:auto;padding:22px;border:1px solid #c9f36b55;border-radius:22px;background:linear-gradient(145deg,#1d3028,#101b1a);box-shadow:0 30px 100px #0009;animation:arena-modal-in .24s cubic-bezier(.2,.8,.2,1)}
+.arena-modal-close{position:absolute;z-index:2;top:10px;right:10px;width:34px;height:34px;border:1px solid #ffffff25;border-radius:50%;background:#0b1412;color:#fff;font-size:23px}
+.arena-modal-art{min-height:300px;overflow:hidden;border:1px solid #ffffff20;border-radius:15px;background:#0b1715}
+.arena-modal-art img{width:100%;height:100%;min-height:300px;object-fit:cover}.arena-modal-art>span{display:grid;place-items:center;height:100%;color:#c9f36b;font-size:100px}
+.arena-modal-details{display:flex;flex-direction:column;gap:13px;padding:10px 4px;color:#eff4e8}
+.arena-modal-details h2{margin:0;font:900 clamp(24px,4vw,36px)/1.05 var(--font-display)}
+.arena-modal-details h3{margin:8px 0 0;font:800 13px var(--font-display);color:#c9f36b}
+.arena-modal-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.arena-modal-stats span{display:flex;justify-content:space-between;gap:8px;padding:9px;border:1px solid #ffffff15;border-radius:9px;background:#ffffff08;color:#aab9a8;font-size:10px}
+.arena-modal-stats b{color:#eaf4d9}
+.arena-modal-skill{display:grid;grid-template-columns:1fr auto;gap:7px;padding:11px;border:1px solid #ffffff19;border-radius:11px;background:#ffffff08}
+.arena-modal-skill b,.arena-modal-skill small{display:block}.arena-modal-skill small{margin-top:4px;color:#9eaf9e;font-size:10px;line-height:1.5}.arena-modal-skill>span{color:#c9f36b;font-size:11px;font-weight:900}
+.arena-modal-skill button,.arena-modal-actions button{padding:7px 10px;border:1px solid #ffffff25;border-radius:8px;background:#ffffff0b;color:#dce8d5;font-size:9px;font-weight:800}
+.arena-modal-skill button.active,.arena-modal-actions button.active{border-color:#c9f36b;background:#c9f36b1c;color:#dafa9e}
+.arena-modal-muted{margin:0;color:#9eaf9e;font-size:11px}
+.arena-modal-actions{display:grid;gap:8px}.arena-modal-actions>span{color:#9eaf9e;font-size:10px;line-height:1.5}
+.arena-fullscreen .arena-slot.is-friendly,.arena-fullscreen .arena-slot.is-enemy{animation:arena-card-arrive .32s ease-out both}
+.arena-fullscreen .arena-card:hover:not(:disabled){filter:brightness(1.05)}
+.arena-fullscreen .arena-turn-pill span{animation:arena-pulse 1.5s ease-in-out infinite}
+.arena-fullscreen .arena-end-turn:active,.arena-fullscreen .arena-primary:active{transform:scale(.97)}
+@keyframes arena-fade-in{from{opacity:0}to{opacity:1}}
+@keyframes arena-modal-in{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes arena-card-arrive{from{opacity:.55;transform:translateY(9px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes arena-pulse{0%,100%{opacity:1}50%{opacity:.45}}
+@media(max-width:850px){.arena-battlefield{padding-right:clamp(12px,2vw,24px)}.arena-midline{position:static;transform:none;width:auto;min-height:0;flex-direction:row;flex-wrap:wrap;padding:12px}.arena-midline:before,.arena-midline:after{width:auto;flex:1}.arena-terrain-slot{width:min(100%,260px);min-height:90px}.arena-card-modal{grid-template-columns:1fr;gap:12px;max-width:480px}.arena-modal-art{min-height:190px;max-height:240px}.arena-modal-art img{min-height:190px;max-height:240px}}
+@media(max-width:560px){.arena-battlefield{padding:12px}.arena-midline{gap:8px}.arena-terrain-slot{min-height:76px}.arena-card-modal{padding:15px}.arena-modal-stats{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){.arena-card-modal-backdrop,.arena-card-modal,.arena-fullscreen .arena-slot.is-friendly,.arena-fullscreen .arena-slot.is-enemy{animation:none}}
