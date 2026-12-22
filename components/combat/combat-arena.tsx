@@ -89,18 +89,54 @@ export function CombatArena() {
   }
 
   async function createMatch() {
-    if(!deckId||busy)return;setBusy(true);setError('');setMessage('');
-    const {data,error:e}=await supabase.rpc('create_battle_match',{p_deck_id:deckId,p_mode:mode});
-    if(e)setError(e.message);
-    else {setMessage('Partie préparée. Lance-la pour piocher tes 4 cartes.');await loadData(false);if(data)setSelectedMatchId(String(data));}
-    setBusy(false);
+    if (!deckId || busy) return;
+    setBusy(true);
+    setError('');
+    setMessage('');
+    try {
+      const { data, error: createError } = await supabase.rpc('create_battle_match', {
+        p_deck_id: deckId,
+        p_mode: mode,
+      });
+      if (createError) throw createError;
+      const newMatchId = typeof data === 'string'
+        ? data
+        : data && typeof data === 'object' && 'id' in data
+          ? String((data as { id: string }).id)
+          : '';
+      if (!newMatchId) throw new Error('Supabase n’a pas retourné l’identifiant de la partie.');
+      setSelectedMatchId(newMatchId);
+      setMessage('Partie préparée. Tu peux maintenant lancer le combat.');
+      await loadData(false);
+      setSelectedMatchId(newMatchId);
+    } catch (createError) {
+      setError(createError instanceof Error ? createError.message : 'Impossible de créer la partie.');
+    } finally {
+      setBusy(false);
+    }
   }
 
   async function startMatch() {
-    if(!selectedMatchId||busy)return;setBusy(true);setError('');
-    const {error:e}=await supabase.rpc('start_battle_match',{p_match_id:selectedMatchId});
-    if(e)setError(e.message);else {setMessage('Combat lancé : 4 cartes en main.');await loadMatch(selectedMatchId);await loadData(true);}
-    setBusy(false);
+    if (!selectedMatchId || busy) return;
+    setBusy(true);
+    setError('');
+    setMessage('');
+    try {
+      const { data, error: startError } = await supabase.rpc('start_battle_match', {
+        p_match_id: selectedMatchId,
+      });
+      if (startError) throw startError;
+      if (data && typeof data === 'object' && 'success' in data && !(data as { success: boolean }).success) {
+        throw new Error('Supabase n’a pas confirmé le démarrage du combat.');
+      }
+      await loadMatch(selectedMatchId);
+      await loadData(true);
+      setMessage('Combat lancé : tes 4 cartes initiales sont en main.');
+    } catch (startError) {
+      setError(startError instanceof Error ? startError.message : 'Impossible de lancer le combat.');
+    } finally {
+      setBusy(false);
+    }
   }
 
   async function summon(cardId:string,row:'front'|'back',column:number) {
@@ -146,7 +182,7 @@ export function CombatArena() {
       <div><span className="combat-eyebrow">NOUVELLE PARTIE</span><h2>Préparer un combat</h2><p>Les decks et statistiques sont copiés dans la partie. Main initiale : 4 cartes.</p></div>
       <div className="combat-arena-controls">
         <label>Deck à utiliser<select value={deckId} onChange={e=>setDeckId(e.target.value)} disabled={!decks.length}>{decks.map(d=><option key={d.id} value={d.id}>Emplacement {d.slot} — {d.name} ({d.totalCards}/20)</option>)}</select></label>
-        <label>Mode<select value={mode} onChange={e=>setMode(e.target.value as 'ai'|'pvp')}><option value="ai">Contre l&aposIA</option><option value="pvp">Joueur contre joueur</option></select></label>
+        <label>Mode<select value={mode} onChange={e=>setMode(e.target.value as 'ai'|'pvp')}><option value="ai">Contre l’IA</option><option value="pvp">Joueur contre joueur</option></select></label>
         <button type="button" className="button-primary" onClick={()=>void createMatch()} disabled={!decks.find(d=>d.id===deckId)?.ready||busy||loading}>{busy?'Préparation…':'Créer la partie'}</button>
         {deckId&&!decks.find(d=>d.id===deckId)?.ready&&<p className="combat-arena-validation">Deck non prêt : 20 cartes, au moins 6 personnages, aucune carte inactive et toutes configurées.</p>}
       </div>
