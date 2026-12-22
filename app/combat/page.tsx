@@ -23,7 +23,7 @@ export default async function CombatPage() {
   if (profile.role !== 'admin') redirect('/');
 
   return (
-    <main className="page-container">
+    <main className="page-container combat-page">
       <span className="home-kicker">MMI POCKET / DÉVELOPPEMENT</span>
       <h1>Système de combat</h1>
       <p className="page-description">
